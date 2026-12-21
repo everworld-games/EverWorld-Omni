@@ -192,7 +192,7 @@ Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares o
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/roadmap-en.svg">
-  <img src="pages/assets/readme/roadmap-en.svg" alt="EverWorld roadmap: Oct–Nov 2026 prototype; Dec 9, 2026 EverWorld 1.0; now EverWorld-Omni-1.0; next real-time interaction" width="900">
+  <img src="pages/assets/readme/roadmap-en.svg" alt="EverWorld roadmap: Prototype (Oct–Nov 2026), EverWorld 1.0 (Dec 9, 2026), EverWorld-Omni-1.0 (now); next Omni-1.5 offline multimodal generation, Omni-2.0 control and memory, Omni-3.0 real-time generation; beyond: agentic video generation (Compose, Evolve)" width="900">
 </picture>
 
 [**EverWorld**](https://everworld.games/en/) aims to build a world-leading open real-time world model so anyone can create a virtual world, step inside and interact with it.
@@ -201,7 +201,7 @@ Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares o
 
 **The next challenge is generation quality.** When players choose the viewpoint, the world has to hold up from every angle. Motion must feel plausible, characters have to remain recognizable across views, and sound must follow the action. We started EverWorld-Omni to build a state-of-the-art open multimodal video foundation model.
 
-**From 1.5B to 33B, EverWorld-Omni-1.0 is our first scaling milestone.** The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. It leads the open models and ranks third overall in our MultiRef-Compass comparison. Next, we will bring the control and memory architecture from 1.0 to Omni, use streaming and fewer inference steps to lower latency, and measure action response, consistency across viewpoints and persistence over long sessions.
+**EverWorld-Omni-1.0 is our first scaling milestone — the foundation the versions ahead build on.** The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. It leads the open models and ranks third overall in our MultiRef-Compass comparison. Next, **Omni-1.5** raises offline multimodal generation: larger sets of more complex multimodal references, longer clips (e.g. 45 s) and stronger physics simulation. **Omni-2.0** brings the control and memory architecture from 1.0 to Omni for interactive controlled generation, measured on action response, consistency across viewpoints and persistence over long sessions. **Omni-3.0** takes generation into real time. Beyond that lies agentic video generation, where Compose and Evolve let agents with memory and goals shape the scene.
 
 [![EverWorld roadmap for Play, Compose and Evolve](pages/assets/everworld-series.webp)](https://everworld.games/en/guide/)
 

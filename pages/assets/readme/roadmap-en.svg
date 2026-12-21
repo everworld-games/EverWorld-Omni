@@ -1,39 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="196" viewBox="0 0 900 196" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="424" viewBox="0 0 900 424" role="img">
 <defs>
   <linearGradient id="bgren" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1620"/><stop offset="1" stop-color="#123042"/></linearGradient>
   <radialGradient id="glren" cx="0.08" cy="0.2" r="0.75"><stop offset="0" stop-color="#1d4a5c" stop-opacity=".45"/><stop offset="1" stop-color="#1d4a5c" stop-opacity="0"/></radialGradient>
-  <clipPath id="cpren"><rect x="0.75" y="0.75" width="898.5" height="194.5" rx="18"/></clipPath>
+  <clipPath id="cpren"><rect x="0.75" y="0.75" width="898.5" height="422.5" rx="18"/></clipPath>
 </defs>
-<rect x="0.75" y="0.75" width="898.5" height="194.5" rx="18" fill="url(#bgren)"/>
-<g clip-path="url(#cpren)"><rect width="900" height="196" fill="url(#glren)"/></g>
-<rect x="0.75" y="0.75" width="898.5" height="194.5" rx="18" fill="none" stroke="#1c3a4b" stroke-width="1.5"/>
-<text x="30" y="32" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.8" font-weight="500" letter-spacing="1.5" fill="#92e5cf">EVERWORLD ROADMAP</text>
-<line x1="42" y1="74" x2="864" y2="74" stroke="#1e3a48" stroke-width="2"/>
-<line x1="42" y1="74" x2="456" y2="74" stroke="#5fbfae" stroke-width="2"/>
-<line x1="464" y1="74" x2="864" y2="74" stroke="#2c5567" stroke-width="2" stroke-dasharray="3 6"/>
-<text x="36" y="58" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.3" fill="#92e5cf">OCT–NOV 2026</text>
-<circle cx="42" cy="74" r="6" fill="#92e5cf"/>
-<text x="36" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">Prototype</text>
-<text x="36" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">Wan2.1-1.3B base</text>
-<text x="36" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">camera control, geometry</text>
-<text x="36" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">and spatial memory</text>
-<text x="243" y="58" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.3" fill="#92e5cf">DEC 9, 2026</text>
-<circle cx="249" cy="74" r="6" fill="#92e5cf"/>
-<text x="243" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">EverWorld 1.0</text>
-<text x="243" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">1.5B · WBench Navi</text>
-<text x="243" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">first overall (75.2)</text>
-<text x="243" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">interaction (86.2)</text>
-<text x="450" y="58" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.3" fill="#edc38d">NOW</text>
-<circle cx="456" cy="74" r="11" fill="#edc38d" opacity=".16"/>
-<circle cx="456" cy="74" r="6.5" fill="#edc38d"/>
-<text x="450" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">EverWorld-Omni-1.0</text>
-<text x="450" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">33B · 50-step Base</text>
-<text x="450" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">24 fps video</text>
-<text x="450" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">32 kHz stereo sound</text>
-<text x="657" y="58" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.3" fill="#8fa9b8">NEXT</text>
-<circle cx="663" cy="74" r="5.6" fill="#0a1620" stroke="#6f9cb0" stroke-width="2"/>
-<text x="657" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">Real-time interaction</text>
-<text x="657" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">Control and memory in Omni</text>
-<text x="657" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">streaming · fewer steps</text>
-<text x="657" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.2" fill="#8fa9b8">lower latency</text>
+<rect x="0.75" y="0.75" width="898.5" height="422.5" rx="18" fill="url(#bgren)"/>
+<g clip-path="url(#cpren)"><rect width="900" height="424" fill="url(#glren)"/></g>
+<rect x="0.75" y="0.75" width="898.5" height="422.5" rx="18" fill="none" stroke="#1c3a4b" stroke-width="1.5"/>
+<text x="40" y="42" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.8" font-weight="500" letter-spacing="1.5" fill="#92e5cf">EVERWORLD ROADMAP</text>
+<line x1="46" y1="106" x2="596" y2="106" stroke="#5fbfae" stroke-width="2"/>
+<line x1="596" y1="106" x2="860" y2="106" stroke="#1e3a48" stroke-width="2"/>
+<text x="40" y="82" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#92e5cf">OCT–NOV 2026</text>
+<circle cx="46" cy="106" r="6.5" fill="#92e5cf"/>
+<text x="40" y="144" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">Prototype</text>
+<text x="40" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="11.8" fill="#8fa9b8">Wan2.1-1.3B base</text>
+<text x="40" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="11.8" fill="#8fa9b8">camera control · geometry · spatial memory</text>
+<text x="300" y="82" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#92e5cf">DEC 9, 2026</text>
+<circle cx="306" cy="106" r="6.5" fill="#92e5cf"/>
+<text x="300" y="144" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">EverWorld 1.0</text>
+<text x="300" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="11.8" fill="#8fa9b8">1.5B · interactive control and spatial memory</text>
+<text x="300" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="11.8" fill="#8fa9b8">WBench Navi 75.2 overall · 86.2 interaction</text>
+<text x="590" y="82" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#edc38d">NOW</text>
+<circle cx="596" cy="106" r="11" fill="#edc38d" opacity=".16"/>
+<circle cx="596" cy="106" r="6.5" fill="#edc38d"/>
+<text x="590" y="144" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">EverWorld-Omni-1.0</text>
+<text x="590" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="11.8" fill="#8fa9b8">33B foundation model · four modes</text>
+<text x="590" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="11.8" fill="#8fa9b8">24 fps video · 32 kHz stereo sound</text>
+<line x1="40" y1="200" x2="860" y2="200" stroke="#17303f" stroke-width="1"/>
+<text x="40" y="228" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.8" font-weight="500" letter-spacing="1.5" fill="#92e5cf">NEXT → BEYOND</text>
+<line x1="46" y1="280" x2="444" y2="280" stroke="#2c5567" stroke-width="2" stroke-dasharray="3 6"/>
+<circle cx="454" cy="280" r="3.6" fill="#6f9cb0"/>
+<circle cx="472" cy="280" r="3.6" fill="#6f9cb0"/>
+<circle cx="490" cy="280" r="3.6" fill="#6f9cb0"/>
+<text x="472" y="299" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9" letter-spacing="1.2" fill="#7f9aab">ONGOING</text>
+<line x1="516" y1="280" x2="860" y2="280" stroke="#2c5567" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="40" y="262" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#92e5cf">NEXT · 1.5</text>
+<circle cx="46" cy="280" r="5.6" fill="#0a1620" stroke="#92e5cf" stroke-width="2"/>
+<text x="40" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">Omni-1.5</text>
+<text x="40" y="337" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" font-weight="600" fill="#cfe3ea">Offline multimodal generation</text>
+<text x="40" y="358" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">More, more complex references</text>
+<text x="40" y="375" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Longer clips (e.g. 45 s)</text>
+<text x="40" y="392" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Stronger physics simulation</text>
+<text x="248" y="262" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#92e5cf">NEXT · 2.0</text>
+<circle cx="254" cy="280" r="5.6" fill="#0a1620" stroke="#92e5cf" stroke-width="2"/>
+<text x="248" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">Omni-2.0</text>
+<text x="248" y="337" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="13" font-weight="600" fill="#cfe3ea">Control &amp; memory</text>
+<text x="248" y="358" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Interactive controlled generation</text>
+<text x="248" y="375" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Player actions shape the scene</text>
+<text x="248" y="392" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Spatial and long-term memory</text>
+<text x="540" y="262" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#92e5cf">NEXT · 3.0</text>
+<circle cx="546" cy="280" r="5.6" fill="#0a1620" stroke="#92e5cf" stroke-width="2"/>
+<text x="540" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">Omni-3.0</text>
+<text x="540" y="337" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="13" font-weight="600" fill="#cfe3ea">Real-time generation</text>
+<text x="540" y="358" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Streaming generation</text>
+<text x="540" y="375" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Fewer sampling steps</text>
+<text x="540" y="392" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Interactive latency</text>
+<text x="700" y="262" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#edc38d">BEYOND</text>
+<circle cx="706" cy="280" r="10" fill="none" stroke="#edc38d" stroke-width="1.4" stroke-dasharray="2.6 3.4"/>
+<circle cx="706" cy="280" r="4.6" fill="#edc38d"/>
+<text x="700" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">Agentic video</text>
+<text x="700" y="337" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">generation</text>
+<text x="700" y="358" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="13" font-weight="600" fill="#cfe3ea">Compose · Evolve</text>
+<text x="700" y="379" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Agents with memory, goals</text>
+<text x="700" y="396" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" fill="#8fa9b8">Compose &amp; evolve scenes</text>
 </svg>

@@ -192,7 +192,7 @@ Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoR
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/roadmap-zh.svg">
-  <img src="pages/assets/readme/roadmap-zh.svg" alt="EverWorld 技术路线：2026 年 10–11 月架构原型；12 月 9 日 EverWorld 1.0；当前 EverWorld-Omni-1.0；下一步实时交互" width="900">
+  <img src="pages/assets/readme/roadmap-zh.svg" alt="EverWorld 技术路线：架构原型（2026 年 10–11 月）、EverWorld 1.0（12 月 9 日）、EverWorld-Omni-1.0（当前）；接下来 Omni-1.5 多模态离线生成、Omni-2.0 控制与记忆、Omni-3.0 实时生成；更远：智能体视频生成时代（Compose、Evolve）" width="900">
 </picture>
 
 [**EverWorld**](https://everworld.games/zh/) 的目标是构建世界领先的开源实时交互世界模型，让每个人都能创造并进入一个可以实时交互的虚拟世界。
@@ -201,7 +201,7 @@ Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoR
 
 **下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。为此，我们启动了 EverWorld-Omni，目标是打造开源 SOTA 级多模态视频生成基础模型。
 
-**从 1.5B 到 33B，EverWorld-Omni-1.0 是规模扩展的第一个里程碑。** 50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段。它在 MultiRef-Compass 多参考生成对照中登顶开放模型榜，进入开闭源综合前三。下一步，我们会把 1.0 的交互控制与记忆架构接入 Omni，通过流式生成和少步推理降低延迟，并衡量动作生效速度、跨视角一致性以及长期交互后世界状态能否保留。
+**EverWorld-Omni-1.0 是规模扩展的第一个里程碑，也是后续版本的底座。** 50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段，在 MultiRef-Compass 多参考生成对照中登顶开放模型榜，进入开闭源综合前三。接下来：**Omni-1.5** 提升多模态离线生成能力——更大数量、更复杂的多模态参考，更长视频（如 45 秒），以及更强的物理模拟；**Omni-2.0** 把 1.0 的交互控制与记忆架构带入 Omni，走向交互控制生成，并衡量动作生效速度、跨视角一致性以及长期交互后世界状态能否保留；**Omni-3.0** 进入实时生成。再往后是智能体视频生成时代：Compose 与 Evolve，让有记忆与目标的智能体推动场景演化。
 
 [![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
 
