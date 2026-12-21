@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "everworld-omni"
 version = "1.0.0"
-description = "EverWorld-Omni 1.0 · A 50-step transformer for four audio-video generation modes"
+description = "EverWorld-Omni-1.0 · A 50-step transformer for four audio-video generation modes"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

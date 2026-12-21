@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local Gradio preview of EverWorld-Omni 1.0 Base."""
+"""Local Gradio preview of EverWorld-Omni-1.0 Base."""
 from __future__ import annotations
 
 import argparse

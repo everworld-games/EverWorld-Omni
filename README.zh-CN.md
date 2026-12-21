@@ -1,6 +1,6 @@
 
 
-# EverWorld-Omni 1.0
+# EverWorld-Omni-1.0
 
 ### All-in-One 开源多模态视频生成基础模型
 
@@ -51,7 +51,7 @@ Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次�
 | 模型 | 完成数 | 综合名次 | 画质 | 实体保真 | 绑定正确性 | 声源正确性 | 语音准确性 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
-| **EverWorld-Omni 1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
 | MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
 Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项上高于 Seedance 2.0 的论文分数。
@@ -66,7 +66,7 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 
 | 模型 | 生成主干 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 额外 LoRA |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **EverWorld-Omni 1.0** | **1** | Omni | Omni | Omni | Omni | 无需 |
+| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | 无需 |
 | [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 无需 |
 | [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 份专用 |
 | [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 份共用 |
@@ -154,13 +154,13 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 
 **下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。为此，我们启动了 EverWorld-Omni，目标是打造开源 SOTA 级多模态视频基础模型。
 
-**从 1.5B 到 33B，Omni 1.0 是规模扩展的第一个里程碑。** 在 MultiRef-Compass 多参考生成对照中，它登顶开放模型榜，进入开闭源综合前三。
+**从 1.5B 到 33B，EverWorld-Omni-1.0 是规模扩展的第一个里程碑。** 在 MultiRef-Compass 多参考生成对照中，它登顶开放模型榜，进入开闭源综合前三。
 
 | 阶段 | 进展与下一步 |
 |---|---|
 | **2026 年 10–11 月 · 架构原型** | 以 Wan2.1-1.3B 为底模，加入相机控制、几何与空间记忆模块，让模型在探索中利用历史视角。 |
 | **2026 年 12 月 9 日 · EverWorld 1.0** | 1.5B 模型在 [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) 同量级对照中取得综合和交互双第一。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。 |
-| **当前 · Omni 1.0** | 首次将 EverWorld 的生成能力扩展到 33B。50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段。 |
+| **当前 · EverWorld-Omni-1.0** | 首次将 EverWorld 的生成能力扩展到 33B。50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段。 |
 | **下一步 · 实时交互** | 将 1.0 的交互控制与记忆架构接入 Omni，通过流式生成和少步推理降低延迟。重点衡量动作生效速度、跨视角一致性以及长期交互后世界状态能否保留。 |
 
 [![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)

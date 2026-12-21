@@ -1,6 +1,6 @@
 
 
-# EverWorld-Omni 1.0
+# EverWorld-Omni-1.0
 
 ### An All-in-One Open Multimodal Video Foundation Model
 
@@ -51,7 +51,7 @@ Across 300 matched pairs, **Omni scored higher on video technical quality (VTQ) 
 | Model | Cases | Overall | Video quality | Entity fidelity | Binding | Sound source | Speech accuracy |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
-| **EverWorld-Omni 1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
 | MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
 Seedance 2.0 leads these three models in video quality and entity fidelity. Omni scores higher on 5 metrics than the published Seedance 2.0 results.
@@ -65,7 +65,7 @@ Seedance 2.0 leads these three models in video quality and entity fidelity. Omni
 
 | Model | Generators | Text | First frame | First + last | References | Extra LoRAs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **EverWorld-Omni 1.0** | **1** | Omni | Omni | Omni | Omni | None |
+| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | None |
 | [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
 | [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 task-specific |
 | [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 shared |
@@ -153,13 +153,13 @@ Images and prompts from [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef
 
 **The next challenge is generation quality.** When players choose the viewpoint, the world has to hold up from every angle. Motion must feel plausible, characters have to remain recognizable across views, and sound must follow the action. We started EverWorld-Omni to build a state-of-the-art open multimodal video foundation model.
 
-**From 1.5B to 33B, Omni 1.0 marks our first step in scaling generation.** It leads the open models and ranks third overall in our MultiRef-Compass comparison.
+**From 1.5B to 33B, EverWorld-Omni-1.0 marks our first step in scaling generation.** It leads the open models and ranks third overall in our MultiRef-Compass comparison.
 
 | Stage | Progress and next steps |
 |---|---|
 | **Oct–Nov 2026 · Prototype** | Starting with Wan2.1-1.3B, we added camera control, geometry and spatial memory so the model can draw on earlier views as it explores. |
 | **Dec 9, 2026 · EverWorld 1.0** | The 1.5B model led our size class on [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) for overall and interaction scores. Navigation tests control and scene consistency. Long-term memory requires separate evaluation. |
-| **Now · Omni 1.0** | Our first scaling milestone brings video generation to 33B. The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. |
+| **Now · EverWorld-Omni-1.0** | Our first scaling milestone brings video generation to 33B. The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. |
 | **Next · Real-time interaction** | Bring the control and memory architecture from 1.0 to Omni. Use streaming and fewer inference steps to lower latency. Measure action response, consistency across viewpoints and persistence over long sessions. |
 
 [![EverWorld roadmap for Play, Compose and Evolve](pages/assets/everworld-series.webp)](https://everworld.games/en/guide/)

@@ -10,7 +10,7 @@ The 50-step native model with caption_v4 completed 300 of 300 cases. Its mean ra
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | Seedance 2.0 | Closed | 282/300 | 2.69 | 2.50 | 4.6637 |
 | 2 | Gemini-Omni | Closed | 245/300 | 3.62 | 3.25 | 4.6052 |
-| 3 | **EverWorld-Omni 1.0** | Preview | 300/300 | 3.69 | 3.00 | 4.5414 |
+| 3 | **EverWorld-Omni-1.0** | Preview | 300/300 | 3.69 | 3.00 | 4.5414 |
 | 4 | Kling 3.0 | Closed | 300/300 | 4.38 | 5.25 | 4.6283 |
 | 5 | HappyHouse 1.1 | Closed | 300/300 | 4.46 | 5.00 | 4.5692 |
 | 6 | MiniMax-H3 Ref | Open weights | 300/300 | 4.69 | 4.00 | 4.4941 |
@@ -25,7 +25,7 @@ The 50-step native model with caption_v4 completed 300 of 300 cases. Its mean ra
 
 | Model | Mean rank 7 ↓ | VTQ | EF | AQ | BC | DP | VT | TO |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **EverWorld-Omni 1.0** | 1.43 | **0.2141** | **0.6024** | 3.7333 | **4.9300** | **4.3196** | 4.5617 | 4.7511 |
+| **EverWorld-Omni-1.0** | 1.43 | **0.2141** | **0.6024** | 3.7333 | **4.9300** | **4.3196** | 4.5617 | 4.7511 |
 | MiniMax-H3 Ref | 1.71 | 0.2027 | 0.5997 | **3.7500** | 4.9044 | 4.2324 | **4.5747** | **4.8097** |
 | SkyReels-V3 | 2.86 | 0.2062 | 0.5720 | 3.3761 | 4.2410 | 4.0200 | 3.6126 | 3.0944 |
 | Wan2.1-VACE | 4.00 | 0.1633 | 0.5204 | 3.0923 | 3.8582 | 3.4790 | 3.5198 | 3.0925 |
@@ -34,7 +34,7 @@ We rank these four entries separately on the seven metrics they all report. The 
 
 ## How to read the tables
 
-Eight comparison rows come from [MultiRef-Compass v1, Tables 2 and 3](https://arxiv.org/html/2607.14189v1). We add two local evaluations, MiniMax-H3 Ref and EverWorld-Omni 1.0 with caption_v4. We compute ranks over these ten entries for this report. The benchmark authors did not assign them. The paper and local judge protocols differ in checklist construction and review stages. Cross-source ranks are descriptive. Only local runs enter paired comparisons.
+Eight comparison rows come from [MultiRef-Compass v1, Tables 2 and 3](https://arxiv.org/html/2607.14189v1). We add two local evaluations, MiniMax-H3 Ref and EverWorld-Omni-1.0 with caption_v4. We compute ranks over these ten entries for this report. The benchmark authors did not assign them. The paper and local judge protocols differ in checklist construction and review stages. Cross-source ranks are descriptive. Only local runs enter paired comparisons.
 
 Higher scores are better. Bold cells mark the highest score in each column. Ranks use all available scores per metric, with shared ranks for ties. Rank 4 and Rank 13 are unweighted means of the corresponding per-metric ranks. Two video-only entries lack audio scores. They contribute to individual ranks where applicable and have no overall rank.
 
@@ -44,7 +44,7 @@ Higher scores are better. Bold cells mark the highest score in each column. Rank
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Seedance 2.0 | 282/300 | 0.2225 | 7.4562 | 0.6104 | 3.1727 | 2.50 | 2.69 |
 | Gemini-Omni | 245/300 | **0.2373** | 7.3126 | 0.5967 | **4.5333** | 3.25 | 3.62 |
-| **EverWorld-Omni 1.0** | 300/300 | 0.2141 | 7.4222 | 0.6024 | 4.1659 | 3.00 | 3.69 |
+| **EverWorld-Omni-1.0** | 300/300 | 0.2141 | 7.4222 | 0.6024 | 4.1659 | 3.00 | 3.69 |
 | Kling 3.0 | 300/300 | 0.1869 | 7.3333 | **0.6160** | 2.8560 | 5.25 | 4.38 |
 | HappyHouse 1.1 | 300/300 | 0.1953 | **7.7729** | 0.5952 | 3.0951 | 5.00 | 4.46 |
 | MiniMax-H3 Ref | 300/300 | 0.2027 | 7.4254 | 0.5997 | 4.0723 | 4.00 | 4.69 |
@@ -61,7 +61,7 @@ DOVER++ measures VTQ. AudioBox PQ measures ATQ. EF includes the paste penalty. S
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Seedance 2.0 | 282/300 | **3.9452** | 4.6360 | **4.8500** | **4.8528** | 4.8492 | **4.7054** | 4.6377 | 4.7850 | 4.7123 | 4.6637 |
 | Gemini-Omni | 245/300 | 3.9100 | 4.6290 | 4.4370 | 4.8079 | 4.8933 | 4.6865 | 4.6114 | 4.7233 | 4.7481 | 4.6052 |
-| **EverWorld-Omni 1.0** | 300/300 | 3.7333 | **4.9300** | 4.3196 | 4.2667 | **4.9798** | 4.5617 | 4.4444 | **4.8861** | 4.7511 | 4.5414 |
+| **EverWorld-Omni-1.0** | 300/300 | 3.7333 | **4.9300** | 4.3196 | 4.2667 | **4.9798** | 4.5617 | 4.4444 | **4.8861** | 4.7511 | 4.5414 |
 | Kling 3.0 | 300/300 | 3.8994 | 4.5180 | 4.8000 | 4.8421 | 4.8792 | 4.4508 | **4.7101** | 4.8630 | 4.6919 | 4.6283 |
 | HappyHouse 1.1 | 300/300 | 3.4909 | 4.5740 | **4.8500** | 4.8181 | 4.9441 | 4.6954 | 4.1932 | 4.8537 | 4.7033 | 4.5692 |
 | MiniMax-H3 Ref | 300/300 | 3.7500 | 4.9044 | 4.2324 | 4.2417 | 4.7055 | 4.5747 | 4.3527 | 4.8762 | **4.8097** | 4.4941 |

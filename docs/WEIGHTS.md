@@ -1,4 +1,4 @@
-# EverWorld-Omni 1.0 · 50-step Base weights
+# EverWorld-Omni-1.0 · 50-step Base weights
 
 [Overview](../README.md) · [SHA-256 manifest](SHA256SUMS) · [Machine-readable shard inventory](../pages/data/weights.json) · [Conversion notes](TECHNICAL_NOTES.md)
 

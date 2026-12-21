@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Command-line inference for EverWorld-Omni 1.0 Base."""
+"""Command-line inference for EverWorld-Omni-1.0 Base."""
 from __future__ import annotations
 
 import argparse

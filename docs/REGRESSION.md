@@ -6,7 +6,7 @@ The native 50-step Base uses Euler sampling, CFG 1, video shift 12, audio shift 
 
 ## VA20 · 20 cases
 
-| Metric | n | Omni 1.0 |
+| Metric | n | EverWorld-Omni-1.0 |
 | --- | ---: | ---: |
 | `first_audiobox` | 20 | 3.677971 |
 | `second_viclip` | 20 | 0.258169 |

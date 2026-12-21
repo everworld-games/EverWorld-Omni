@@ -1,4 +1,4 @@
-"""Four generation modes sharing a single EverWorld-Omni 1.0 Base transformer."""
+"""Four generation modes sharing a single EverWorld-Omni-1.0 Base transformer."""
 from __future__ import annotations
 
 import shutil

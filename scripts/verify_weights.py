@@ -1,4 +1,4 @@
-"""Validate a local EverWorld-Omni 1.0 Base package with the Python standard library."""
+"""Validate a local EverWorld-Omni-1.0 Base package with the Python standard library."""
 
 import argparse
 from collections import Counter
