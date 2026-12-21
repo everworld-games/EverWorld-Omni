@@ -2,23 +2,25 @@
 
 **English** · [简体中文](README.zh-CN.md) · [EverWorld series](https://everworld.games/en/#wbench) · [MultiRef results](docs/MULTIREF.md) · [Weights](docs/WEIGHTS.md) · [Technical notes](docs/TECHNICAL_NOTES.md)
 
-**EverWorld-Omni 1.0 is the joint audio-video milestone in the EverWorld series by [@jn-sidao](https://github.com/jn-sidao).** Our long-term goal is to build an open-source, real-time interactive video world model that sets the state of the art in how generated worlds respond to people.
+## Two H3 checkpoints, one 33B video foundation model
 
-[![EverWorld series vision · A harbor shop, the docks and a lighthouse across Play, Compose and Evolve](pages/assets/everworld-series.webp)](https://everworld.games/en/#wbench)
+**EverWorld-Omni 1.0 is the first model in the EverWorld series to unify MiniMax-H3’s FL2VA and Ref2VA checkpoints in one set of generation weights.** Start with text, a first frame, two keyframes or a set of visual and audio references. The same transformer generates the video and stereo soundtrack for all four modes. Switching modes requires no weight swap.
 
-## From turning left to ringing the bell
+**We’re building a strong open-source video foundation model for real-time interactive worlds.** In our MultiRef-Compass comparison, Omni ranks **#3 of 8** complete entries across open and closed models and **#1 of 4** on the seven shared metrics in the open-model comparison. This preview uses the 50-step Base to generate complete clips.
 
-Step into the harbor shop in the [EverWorld film](https://everworld.games/en/#applications). Turn left and the counter comes into view. Press the bell and the chime should begin as your finger touches it. Unfold a map, turn toward the lighthouse, then look back. The map should still be open.
-
-That short visit asks three different things of a video world model.
-
-| Milestone | Question | Evidence |
+| Covering all four modes | [Original MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | EverWorld-Omni 1.0 |
 |---|---|---|
-| [EverWorld 1.0 · 1.5B](https://everworld.games/en/#wbench) | Can the camera follow a sequence of movement instructions? | **75.2 overall** and **86.2 interaction** on [WBench Navi](https://meituan-longcat.github.io/WBench/), the highest scores in the six-model comparison up to 2B parameters on the project site. |
-| **EverWorld-Omni 1.0 · 33B** | Can it keep people and objects distinct and match sounds to their sources? | **300/300** generations on [MultiRef-Compass B1–B3](docs/MULTIREF.md). Omni leads our comparison in binding correctness, sound source correctness and speech content accuracy. |
-| **Next · Continuous interaction** | Can it respond when you change course and remember what you changed? | The next tests measure input-to-response latency, persistent state across views and audiovisual continuity during interaction. |
+| Text, first frame, paired keyframes | FL2VA | One shared 33B transformer |
+| Multimodal references | Ref2VA | The same transformer |
+| Total generation weights | 2 × 61.73 GiB | **61.73 GiB · 50% less** |
 
-The two 1.0 models address complementary parts of the same experience. Omni’s **50-step Base** generates a complete clip at a time. A single 33B transformer accepts text, a first frame, paired keyframes or multimodal references. It produces 24 fps video with 32 kHz stereo audio. The frame rate describes playback. Real-time interaction remains a research goal.
+This comparison counts transformer tensors for both workflows. It excludes shared encoders, VAEs and runtime memory. Output is 24 fps video with 32 kHz stereo audio.
+
+**Why bring these checkpoints together?** Imagine the harbor shop in [EverWorld](https://everworld.games/en/#wbench). A photo defines the shopkeeper’s appearance. A recording gives them a voice. Then a player walks in and speaks. Each new input should build on the same scene. With Omni, [@jn-sidao](https://github.com/jn-sidao) is building a strong open-source video foundation model for a world that can eventually respond to the player in real time.
+
+[![The EverWorld roadmap from the harbor shop to the lighthouse](pages/assets/everworld-series.webp)](https://everworld.games/en/#wbench)
+
+[EverWorld 1.0 (1.5B)](https://everworld.games/en/#wbench) tested whether the camera follows a sequence of movement instructions. It scored **75.2 overall** and **86.2 for interaction** on [WBench Navi](https://meituan-longcat.github.io/WBench/). Omni 1.0 asks how well one generator can preserve identities and match actions to sounds. The clips below show Omni in action.
 
 ## Watch with sound
 
@@ -30,27 +32,37 @@ The two 1.0 models address complementary parts of the same experience. Omni’s 
 
 ## MultiRef-Compass · B1–B3
 
-**Omni scores higher than both open-source baselines in the paper on all seven metrics they report.** SkyReels-V3 and Wan2.1-VACE have no audio scores. A dash marks an unreported score.
+### 1. Overall leaderboard · open and closed models
 
-We recomputed per-metric ranks for the eight models in [Tables 2 and 3](https://arxiv.org/html/2607.14189v1) plus two local runs, original H3 and Omni. Omni ranks **#3 of 8** complete entries by mean rank across 13 metrics (**3.69**) and **#2** across four automated metrics (**3.00**). Its nine judge scores average **4.5414 / 5**.
+Omni completed **300/300** generations. It ranks **#3 across 13 metrics** and **#2 across four automated metrics** among 8 complete entries. It leads on binding correctness (BC, 4.9300), sound source correctness (SC, 4.9798) and speech content accuracy (SCA, 4.8861).
 
-`n` counts eligible Omni clips. Our ranks include every model with a score on that metric.
+We combine eight models from [Tables 2 and 3](https://arxiv.org/html/2607.14189v1) with original H3 and Omni evaluated locally. Each column ranks the models with a score. We average the ranks, leaving two video-only entries without an overall rank.
 
-| Metric | Omni 1.0 | n | Rank | MiniMax-H3 Ref | SkyReels-V3 | Wan2.1-VACE |
+| Place | Model | Access | Cases | Mean rank 13 ↓ | Mean rank 4 ↓ | Judge mean ↑ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| VTQ | **0.2141** | 300 | 3/10 | 0.2027 | 0.2062 | 0.1633 |
-| ATQ | **7.4222** | 300 | 4/8 | 7.4254 | — | — |
-| EF | **0.6024** | 289 | 3/10 | 0.5997 | 0.5720 | 0.5204 |
-| SLS | **4.1659** | 117 | 2/8 | 4.0723 | — | — |
-| AQ | **3.7333** | 300 | 6/10 | 3.7500 | 3.3761 | 3.0923 |
-| BC | **4.9300** | 300 | 1/10 | 4.9044 | 4.2410 | 3.8582 |
-| DP | **4.3196** | 300 | 7/10 | 4.2324 | 4.0200 | 3.4790 |
-| ESM | **4.2667** | 225 | 7/8 | 4.2417 | — | — |
-| SC | **4.9798** | 198 | 1/8 | 4.7055 | — | — |
-| VT | **4.5617** | 294 | 5/10 | 4.5747 | 3.6126 | 3.5198 |
-| AT | **4.4444** | 207 | 5/8 | 4.3527 | — | — |
-| SCA | **4.8861** | 202 | 1/8 | 4.8762 | — | — |
-| TO | **4.7511** | 221 | 3/10 | 4.8097 | 3.0944 | 3.0925 |
+| 1 | Seedance 2.0 | Closed | 282/300 | 2.69 | 2.50 | 4.6637 |
+| 2 | Gemini-Omni | Closed | 245/300 | 3.62 | 3.25 | 4.6052 |
+| 3 | **EverWorld-Omni 1.0** | Preview | 300/300 | 3.69 | 3.00 | 4.5414 |
+| 4 | Kling 3.0 | Closed | 300/300 | 4.38 | 5.25 | 4.6283 |
+| 5 | HappyHouse 1.1 | Closed | 300/300 | 4.46 | 5.00 | 4.5692 |
+| 6 | MiniMax-H3 Ref | Open weights | 300/300 | 4.69 | 4.00 | 4.4941 |
+| 7 | Wan 2.7 | Closed | 300/300 | 6.15 | 8.25 | 4.5328 |
+| 8 | Vidu Q3-Mix | Closed | 300/300 | 6.77 | 6.25 | 4.3364 |
+| — | SkyReels-V3 | Open | 300/300 | — | — | — |
+| — | Wan2.1-VACE | Open | 300/300 | — | — | — |
+
+### 2. Open-source and open-weight model comparison
+
+**Omni ranks #1 of 4 on the seven shared metrics, with a mean rank of 1.43.** Omni leads in visual technical quality, entity fidelity, binding and detail preservation. Original H3 leads in anatomy and physics, visual instruction following and temporal ordering.
+
+This table recomputes ranks within the four entries. Omni is a pre-release candidate. MiniMax-H3 has publicly available weights. The paper’s two open-source baselines report video scores only, and Omni scores higher on all seven shared metrics.
+
+| Model | Mean rank 7 ↓ | VTQ | EF | AQ | BC | DP | VT | TO |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **EverWorld-Omni 1.0** | 1.43 | **0.2141** | **0.6024** | 3.7333 | **4.9300** | **4.3196** | 4.5617 | 4.7511 |
+| MiniMax-H3 Ref | 1.71 | 0.2027 | 0.5997 | **3.7500** | 4.9044 | 4.2324 | **4.5747** | **4.8097** |
+| SkyReels-V3 | 2.86 | 0.2062 | 0.5720 | 3.3761 | 4.2410 | 4.0200 | 3.6126 | 3.0944 |
+| Wan2.1-VACE | 4.00 | 0.1633 | 0.5204 | 3.0923 | 3.8582 | 3.4790 | 3.5198 | 3.0925 |
 
 Native 50-step inference used `caption_v4`. Against original H3, paired 95% intervals were above zero for video technical quality (VTQ) and sound source correctness (SC). Differences in checklists and review procedures limit cross-source comparisons. Evaluation of the converted SDK is pending.
 
@@ -60,7 +72,7 @@ Native 50-step inference used `caption_v4`. Against original H3, paired 95% inte
 
 The [EverWorld roadmap](https://everworld.games/en/guide/) follows the same harbor. In **Play**, you can ring the bell, open the map and see the changes when you turn back. **Compose** gives creators control of the paths and rules connecting the shop, the docks and the lighthouse. In **Evolve**, a guide can remember your agreement and revise the plan with you when you change course.
 
-Omni contributes the audiovisual generation capability. The next step is to accept new actions during generation, bring down response time and measure whether object state, character identity and sound persist across successive clips.
+Omni contributes the audiovisual generation capability. Our long-term goal is state-of-the-art, open-source real-time interactive video generation. The next step is to accept new actions during generation, bring down response time and measure whether object state, character identity and sound persist across successive clips.
 
 
 *First and last frames · Select the frame to play with sound.* [Text to video](pages/assets/videos/unified_t2va.mp4) · [Multimodal references](pages/assets/videos/unified_ref2va.mp4)

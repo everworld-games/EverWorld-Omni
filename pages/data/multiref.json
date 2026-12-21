@@ -55,7 +55,8 @@
       "rank13": 2.69,
       "rank4": 2.5,
       "mean9": 4.6637,
-      "place": 1
+      "place": 1,
+      "access": "closed"
     },
     {
       "model": "Gemini-Omni",
@@ -95,7 +96,8 @@
       "rank13": 3.62,
       "rank4": 3.25,
       "mean9": 4.6052,
-      "place": 2
+      "place": 2,
+      "access": "closed"
     },
     {
       "model": "EverWorld-Omni 1.0",
@@ -149,7 +151,10 @@
       "rank13": 3.69,
       "rank4": 3,
       "mean9": 4.5414,
-      "place": 3
+      "place": 3,
+      "access": "preview",
+      "shared_rank": 1.43,
+      "shared_place": 1
     },
     {
       "model": "Kling 3.0",
@@ -189,7 +194,8 @@
       "rank13": 4.38,
       "rank4": 5.25,
       "mean9": 4.6283,
-      "place": 4
+      "place": 4,
+      "access": "closed"
     },
     {
       "model": "HappyHouse 1.1",
@@ -229,7 +235,8 @@
       "rank13": 4.46,
       "rank4": 5,
       "mean9": 4.5692,
-      "place": 5
+      "place": 5,
+      "access": "closed"
     },
     {
       "model": "MiniMax-H3 Ref",
@@ -283,7 +290,10 @@
       "rank13": 4.69,
       "rank4": 4,
       "mean9": 4.4941,
-      "place": 6
+      "place": 6,
+      "access": "weights",
+      "shared_rank": 1.71,
+      "shared_place": 2
     },
     {
       "model": "Wan 2.7",
@@ -323,7 +333,8 @@
       "rank13": 6.15,
       "rank4": 8.25,
       "mean9": 4.5328,
-      "place": 7
+      "place": 7,
+      "access": "closed"
     },
     {
       "model": "Vidu Q3-Mix",
@@ -363,7 +374,8 @@
       "rank13": 6.77,
       "rank4": 6.25,
       "mean9": 4.3364,
-      "place": 8
+      "place": 8,
+      "access": "closed"
     },
     {
       "model": "SkyReels-V3",
@@ -403,7 +415,10 @@
       "rank13": null,
       "rank4": null,
       "mean9": null,
-      "place": null
+      "place": null,
+      "access": "open",
+      "shared_rank": 2.86,
+      "shared_place": 3
     },
     {
       "model": "Wan2.1-VACE",
@@ -443,7 +458,10 @@
       "rank13": null,
       "rank4": null,
       "mean9": null,
-      "place": null
+      "place": null,
+      "access": "open",
+      "shared_rank": 4,
+      "shared_place": 4
     }
   ],
   "paired": {

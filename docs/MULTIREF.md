@@ -4,9 +4,31 @@
 
 The 50-step native model with caption_v4 completed 300 of 300 cases. Its mean rank across 13 metrics is **3.69** (#3 of 8 complete entries). Its four automated metrics average **3.00** in rank (#2). The mean of nine judge scores is **4.5414 / 5**.
 
-## Comparison with the paper’s open-source baselines
+## Overall comparison · closed and open models
 
-Omni scores above SkyReels-V3 and Wan2.1-VACE on all seven metrics reported for both (VTQ, EF, AQ, BC, DP, VT, TO). Their results cover video only. This comparison does not establish a ranking of open audio-video models on the six remaining metrics.
+| Place | Model | Access | Cases | Mean rank 13 ↓ | Mean rank 4 ↓ | Judge mean ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Seedance 2.0 | Closed | 282/300 | 2.69 | 2.50 | 4.6637 |
+| 2 | Gemini-Omni | Closed | 245/300 | 3.62 | 3.25 | 4.6052 |
+| 3 | **EverWorld-Omni 1.0** | Preview | 300/300 | 3.69 | 3.00 | 4.5414 |
+| 4 | Kling 3.0 | Closed | 300/300 | 4.38 | 5.25 | 4.6283 |
+| 5 | HappyHouse 1.1 | Closed | 300/300 | 4.46 | 5.00 | 4.5692 |
+| 6 | MiniMax-H3 Ref | Open weights | 300/300 | 4.69 | 4.00 | 4.4941 |
+| 7 | Wan 2.7 | Closed | 300/300 | 6.15 | 8.25 | 4.5328 |
+| 8 | Vidu Q3-Mix | Closed | 300/300 | 6.77 | 6.25 | 4.3364 |
+| — | SkyReels-V3 | Open | 300/300 | — | — | — |
+| — | Wan2.1-VACE | Open | 300/300 | — | — | — |
+
+## Open-source and open-weight baselines · seven shared metrics
+
+| Model | Mean rank 7 ↓ | VTQ | EF | AQ | BC | DP | VT | TO |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **EverWorld-Omni 1.0** | 1.43 | **0.2141** | **0.6024** | 3.7333 | **4.9300** | **4.3196** | 4.5617 | 4.7511 |
+| MiniMax-H3 Ref | 1.71 | 0.2027 | 0.5997 | **3.7500** | 4.9044 | 4.2324 | **4.5747** | **4.8097** |
+| SkyReels-V3 | 2.86 | 0.2062 | 0.5720 | 3.3761 | 4.2410 | 4.0200 | 3.6126 | 3.0944 |
+| Wan2.1-VACE | 4.00 | 0.1633 | 0.5204 | 3.0923 | 3.8582 | 3.4790 | 3.5198 | 3.0925 |
+
+We rank these four entries separately on the seven metrics they all report. The Omni preview leads in VTQ, EF, BC and DP. Original H3 leads in AQ, VT and TO. Omni scores above both open-source models in the paper on all seven. The six audio-related metrics are unavailable for SkyReels-V3 and Wan2.1-VACE. This subset does not measure audio leadership.
 
 ## How to read the tables
 

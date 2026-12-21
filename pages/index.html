@@ -71,7 +71,7 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 <div>
 <div class="eyebrow">EverWorld &nbsp;/&nbsp; Joint audio &amp; video &nbsp;·&nbsp; 50 steps</div>
 <h1>EverWorld<br> Omni <em>1.0</em></h1>
-<p class="lead">One 33B transformer generates video and stereo sound from text, a first frame, two keyframes or multimodal references.</p>
+<p class="lead">Our first EverWorld model to unify H3’s FL2VA and Ref2VA weights. One 33B audiovisual foundation model supports four modes on the path to real-time interaction.</p>
 <div class="actions">
 <a class="primary" href="#base">Explore Base &nbsp;↓</a>
 <a href="#scores">View leaderboard &nbsp;↓</a>
@@ -121,6 +121,7 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 <p>Omni scores higher than the paper’s two open-source baselines on all seven shared metrics. We rank eight published entries and two local runs. Two video-only models lack audio scores, leaving eight complete entries.</p></div>
 <div class="downloads"><a download href="data/multiref.csv">CSV ↓</a><a download href="data/multiref.json">JSON ↓</a></div>
 </div>
+<h3>Overall comparison · open and closed models</h3>
 <div class="tools">
 <div class="switch" role="group" aria-label="Metrics" id="groups">
 <button type="button" aria-pressed="true" data-group="auto">Automated · 4</button>
@@ -207,6 +208,69 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 </div>
 <p class="note">Underlines indicate the highest score. Local results use native 50-step inference with caption_v4. SDK reproduction is pending. External results come from
 <a href="https://arxiv.org/html/2607.14189v1">MultiRef-Compass v1 · Tables 2 &amp; 3</a>. Differences in review procedures limit cross-source comparisons.</p>
+<h3>Open-source and open-weight model comparison</h3>
+<p class="note">The Omni preview ranks #1 of 4 on seven shared metrics with a mean rank of 1.43. We recompute ranks within these four entries.</p>
+<div class="frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Mean rank 7 ↓</th>
+<th style="text-align: right;">VTQ</th>
+<th style="text-align: right;">EF</th>
+<th style="text-align: right;">AQ</th>
+<th style="text-align: right;">BC</th>
+<th style="text-align: right;">DP</th>
+<th style="text-align: right;">VT</th>
+<th style="text-align: right;">TO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EverWorld-Omni 1.0</strong></td>
+<td style="text-align: right;">1.43</td>
+<td style="text-align: right;"><strong>0.2141</strong></td>
+<td style="text-align: right;"><strong>0.6024</strong></td>
+<td style="text-align: right;">3.7333</td>
+<td style="text-align: right;"><strong>4.9300</strong></td>
+<td style="text-align: right;"><strong>4.3196</strong></td>
+<td style="text-align: right;">4.5617</td>
+<td style="text-align: right;">4.7511</td>
+</tr>
+<tr>
+<td>MiniMax-H3 Ref</td>
+<td style="text-align: right;">1.71</td>
+<td style="text-align: right;">0.2027</td>
+<td style="text-align: right;">0.5997</td>
+<td style="text-align: right;"><strong>3.7500</strong></td>
+<td style="text-align: right;">4.9044</td>
+<td style="text-align: right;">4.2324</td>
+<td style="text-align: right;"><strong>4.5747</strong></td>
+<td style="text-align: right;"><strong>4.8097</strong></td>
+</tr>
+<tr>
+<td>SkyReels-V3</td>
+<td style="text-align: right;">2.86</td>
+<td style="text-align: right;">0.2062</td>
+<td style="text-align: right;">0.5720</td>
+<td style="text-align: right;">3.3761</td>
+<td style="text-align: right;">4.2410</td>
+<td style="text-align: right;">4.0200</td>
+<td style="text-align: right;">3.6126</td>
+<td style="text-align: right;">3.0944</td>
+</tr>
+<tr>
+<td>Wan2.1-VACE</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">0.1633</td>
+<td style="text-align: right;">0.5204</td>
+<td style="text-align: right;">3.0923</td>
+<td style="text-align: right;">3.8582</td>
+<td style="text-align: right;">3.4790</td>
+<td style="text-align: right;">3.5198</td>
+<td style="text-align: right;">3.0925</td>
+</tr>
+</tbody>
+</table></div>
 
 <details>
 <summary>Paired scores · Omni 1.0 vs MiniMax-H3 Ref &nbsp; / &nbsp; 95% CI</summary>
