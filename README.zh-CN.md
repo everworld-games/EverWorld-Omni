@@ -83,14 +83,16 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 
 ## 同题对照 · 参考图、提示词与生成结果
 
-每组使用相同的三张参考图、原始英文提示词和随机种子。两边各自扩写。下图截取同一时刻的画面，左侧为 Omni，右侧为原版 H3 Ref2VA。画面差异反映两套完整生成流程。
+每组使用相同的三张参考图、原始英文提示词和随机种子。两边各自扩写。左侧为 Omni，右侧为原版 H3 Ref2VA。点击动图可打开完整同步视频。MP4 默认播放 Omni 原声，在支持多音轨的播放器中可切换到 H3。
 
 
 ### 01　丝绒戏服
 
 > 提示词节选（中译） · 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。
 
-[![丝绒戏服 · Omni / H3 · 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。](pages/assets/comparison/velvet.jpg)](pages/assets/comparison/velvet.jpg)
+[![丝绒戏服 · Omni / H3 · 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
+
+**[▶ 播放完整双屏视频 · 10 秒](pages/assets/comparison/velvet.mp4)**　·　[查看同一时刻的静帧](pages/assets/comparison/velvet.jpg)
 
 看小猫的衣帽。Omni 的小猫穿上深色丝绒戏服，H3 的小猫仍戴着蘑菇帽、披着绿斗篷。
 
@@ -108,7 +110,9 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 
 > 提示词节选（中译） · 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。
 
-[![排练室系鞋带 · Omni / H3 · 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。](pages/assets/comparison/laces.jpg)](pages/assets/comparison/laces.jpg)
+[![排练室系鞋带 · Omni / H3 · 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
+
+**[▶ 播放完整双屏视频 · 10 秒](pages/assets/comparison/laces.mp4)**　·　[查看同一时刻的静帧](pages/assets/comparison/laces.jpg)
 
 看蹲下系鞋带的人。Omni 画面里她穿薄荷绿夹克和白裤，H3 画面里她仍穿着参考图中的黑衣黑裤。
 
@@ -126,7 +130,9 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 
 > 提示词节选（中译） · 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。
 
-[![海底快门 · Omni / H3 · 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。](pages/assets/comparison/reef.jpg)](pages/assets/comparison/reef.jpg)
+[![海底快门 · Omni / H3 · 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+
+**[▶ 播放完整双屏视频 · 10 秒](pages/assets/comparison/reef.mp4)**　·　[查看同一时刻的静帧](pages/assets/comparison/reef.jpg)
 
 看拿相机的角色。Omni 保留了图 1 的护耳帽和绿围巾，H3 露出圆耳朵，省去了帽子和围巾。
 

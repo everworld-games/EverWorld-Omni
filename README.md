@@ -82,14 +82,16 @@ We include Pika and HyperFlow in the architecture comparison only. Comparable B1
 
 ## From references to results
 
-Each pair starts with the same three images, original prompt and seed. Each model uses its own prompt rewrite, so these examples compare the full pipelines. Each still compares the same timestamp. Omni is on the left and original H3 Ref2VA is on the right.
+Each pair starts with the same three images, original prompt and seed. Each model uses its own prompt rewrite, so these examples compare the full pipelines. Omni is on the left and original H3 Ref2VA on the right. Select a preview to open the full comparison. The MP4 plays Omni’s audio by default. Select the second track in a compatible player to hear H3.
 
 
 ### 01　Velvet on stage
 
 > Prompt excerpt · @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat
 
-[![Velvet on stage · Omni / H3 · @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat](pages/assets/comparison/velvet.jpg)](pages/assets/comparison/velvet.jpg)
+[![Velvet on stage · Omni / H3 · @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
+
+**[▶ Watch the full comparison · 10s](pages/assets/comparison/velvet.mp4)**　·　[View matched stills](pages/assets/comparison/velvet.jpg)
 
 Compare the costumes. The cat wears dark velvet in Omni. In H3 it keeps the mushroom hat and green cape.
 
@@ -107,7 +109,9 @@ The prompt requests a new outfit. Omni’s rewrite keeps the cat’s face and ch
 
 > Prompt excerpt · @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.
 
-[![Lacing up for rehearsal · Omni / H3 · @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.](pages/assets/comparison/laces.jpg)](pages/assets/comparison/laces.jpg)
+[![Lacing up for rehearsal · Omni / H3 · @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
+
+**[▶ Watch the full comparison · 10s](pages/assets/comparison/laces.mp4)**　·　[View matched stills](pages/assets/comparison/laces.jpg)
 
 Look at the woman kneeling by the shoe. She wears the requested mint jacket and white pants in Omni. In H3 she keeps the black outfit from the reference.
 
@@ -125,7 +129,9 @@ Both rewrites assign the adjustment to the woman in image 2. Omni changes her cl
 
 > Prompt excerpt · @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2
 
-[![Underwater shutter · Omni / H3 · @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2](pages/assets/comparison/reef.jpg)](pages/assets/comparison/reef.jpg)
+[![Underwater shutter · Omni / H3 · @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+
+**[▶ Watch the full comparison · 10s](pages/assets/comparison/reef.mp4)**　·　[View matched stills](pages/assets/comparison/reef.jpg)
 
 Compare the camera operator’s outfit. Omni keeps both from image 1. H3 shows round ears and omits both accessories.
 

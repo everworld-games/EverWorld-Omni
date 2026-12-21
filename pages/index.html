@@ -498,13 +498,14 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 </section>
 <section class="content" id="compare">
 <span class="counter">03 &nbsp;/&nbsp; Side by side</span>
-<h2>Same inputs, same instant</h2>
+<h2>From references to results</h2>
 
-<p class="note">Omni is on the left and MiniMax-H3 Ref2VA on the right. Each pair starts from the same three images, original prompt and seed, with separate rewrites. Both frames are taken at the same timestamp.</p>
+<p class="note">Omni is on the left and MiniMax-H3 Ref2VA on the right. Each pair starts from the same three images, original prompt and seed, with separate rewrites. The synchronized MP4 plays Omni’s audio by default. Download it to select the H3 track in a compatible player.</p>
 
 <article class="scene">
 <h3><span><span class="counter">01</span>　Velvet on stage</span><a href="assets/comparison/velvet.jpg">View full size ↗</a></h3>
-<a href="assets/comparison/velvet.jpg"><img class="series-img" loading="lazy" src="assets/comparison/velvet.jpg" alt="@Image1 wears a gothic velvet coat with dark metal accessories and a matching hat"></a>
+<video class="series-img" controls playsinline preload="none" poster="assets/comparison/velvet.jpg" src="assets/comparison/velvet.mp4" aria-label="Velvet on stage"></video>
+<a download href="assets/comparison/velvet.mp4">Download dual-audio video ↓</a>
 <p>Compare the costumes. The cat wears dark velvet in Omni. In H3 it keeps the mushroom hat and green cape.</p>
 <p class="note">The prompt requests a new outfit. Omni’s rewrite keeps the cat’s face and changes the clothes. H3’s rewrite calls for the original mushroom hat and green cape.</p>
 <details><summary>Full original prompt</summary><p lang="en">@Image1, @Image2, and @Image3 show the same person. @Image1; Scene 1: A wide establishing shot in a toy animation style. A fairy-tale strings track supports the setting. @Image1 stands in the backstage of a small theater, framed by heavy, draped velvet curtains. @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat, maintaining a forward-facing posture with a neutral, curious expression. Scene 2: A medium shot. @Image2 slowly rotates to the left, peering into the dim theater wings with a side-facing posture. The dark metal buttons and a pendant catch the faint stage light. Scene 3: A close-up shot. @Image3 briskly turns back to face forward, shifting to an expression of calm determination. Detailed dark metal earrings and a brooch are visible on the velvet attire. Scene 4: A final holding shot. @Image1 reveals a small ornate scroll, holding it firmly. @Image1 maintains a stable, poised stance against the velvet backdrop, looking directly ahead with a subtle, confident smile.</p></details>
@@ -512,7 +513,8 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 
 <article class="scene">
 <h3><span><span class="counter">02</span>　Lacing up for rehearsal</span><a href="assets/comparison/laces.jpg">View full size ↗</a></h3>
-<a href="assets/comparison/laces.jpg"><img class="series-img" loading="lazy" src="assets/comparison/laces.jpg" alt="@Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3."></a>
+<video class="series-img" controls playsinline preload="none" poster="assets/comparison/laces.jpg" src="assets/comparison/laces.mp4" aria-label="Lacing up for rehearsal"></video>
+<a download href="assets/comparison/laces.mp4">Download dual-audio video ↓</a>
 <p>Look at the woman kneeling by the shoe. She wears the requested mint jacket and white pants in Omni. In H3 she keeps the black outfit from the reference.</p>
 <p class="note">Both rewrites assign the adjustment to the woman in image 2. Omni changes her clothes and keeps her patterned scarf. H3 explicitly retains her original black outfit.</p>
 <details><summary>Full original prompt</summary><p lang="en">@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a large industrial rehearsal room with raw architectural details and work lights, @Image1 slides one foot into @Image3. An ambient music track supports the setting. @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3. The sound of footsteps accompanies the action. @Image2 pulls the back of @Image3 into place and then tightens @Image3 firmly, with the focused lighting of the rehearsal space highlighting the action throughout the sequence.</p></details>
@@ -520,7 +522,8 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 
 <article class="scene">
 <h3><span><span class="counter">03</span>　Underwater shutter</span><a href="assets/comparison/reef.jpg">View full size ↗</a></h3>
-<a href="assets/comparison/reef.jpg"><img class="series-img" loading="lazy" src="assets/comparison/reef.jpg" alt="@Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2"></a>
+<video class="series-img" controls playsinline preload="none" poster="assets/comparison/reef.jpg" src="assets/comparison/reef.mp4" aria-label="Underwater shutter"></video>
+<a download href="assets/comparison/reef.mp4">Download dual-audio video ↓</a>
 <p>Compare the camera operator’s outfit. Omni keeps both from image 1. H3 shows round ears and omits both accessories.</p>
 <p class="note">The prompt calls for a purple vest and rounded boots. Omni’s rewrite also names the hat and scarf. H3’s rewrite emphasizes cheeks and round ears.</p>
 <details><summary>Full original prompt</summary><p lang="en">@Image1 is the person, @Image2 is the object, and @Image3 is the background. In a cartoon style, @Image1, who is @Image1, is exploring @Image3&#39;s underwater coral reef. @Image1 wears a purple adventure vest with orange trim and rounded boots. As the sequence continues, @Image1 says, &#34;This place makes the moment feel real&#34;. @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2, and presses the button on @Image2 to capture the surroundings.</p></details>
@@ -615,6 +618,11 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 <footer><p>EverWorld-Omni-1.0 &nbsp;·&nbsp; SDK Apache-2.0<br>MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.</p><a href="#top">Back to top ↑</a></footer>
 <script>
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+for (const movie of all('#compare video')) {
+  movie.addEventListener('play', () => {
+    for (const other of all('#compare video')) if (other !== movie) other.pause();
+  });
+}
 const choices = (id, onClick) => {
   const buttons = all('#'+id+' button');
   buttons.forEach(btn => btn.addEventListener('click', () => {
