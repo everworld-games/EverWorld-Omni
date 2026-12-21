@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>EverWorld-Omni 1.0 · Pushing the Frontier of Open Video Generation · Private Preview</title>
+<title>EverWorld-Omni 1.0 · An All-in-One Open Multimodal Video Foundation Model · Private Preview</title>
 <style>
 :root{--ink:#1b1a17;--paper:#faf9f5;--accent:#ac3d1d;--light:#f7e6d5;--rule:#d8d5cb;--soft:#625f58;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:15px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -104,6 +104,11 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 @media(max-width:1040px){.charts{grid-template-columns:1fr}.rank-row{grid-template-columns:2em 11em 1fr 3.1em}.chart-copy{margin-top:18px}}
 @media(max-width:900px){.cols,#videos{grid-template-columns:1fr;gap:24px}.wordmark{font-size:18px}.strip div{padding:0 6%}#modes{display:flex;gap:6px;flex-wrap:wrap;border:0;margin-top:16px}#modes button{padding:10px;border:1px solid var(--rule);border-radius:4px}#modes button b{padding:0}#modes button span{display:none}.method{grid-template-columns:1fr;gap:12px}.hero h1{max-width:100%}.winners{gap:14px}.winners p{font-size:14px}}
 @media(max-width:640px){body{font-size:15px}header{padding:15px 0;gap:10px}nav{font-size:13px;gap:9px 14px}.hero h1{font-size:clamp(38px,9.3vw,55px);margin:15px 0 18px}.eyebrow{font-size:12px}.strip{grid-template-columns:1fr 1fr;gap:22px 0;padding:22px 0;margin-top:22px}.strip div:nth-child(3){border:none;padding-left:0}.strip small{font-size:12px}.strip span{font-size:14px}.strip strong{font-size:36px}figcaption{align-items:flex-start;font-size:12px}.switch button{padding:9px 10px}th,td{padding:11px 10px;font-size:12px}th:first-child,td:first-child{max-width:135px;white-space:normal;font-size:12px;min-width:105px}.tools{padding-top:20px}.actions{margin-top:19px}.filelist{font-size:14px}.downloads a{font-size:12px}.rank-row{grid-template-columns:1.7em 9.8em 1fr 2.7em;gap:6px;font-size:clamp(11px,3.25vw,14px);padding:11px 3px}.standings{padding:14px 10px}.winners{grid-template-columns:1fr;gap:0}.winners div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 12px;padding:14px 0;border-bottom:none}.winners div:last-child{border-bottom:1px solid var(--rule)}.winners strong{grid-row:1/3;grid-column:2}.winners p{margin-top:0}.winners small{font-size:12px}.closing p{font-size:clamp(25px,6.5vw,34px)}.lead{font-size:16px}}
+.hero h1{max-width:none;line-height:1.12;font-size:clamp(36px,5.1vw,72px);letter-spacing:-.045em}
+.hero h1 span{display:block;color:var(--accent);font-size:.8em;margin-top:.08em}
+.hero h1:lang(zh){font-size:clamp(23px,6.9vw,72px);letter-spacing:-.025em}
+.hero h1:lang(zh) span{font-size:1em}
+.hero .lead+.lead{margin-top:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -133,9 +138,9 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 <main id="top">
 <section class="hero">
 <div class="eyebrow">EverWorld-Omni 1.0 &nbsp; / &nbsp; 33B</div>
-<h1>Pushing the Frontier of Open Video Generation</h1>
-<p class="lead"><strong>First among open models and third overall on MultiRef-Compass.</strong>
-EverWorld-Omni 1.0 is a 33B multimodal video foundation model competing alongside closed flagships Seedance 2.0 and Gemini-Omni.</p>
+<h1>Open Video Generation at the Frontier. <span>Building Towards Real-Time Interactive Worlds.</span></h1>
+<p class="lead"><strong>An All-in-One Open Multimodal Video Foundation Model</strong></p>
+<p class="lead">Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together.</p>
 <div class="strip">
 <div><strong>#1/4</strong><span>Open models</span><small>7 shared video metrics</small></div>
 <div><strong>#3/8</strong><span>Overall</span><small>Mean rank on 13 metrics</small></div>

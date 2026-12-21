@@ -1,22 +1,20 @@
-# EverWorld-Omni 1.0
 
 
+**EverWorld-Omni 1.0**　·　[English](README.md)
 
-### 探索开源视频生成的能力上限
+# 开源视频生成的前沿，实时交互世界的起点。
 
-**MultiRef-Compass 开放模型第一，开闭源综合第三。**
+### All-in-One 开源多模态视频生成基础模型
 
-EverWorld-Omni 1.0 是一个 **33B 多模态视频基础模型**，也是 EverWorld 迈向开源 SOTA 级实时交互世界模型的首个大规模生成模型。
+从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐。
 
-在多模态参考生成任务中，Omni 在 **13 项指标中的 9 项超越原版 MiniMax-H3**，并在角色绑定、声源正确性和语音内容准确性三个维度取得包括闭源旗舰在内的全场第一。
-
-| 🏆 第 1 | 🥉 第 3 | 9 / 13 | 3 项第一 |
+| 第 1 | 第 3 | 9 / 13 | 3 项第一 |
 |:---:|:---:|:---:|:---:|
 | 开放模型 | 开闭源综合 | 超越 MiniMax-H3 | 单项全场领先 |
 
-**[▶ 观看演示](#videos)　[模型权重](docs/WEIGHTS.md)　[评测榜单](#multiref)　[快速开始](#quickstart)**　·　[English](README.md)
+**[▶ 观看演示](#videos)　[模型权重](docs/WEIGHTS.md)　[评测榜单](#multiref)　[快速开始](#quickstart)**　[技术路线](#roadmap)
 
-<sub>50 步 Base 私有预览，权重尚未公开。排名由本项目基于 MultiRef-Compass B1–B3 重算，开放榜比较 4 款模型，总榜比较 8 款成绩完整的模型。</sub>
+<sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 私有预览，权重尚未公开。</sub>
 
 
 <a id="videos"></a>
@@ -30,7 +28,7 @@ EverWorld-Omni 1.0 是一个 **33B 多模态视频基础模型**，也是 EverWo
 
 ## 与全球领先的视频模型同场竞技
 
-**开闭源总榜第三，仅次于 Seedance 2.0 和 Gemini-Omni。** 在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
+**MultiRef-Compass 开放模型第一，开闭源综合第三。** 总榜仅次于 Seedance 2.0 和 Gemini-Omni。在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
 
 ![开闭源总榜 · 13 项平均名次，越低越好](pages/assets/feature/overall-zh.png)
 
@@ -155,7 +153,7 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 
 <a id="roadmap"></a>
 
-## 开源视频生成的前沿，实时交互世界的起点。
+## 从 1.5B 到 33B，走向实时交互世界
 
 [**EverWorld**](https://everworld.games/zh/) 的目标是构建世界领先的开源实时交互世界模型，让每个人都能创造并进入一个可以实时交互的虚拟世界。
 

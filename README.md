@@ -1,22 +1,22 @@
-# EverWorld-Omni 1.0
 
 
+**EverWorld-Omni 1.0**　·　[简体中文](README.zh-CN.md)
 
-### Pushing the Frontier of Open Video Generation
+# Open Video Generation at the Frontier.
 
-**MultiRef-Compass · #1 among open models · #3 overall**
+### Building Towards Real-Time Interactive Worlds.
 
-EverWorld-Omni 1.0 is a **33B multimodal video foundation model** that brings open video generation into direct competition with leading proprietary models.
+**An All-in-One Open Multimodal Video Foundation Model**
 
-It surpasses MiniMax-H3 on **9 of 13 metrics**, ranks first among open models in our MultiRef-Compass comparison, and leads the full field in character binding, sound source correctness and speech content accuracy.
+Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together.
 
-| 🏆 #1 | 🥉 #3 | 9 / 13 | 3 × #1 |
+| #1 | #3 | 9 / 13 | 3 × #1 |
 |:---:|:---:|:---:|:---:|
 | Open Models | Overall | Ahead of MiniMax-H3 | Best-in-Class Metrics |
 
-**[▶ Watch Demo](#videos)　[Model Weights](docs/WEIGHTS.md)　[Benchmark](#multiref)　[Quick Start](#quickstart)**　·　[简体中文](README.zh-CN.md)
+**[▶ Watch Demo](#videos)　[Model Weights](docs/WEIGHTS.md)　[Benchmark](#multiref)　[Quick Start](#quickstart)**　[Roadmap](#roadmap)
 
-<sub>Private preview of the 50-step Base. Weights are pending release. We recomputed MultiRef-Compass B1–B3 ranks for four open models and 8 models with complete results overall.</sub>
+<sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base is in private preview. Weights are pending release.</sub>
 
 
 <a id="videos"></a>
@@ -30,7 +30,7 @@ It surpasses MiniMax-H3 on **9 of 13 metrics**, ranks first among open models in
 
 ## Competing with the World's Leading Video Models
 
-**Third overall, behind only Seedance 2.0 and Gemini-Omni.** Across 13 metrics, Omni ranks ahead of Kling 3.0, HappyHouse 1.1, MiniMax-H3, Wan 2.7 and Vidu Q3-Mix.
+**First among open models and third overall in our MultiRef-Compass comparison.** Only Seedance 2.0 and Gemini-Omni rank higher. Across 13 metrics, Omni ranks ahead of Kling 3.0, HappyHouse 1.1, MiniMax-H3, Wan 2.7 and Vidu Q3-Mix.
 
 ![Overall · Mean rank across 13 metrics, lower is better](pages/assets/feature/overall-en.png)
 
@@ -154,9 +154,7 @@ Images and prompts from [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef
 
 <a id="roadmap"></a>
 
-## Open Video Generation at the Frontier.
-
-### Building Towards Real-Time Interactive Worlds.
+## From 1.5B to 33B · The road to real-time interaction
 
 [**EverWorld**](https://everworld.games/en/) aims to build a world-leading open real-time world model so anyone can create a virtual world, step inside and interact with it.
 
