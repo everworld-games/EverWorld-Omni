@@ -1,29 +1,20 @@
 
 
-**EverWorld-Omni 1.0**　·　[简体中文](README.zh-CN.md)
+# EverWorld-Omni 1.0
 
-# Open Video Generation at the Frontier.
-
-### Building Towards Real-Time Interactive Worlds.
-
-**An All-in-One Open Multimodal Video Foundation Model**
+### An All-in-One Open Multimodal Video Foundation Model
 
 Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together.
+
+Our goal is to build the world’s most capable open model for multimodal video generation, so anyone can create a world and interact with it in real time.
 
 | #1 | #3 | 9 / 13 | 3 × #1 |
 |:---:|:---:|:---:|:---:|
 | Open Models | Overall | Ahead of MiniMax-H3 | Best-in-Class Metrics |
 
-**[▶ Watch Demo](#videos)　[Model Weights](docs/WEIGHTS.md)　[Benchmark](#multiref)　[Quick Start](#quickstart)**　[Roadmap](#roadmap)
+**[Benchmark](#multiref)　[Compare](#compare)　[Model Weights](docs/WEIGHTS.md)　[Quick Start](#quickstart)　[Roadmap](#roadmap)**　·　[简体中文](README.zh-CN.md)
 
 <sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base is in private preview. Weights are pending release.</sub>
-
-
-<a id="videos"></a>
-
-[![Omni showreel · Silhouette, ensemble dance and banquet](pages/assets/feature/showreel.webp)](pages/assets/feature/showreel.mp4)
-
-[**▶ Watch with sound**](pages/assets/feature/showreel.mp4)　·　Full clips　[Silhouette](pages/assets/videos/unified_fl2va.mp4)　[Ensemble dance](pages/assets/videos/unified_t2va.mp4)　[Banquet](pages/assets/videos/unified_ref2va.mp4)　·　[Compare with H3 ↓](#compare)
 
 
 <a id="multiref"></a>
@@ -91,16 +82,16 @@ We include Pika and HyperFlow in the architecture comparison only. Comparable B1
 
 ## From references to results
 
-Each pair starts with the same three images, original prompt and seed. Each model uses its own prompt rewrite, so these clips compare the full pipelines. Select an animation for the full-speed video with both soundtracks. Omni is on the left and original H3 Ref2VA is on the right.
+Each pair starts with the same three images, original prompt and seed. Each model uses its own prompt rewrite, so these examples compare the full pipelines. Each still compares the same timestamp. Omni is on the left and original H3 Ref2VA is on the right.
 
 
 ### 01　Velvet on stage
 
 > Prompt excerpt · @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat
 
-[![Velvet on stage · Omni / H3](pages/assets/comparison/preview.webp)](pages/assets/comparison/velvet.mp4)
+[![Velvet on stage · Omni / H3 · @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat](pages/assets/comparison/velvet.jpg)](pages/assets/comparison/velvet.jpg)
 
-[▶ Full clip](pages/assets/comparison/velvet.mp4)　Watch the last two seconds. The cat wears dark velvet in Omni. In H3 it keeps the mushroom hat and green cape.
+Compare the costumes. The cat wears dark velvet in Omni. In H3 it keeps the mushroom hat and green cape.
 
 The prompt requests a new outfit. Omni’s rewrite keeps the cat’s face and changes the clothes. H3’s rewrite calls for the original mushroom hat and green cape.
 
@@ -112,20 +103,20 @@ The prompt requests a new outfit. Omni’s rewrite keeps the cat’s face and ch
 </details>
 
 
-### 02　Trying on shades
+### 02　Lacing up for rehearsal
 
-> Prompt excerpt · @Image1 says, "Are the lenses sitting straight?". @Image2 says, "A little higher on the bridge."
+> Prompt excerpt · @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.
 
-[![Trying on shades · Omni / H3](pages/assets/comparison/lenses.webp)](pages/assets/comparison/lenses.mp4)
+[![Lacing up for rehearsal · Omni / H3 · @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.](pages/assets/comparison/laces.jpg)](pages/assets/comparison/laces.jpg)
 
-[▶ Full clip](pages/assets/comparison/lenses.mp4)　Who is on screen during the exchange? Omni shows both speakers. H3 stays close to the woman trying on the glasses.
+Look at the woman kneeling by the shoe. She wears the requested mint jacket and white pants in Omni. In H3 she keeps the black outfit from the reference.
 
-Both rewrites keep one continuous shot and both lines. Omni specifies a two-shot. H3 focuses on the woman. The source does not mandate a two-shot and ends with an unfinished clause.
+Both rewrites assign the adjustment to the woman in image 2. Omni changes her clothes and keeps her patterned scarf. H3 explicitly retains her original black outfit.
 
 <details>
 <summary>Full original prompt</summary>
 
-<p lang="en">@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a single continuous shot, @Image1, wearing @Image1&#39;s bohemian layered shawl with an intricate vintage brooch and dangling artisan earrings, raises @Image3 toward @Image1&#39;s face. @Image1 is also wearing a wide-brimmed felt hat. The sound of plastic clicks of @Image3 being adjusted accompanies the action. @Image1 then smoothly slides @Image3 onto the bridge of @Image1&#39;s nose, settling them into place under natural lighting. As the sequence continues, @Image1 says, &#34;Are the lenses sitting straight?&#34;. @Image2 says, &#34;A little higher on the bridge.&#34;. @Image1 asks, &#39;</p>
+<p lang="en">@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a large industrial rehearsal room with raw architectural details and work lights, @Image1 slides one foot into @Image3. An ambient music track supports the setting. @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3. The sound of footsteps accompanies the action. @Image2 pulls the back of @Image3 into place and then tightens @Image3 firmly, with the focused lighting of the rehearsal space highlighting the action throughout the sequence.</p>
 
 </details>
 
@@ -134,9 +125,9 @@ Both rewrites keep one continuous shot and both lines. Omni specifies a two-shot
 
 > Prompt excerpt · @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2
 
-[![Underwater shutter · Omni / H3](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+[![Underwater shutter · Omni / H3 · @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2](pages/assets/comparison/reef.jpg)](pages/assets/comparison/reef.jpg)
 
-[▶ Full clip](pages/assets/comparison/reef.mp4)　Track the hat and scarf as the camera comes up. Omni keeps both from image 1. H3 shows round ears and omits both accessories.
+Compare the camera operator’s outfit. Omni keeps both from image 1. H3 shows round ears and omits both accessories.
 
 The prompt calls for a purple vest and rounded boots. Omni’s rewrite also names the hat and scarf. H3’s rewrite emphasizes cheeks and round ears.
 
@@ -148,7 +139,7 @@ The prompt calls for a purple vest and rounded boots. Omni’s rewrite also name
 </details>
 
 
-Images and prompts from [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef-Compass) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Images are scaled to fit. The animations show excerpts with Chinese translations.
+Images and prompts from [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef-Compass) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Images are scaled to fit. The comparisons show excerpts with Chinese translations.
 
 
 

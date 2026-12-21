@@ -1,27 +1,20 @@
 
 
-**EverWorld-Omni 1.0**　·　[English](README.md)
-
-# 开源视频生成的前沿，实时交互世界的起点。
+# EverWorld-Omni 1.0
 
 ### All-in-One 开源多模态视频生成基础模型
 
 从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐。
 
+我们的目标是打造全球最强的开源多模态视频生成模型，让每个人都能创造并进入一个可以实时交互的世界。
+
 | 第 1 | 第 3 | 9 / 13 | 3 项第一 |
 |:---:|:---:|:---:|:---:|
 | 开放模型 | 开闭源综合 | 超越 MiniMax-H3 | 单项全场领先 |
 
-**[▶ 观看演示](#videos)　[模型权重](docs/WEIGHTS.md)　[评测榜单](#multiref)　[快速开始](#quickstart)**　[技术路线](#roadmap)
+**[评测榜单](#multiref)　[同题对照](#compare)　[模型权重](docs/WEIGHTS.md)　[快速开始](#quickstart)　[技术路线](#roadmap)**　·　[English](README.md)
 
 <sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 私有预览，权重尚未公开。</sub>
-
-
-<a id="videos"></a>
-
-[![Omni 原声演示 · 逆光剪影、群舞与宴席](pages/assets/feature/showreel.webp)](pages/assets/feature/showreel.mp4)
-
-[**▶ 播放原声剪辑**](pages/assets/feature/showreel.mp4)　·　完整作品　[逆光剪影](pages/assets/videos/unified_fl2va.mp4)　[群舞](pages/assets/videos/unified_t2va.mp4)　[宴席](pages/assets/videos/unified_ref2va.mp4)　·　[与 H3 同题对比 ↓](#compare)
 
 
 <a id="multiref"></a>
@@ -88,18 +81,18 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 
 <a id="compare"></a>
 
-## 先看输入，再看成片
+## 同题对照 · 参考图、提示词与生成结果
 
-每组使用相同的三张参考图、原始英文提示词和随机种子。两边分别扩写，以下比较完整生成流程。点击动图可查看原速双音轨视频，左侧为 Omni，右侧为原版 H3 Ref2VA。
+每组使用相同的三张参考图、原始英文提示词和随机种子。两边各自扩写。下图截取同一时刻的画面，左侧为 Omni，右侧为原版 H3 Ref2VA。画面差异反映两套完整生成流程。
 
 
 ### 01　丝绒戏服
 
 > 提示词节选（中译） · 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。
 
-[![丝绒戏服 · Omni / H3](pages/assets/comparison/preview.webp)](pages/assets/comparison/velvet.mp4)
+[![丝绒戏服 · Omni / H3 · 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。](pages/assets/comparison/velvet.jpg)](pages/assets/comparison/velvet.jpg)
 
-[▶ 播放完整视频](pages/assets/comparison/velvet.mp4)　看最后两秒。Omni 的小猫穿上深色丝绒戏服，H3 的小猫仍戴着蘑菇帽、披着绿斗篷。
+看小猫的衣帽。Omni 的小猫穿上深色丝绒戏服，H3 的小猫仍戴着蘑菇帽、披着绿斗篷。
 
 原文明确要求换装。Omni 扩写保留猫的脸，替换衣帽。H3 扩写要求保留原来的蘑菇帽和绿斗篷。
 
@@ -111,20 +104,20 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 </details>
 
 
-### 02　试戴墨镜
+### 02　排练室系鞋带
 
-> 提示词节选（中译） · 图 1 问“眼镜戴正了吗？”图 2 答“再往鼻梁上推一点。”
+> 提示词节选（中译） · 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。
 
-[![试戴墨镜 · Omni / H3](pages/assets/comparison/lenses.webp)](pages/assets/comparison/lenses.mp4)
+[![排练室系鞋带 · Omni / H3 · 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。](pages/assets/comparison/laces.jpg)](pages/assets/comparison/laces.jpg)
 
-[▶ 播放完整视频](pages/assets/comparison/lenses.mp4)　两个人说话时，谁在画面里？Omni 拍到两位角色，H3 的近景始终跟着试戴墨镜的女子。
+看蹲下系鞋带的人。Omni 画面里她穿薄荷绿夹克和白裤，H3 画面里她仍穿着参考图中的黑衣黑裤。
 
-两边都保留了连续镜头和两句对白。Omni 明写两人同框，H3 强调跟拍女子。原文未指定两人必须同框，末尾有一个未完成的问句。
+两边都指定图 2 的人调整鞋子。Omni 扩写按提示词改了衣裤，保留花纹围巾。H3 扩写要求保留参考图中的整套黑色服装。
 
 <details>
 <summary>展开完整英文提示词</summary>
 
-<p lang="en">@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a single continuous shot, @Image1, wearing @Image1&#39;s bohemian layered shawl with an intricate vintage brooch and dangling artisan earrings, raises @Image3 toward @Image1&#39;s face. @Image1 is also wearing a wide-brimmed felt hat. The sound of plastic clicks of @Image3 being adjusted accompanies the action. @Image1 then smoothly slides @Image3 onto the bridge of @Image1&#39;s nose, settling them into place under natural lighting. As the sequence continues, @Image1 says, &#34;Are the lenses sitting straight?&#34;. @Image2 says, &#34;A little higher on the bridge.&#34;. @Image1 asks, &#39;</p>
+<p lang="en">@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a large industrial rehearsal room with raw architectural details and work lights, @Image1 slides one foot into @Image3. An ambient music track supports the setting. @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3. The sound of footsteps accompanies the action. @Image2 pulls the back of @Image3 into place and then tightens @Image3 firmly, with the focused lighting of the rehearsal space highlighting the action throughout the sequence.</p>
 
 </details>
 
@@ -133,9 +126,9 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 
 > 提示词节选（中译） · 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。
 
-[![海底快门 · Omni / H3](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+[![海底快门 · Omni / H3 · 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。](pages/assets/comparison/reef.jpg)](pages/assets/comparison/reef.jpg)
 
-[▶ 播放完整视频](pages/assets/comparison/reef.mp4)　从全景看到相机举起。Omni 保留了图 1 的护耳帽和绿围巾，H3 露出圆耳朵，省去了帽子和围巾。
+看拿相机的角色。Omni 保留了图 1 的护耳帽和绿围巾，H3 露出圆耳朵，省去了帽子和围巾。
 
 原文指定换上紫色背心和圆头靴。Omni 扩写还点名保留帽子和围巾，H3 扩写强调脸颊与圆耳朵。
 
@@ -147,7 +140,7 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 </details>
 
 
-参考图与英文提示词来自 [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef-Compass)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。参考图已等比缩放，动图展示原文节选与中文翻译。
+参考图与英文提示词来自 [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef-Compass)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。参考图已等比缩放，对照图展示原文节选与中文翻译。
 
 
 

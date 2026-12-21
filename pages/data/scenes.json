@@ -6,8 +6,8 @@
       "en": "Velvet on stage"
     },
     "cue": {
-      "zh": "看最后两秒。Omni 的小猫穿上深色丝绒戏服，H3 的小猫仍戴着蘑菇帽、披着绿斗篷。",
-      "en": "Watch the last two seconds. The cat wears dark velvet in Omni. In H3 it keeps the mushroom hat and green cape."
+      "zh": "看小猫的衣帽。Omni 的小猫穿上深色丝绒戏服，H3 的小猫仍戴着蘑菇帽、披着绿斗篷。",
+      "en": "Compare the costumes. The cat wears dark velvet in Omni. In H3 it keeps the mushroom hat and green cape."
     },
     "excerpt": {
       "en": "@Image1 wears a gothic velvet coat with dark metal accessories and a matching hat",
@@ -20,24 +20,24 @@
     "prompt": "@Image1, @Image2, and @Image3 show the same person. @Image1; Scene 1: A wide establishing shot in a toy animation style. A fairy-tale strings track supports the setting. @Image1 stands in the backstage of a small theater, framed by heavy, draped velvet curtains. @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat, maintaining a forward-facing posture with a neutral, curious expression. Scene 2: A medium shot. @Image2 slowly rotates to the left, peering into the dim theater wings with a side-facing posture. The dark metal buttons and a pendant catch the faint stage light. Scene 3: A close-up shot. @Image3 briskly turns back to face forward, shifting to an expression of calm determination. Detailed dark metal earrings and a brooch are visible on the velvet attire. Scene 4: A final holding shot. @Image1 reveals a small ornate scroll, holding it firmly. @Image1 maintains a stable, poised stance against the velvet backdrop, looking directly ahead with a subtle, confident smile."
   },
   {
-    "id": "lenses",
+    "id": "laces",
     "title": {
-      "zh": "试戴墨镜",
-      "en": "Trying on shades"
+      "zh": "排练室系鞋带",
+      "en": "Lacing up for rehearsal"
     },
     "cue": {
-      "zh": "两个人说话时，谁在画面里？Omni 拍到两位角色，H3 的近景始终跟着试戴墨镜的女子。",
-      "en": "Who is on screen during the exchange? Omni shows both speakers. H3 stays close to the woman trying on the glasses."
+      "zh": "看蹲下系鞋带的人。Omni 画面里她穿薄荷绿夹克和白裤，H3 画面里她仍穿着参考图中的黑衣黑裤。",
+      "en": "Look at the woman kneeling by the shoe. She wears the requested mint jacket and white pants in Omni. In H3 she keeps the black outfit from the reference."
     },
     "excerpt": {
-      "en": "@Image1 says, \"Are the lenses sitting straight?\". @Image2 says, \"A little higher on the bridge.\"",
-      "zh": "图 1 问“眼镜戴正了吗？”图 2 答“再往鼻梁上推一点。”"
+      "en": "@Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.",
+      "zh": "图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。"
     },
     "rewrite": {
-      "zh": "两边都保留了连续镜头和两句对白。Omni 明写两人同框，H3 强调跟拍女子。原文未指定两人必须同框，末尾有一个未完成的问句。",
-      "en": "Both rewrites keep one continuous shot and both lines. Omni specifies a two-shot. H3 focuses on the woman. The source does not mandate a two-shot and ends with an unfinished clause."
+      "zh": "两边都指定图 2 的人调整鞋子。Omni 扩写按提示词改了衣裤，保留花纹围巾。H3 扩写要求保留参考图中的整套黑色服装。",
+      "en": "Both rewrites assign the adjustment to the woman in image 2. Omni changes her clothes and keeps her patterned scarf. H3 explicitly retains her original black outfit."
     },
-    "prompt": "@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a single continuous shot, @Image1, wearing @Image1's bohemian layered shawl with an intricate vintage brooch and dangling artisan earrings, raises @Image3 toward @Image1's face. @Image1 is also wearing a wide-brimmed felt hat. The sound of plastic clicks of @Image3 being adjusted accompanies the action. @Image1 then smoothly slides @Image3 onto the bridge of @Image1's nose, settling them into place under natural lighting. As the sequence continues, @Image1 says, \"Are the lenses sitting straight?\". @Image2 says, \"A little higher on the bridge.\". @Image1 asks, '"
+    "prompt": "@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a large industrial rehearsal room with raw architectural details and work lights, @Image1 slides one foot into @Image3. An ambient music track supports the setting. @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3. The sound of footsteps accompanies the action. @Image2 pulls the back of @Image3 into place and then tightens @Image3 firmly, with the focused lighting of the rehearsal space highlighting the action throughout the sequence."
   },
   {
     "id": "reef",
@@ -46,8 +46,8 @@
       "en": "Underwater shutter"
     },
     "cue": {
-      "zh": "从全景看到相机举起。Omni 保留了图 1 的护耳帽和绿围巾，H3 露出圆耳朵，省去了帽子和围巾。",
-      "en": "Track the hat and scarf as the camera comes up. Omni keeps both from image 1. H3 shows round ears and omits both accessories."
+      "zh": "看拿相机的角色。Omni 保留了图 1 的护耳帽和绿围巾，H3 露出圆耳朵，省去了帽子和围巾。",
+      "en": "Compare the camera operator’s outfit. Omni keeps both from image 1. H3 shows round ears and omits both accessories."
     },
     "excerpt": {
       "en": "@Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2",
