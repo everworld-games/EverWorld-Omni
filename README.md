@@ -12,7 +12,7 @@ Our goal is to build the world’s most capable open model for multimodal video 
 |:---:|:---:|:---:|:---:|
 | Open Models | Overall | Ahead of MiniMax-H3 | Best-in-Class Metrics |
 
-**[Benchmark](#multiref)　[Compare](#compare)　[Model Weights](docs/WEIGHTS.md)　[Quick Start](#quickstart)　[Roadmap](#roadmap)**　·　[简体中文](README.zh-CN.md)
+**[Project Page](https://everworld.games/en/omni/)　[Benchmark](#multiref)　[Compare](#compare)　[Model Weights](docs/WEIGHTS.md)　[Quick Start](#quickstart)　[Roadmap](#roadmap)**　·　[简体中文](README.zh-CN.md)
 
 <sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base is in private preview. Weights are pending release.</sub>
 

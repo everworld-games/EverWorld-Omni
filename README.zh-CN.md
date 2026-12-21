@@ -12,7 +12,7 @@
 |:---:|:---:|:---:|:---:|
 | 开放模型 | 开闭源综合 | 超越 MiniMax-H3 | 单项全场领先 |
 
-**[评测榜单](#multiref)　[同题对照](#compare)　[模型权重](docs/WEIGHTS.md)　[快速开始](#quickstart)　[技术路线](#roadmap)**　·　[English](README.md)
+**[项目主页](https://everworld.games/zh/omni/)　[评测榜单](#multiref)　[同题对照](#compare)　[模型权重](docs/WEIGHTS.md)　[快速开始](#quickstart)　[技术路线](#roadmap)**　·　[English](README.md)
 
 <sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 私有预览，权重尚未公开。</sub>
 
