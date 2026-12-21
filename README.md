@@ -1,17 +1,16 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/banner-dark.svg">
-  <img src="pages/assets/readme/banner-light.svg" alt="EverWorld-Omni-1.0 — An All-in-One Open Multimodal Video Foundation Model" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/banner-en-dark.svg">
+  <img src="pages/assets/readme/banner-en-light.svg" alt="EverWorld-Omni-1.0 — An All-in-One Open Multimodal Video Foundation Model" width="900">
 </picture>
 
 <br>
 
-<a href="#scope-and-license"><img src="https://img.shields.io/badge/status-Private%20preview-ac3d1d?labelColor=1b1a17&style=flat-square" alt="Status: private preview"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SDK%20license-Apache--2.0-5f5b53?labelColor=1b1a17&style=flat-square" alt="SDK license: Apache-2.0"></a> <a href="docs/WEIGHTS.md"><img src="https://img.shields.io/badge/transformer-33B-5f5b53?labelColor=1b1a17&style=flat-square" alt="Transformer: 33B"></a> <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-5f5b53?labelColor=1b1a17&style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a> <a href="pyproject.toml"><img src="https://img.shields.io/badge/PyTorch-2.5%2B-5f5b53?labelColor=1b1a17&style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.5+"></a>
+<a href="#scope-and-license"><img src="https://img.shields.io/badge/status-Private%20preview-92e5cf?labelColor=0a1620&style=flat-square" alt="Status: private preview"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SDK%20license-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square" alt="SDK license: Apache-2.0"></a> <a href="docs/WEIGHTS.md"><img src="https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square" alt="Transformer: 33B"></a> <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a> <a href="pyproject.toml"><img src="https://img.shields.io/badge/PyTorch-2.5%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.5+"></a>
 
 Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together.
 Our goal is to build the world’s most capable open model for multimodal video generation, so anyone can create a world and interact with it in real time.
-
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/stats-en-dark.svg">
@@ -20,19 +19,28 @@ Our goal is to build the world’s most capable open model for multimodal video 
 
 </div>
 
-
 <div align="center">
 
-**[Compare](#compare)　·　[Benchmark](#multiref)　·　[Model weights](docs/WEIGHTS.md)　·　[Quick start](#quickstart)　·　[Roadmap](#roadmap)　·　[简体中文](README.zh-CN.md)**
+**[Samples](#compare)　·　[Benchmarks](#multiref)　·　[Architecture](#h3-comparison)　·　[Roadmap](#roadmap)　·　[Quickstart](#quickstart)　·　[Weights](docs/WEIGHTS.md)　·　[简体中文](README.zh-CN.md)**
 
 <sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base is in private preview. Weights are pending release.</sub>
 
 </div>
 
 
+<a id="highlights"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/spark-dark.svg"><img src="pages/assets/readme/icons/spark.svg" width="28" height="28" align="absmiddle" alt=""></picture> Highlights
+
+- <img src="pages/assets/readme/icons/chip.svg" width="20" height="20" align="absmiddle" alt=""> **One 33B transformer for every mode.** Text, first frame, first + last frames and multimodal references all route to the same model. No task-specific LoRAs.
+- <img src="pages/assets/readme/icons/film.svg" width="20" height="20" align="absmiddle" alt=""> **Picture and sound in one pass.** 24 fps video with 32 kHz stereo sound, 4–15 seconds per request, 50 Euler steps.
+- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **First among open models.** #1 of 4 open models and #3 of 8 overall on MultiRef-Compass B1–B3, with 300/300 generations completed.
+- <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **Ahead of the dedicated specialist.** Higher mean scores than MiniMax-H3 Ref2VA on 9 of 13 metrics across 300 matched pairs.
+
+
 <a id="compare"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> From references to results
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> Samples
 
 Each pair starts with the same three images, original prompt and seed. Each model uses its own prompt rewrite, so these examples compare the full pipelines. Omni is on the left and original H3 Ref2VA on the right. Select a preview to open the full comparison. The MP4 plays Omni’s audio by default. Select the second track in a compatible player to hear H3.
 
@@ -110,34 +118,32 @@ Images and prompts from [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef
 
 <a id="multiref"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> Competing with the World's Leading Video Models
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> Benchmarks
 
-**First among open models and third overall in our MultiRef-Compass comparison.** Only Seedance 2.0 and Gemini-Omni rank higher. Across 13 metrics, Omni ranks ahead of Kling 3.0, HappyHouse 1.1, MiniMax-H3, Wan 2.7 and Vidu Q3-Mix.
+**MultiRef-Compass B1–B3 · multi-reference generation.** Ranks are recomputed from the published scores and our local runs.
+
+### Overall leaderboard
+
+**First among open models, third overall.** Only Seedance 2.0 and Gemini-Omni rank higher. Across 13 metrics, Omni ranks ahead of Kling 3.0, HappyHouse 1.1, MiniMax-H3, Wan 2.7 and Vidu Q3-Mix.
 
 ![Overall · Mean rank across 13 metrics, lower is better](pages/assets/feature/overall-en.png)
 
 Omni completed **300/300** generations. Using the two-decimal values above, the gap between Omni (3.69) and second-place Gemini-Omni (3.62) is **0.07** in mean rank. That difference alone tells us neither the size of a quality gap nor its statistical significance.
 
-### First among open models
+### Open models
 
 Across the seven video metrics shared by all four open models, **Omni leads with a mean rank of 1.43**, followed by MiniMax-H3 Ref2VA, SkyReels-V3 and Wan2.1-VACE.
 
 ![Open models · Mean rank across 7 shared video metrics, lower is better](pages/assets/feature/open-en.png)
 
-**How we ranked the models**　We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.org/html/2607.14189v1) with local results for Omni and H3. We ranked every available score per metric and averaged the 13 ranks for complete entries. Two video-only models lack audio scores. We reranked the four open models on their shared metrics. Both comparisons include this preview. Sample counts and review procedures vary, so the results apply only to the multi-reference comparisons shown here.
+### Omni vs MiniMax-H3 Ref2VA
 
-[All 13 scores and paired confidence intervals](docs/MULTIREF.md) · [Download CSV](pages/data/multiref.csv)
+**Ahead on 9 of 13 metrics across 300 matched pairs.** Omni scores higher on video technical quality (VTQ) in **203** pairs, H3 Ref2VA in 97, with 0 ties. The two models rank #3 and #6 overall. Paired 95% confidence intervals for the gains in video technical quality and sound source correctness were above zero.
 
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ahead-dark.svg"><img src="pages/assets/readme/icons/ahead.svg" width="28" height="28" align="absmiddle" alt=""></picture> Beyond MiniMax-H3 · Ahead on 9 of 13 metrics
-
-Across 300 matched pairs, **Omni scored higher on video technical quality (VTQ) in 203 cases**. Original H3 Ref2VA scored higher in 97, with 0 ties. The two models ranked #3 and #6 overall, respectively. Omni had higher means on 9 of 13 metrics. The paired 95% confidence intervals for gains in video technical quality and sound source correctness were above zero.
-
-### Three best-in-class results
-
-| <img src="pages/assets/readme/icons/t-binding.svg" width="20" height="20" align="absmiddle" alt=""> Character binding (BC) | <img src="pages/assets/readme/icons/t-sound.svg" width="20" height="20" align="absmiddle" alt=""> Sound source correctness (SC) | <img src="pages/assets/readme/icons/t-speech.svg" width="20" height="20" align="absmiddle" alt=""> Speech content accuracy (SCA) |
-|---|---|---|
-| **4.9300** · Does the right character perform the action? | **4.9798** · Does the sound come from the right source? | **4.8861** · Do the spoken words match the script? |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/podium-en.svg">
+  <img src="pages/assets/readme/podium-en.svg" alt="Best in class on 3 of 13 metrics: Character binding 4.9300, Sound source correctness 4.9798, Speech content accuracy 4.8861" width="900">
+</picture>
 
 | Model | Cases | Overall | Video quality | Entity fidelity | Binding | Sound source | Speech accuracy |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -145,14 +151,31 @@ Across 300 matched pairs, **Omni scored higher on video technical quality (VTQ) 
 | **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
 | MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
+*BC · character binding · SC · sound source correctness · SCA · speech content accuracy. Bold marks the highest score in each column.*
+
 Seedance 2.0 leads these three models in video quality and entity fidelity. Omni scores higher on 5 metrics than the published Seedance 2.0 results.
+
+<details>
+<summary><b>How we ranked the models</b></summary>
+<br>
+
+We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.org/html/2607.14189v1) with local results for Omni and H3. We ranked every available score per metric and averaged the 13 ranks for complete entries. Two video-only models lack audio scores. We reranked the four open models on their shared metrics. Both comparisons include this preview. Sample counts and review procedures vary, so the results apply only to the multi-reference comparisons shown here.
+
+</details>
+
+[All 13 scores and paired confidence intervals](docs/MULTIREF.md) · [Download CSV](pages/data/multiref.csv)
 
 
 <a id="h3-comparison"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> True Omni Architecture · One generalist, four modes
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> Architecture
 
-**A single 33B generator can outperform a specialist.** Original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) uses FL2VA for text, first-frame and first-to-last-frame generation, then switches to Ref2VA for multimodal references. Omni covers all four modes with one model and ranks ahead of the dedicated Ref2VA model on multi-reference generation.
+**One generalist, four modes — and it outperforms the specialist.** Original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) uses FL2VA for text, first-frame and first-to-last-frame generation, then switches to Ref2VA for multimodal references. Omni covers all four modes with one model and ranks ahead of the dedicated Ref2VA model on multi-reference generation.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/arch-en.svg">
+  <img src="pages/assets/readme/arch-en.svg" alt="Architecture comparison: EverWorld-Omni-1.0 routes text, first frame, first + last frames and references to one 33B transformer; MiniMax-H3 uses FL2VA for the first three and Ref2VA for references" width="900">
+</picture>
 
 | Model | Generators | Text | First frame | First + last | References | Extra LoRAs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -162,46 +185,43 @@ Seedance 2.0 leads these three models in video quality and entity fidelity. Omni
 | [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 shared |
 | [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
 
-Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares one eight-step LoRA across both generators. HyperFlow H3 Flash is a separate compressed release. We show its INT8 version, which supports image, video and audio references.
-
 *Generator counts cover the distinct Transformer checkpoints needed for all four modes. We count LoRAs separately and exclude text encoders and VAEs.*
 
-We include Pika and HyperFlow in the architecture comparison only. Comparable B1–B3 results were unavailable. [VA20 I2VA evaluation](docs/REGRESSION.md)
+Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares one eight-step LoRA across both generators. HyperFlow H3 Flash is a separate compressed release. We show its INT8 version, which supports image, video and audio references. Pika and HyperFlow appear in the architecture comparison only; comparable B1–B3 results were unavailable. [VA20 I2VA evaluation](docs/REGRESSION.md)
 
 
 <a id="roadmap"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/route-dark.svg"><img src="pages/assets/readme/icons/route.svg" width="28" height="28" align="absmiddle" alt=""></picture> From 1.5B to 33B · The road to real-time interaction
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/route-dark.svg"><img src="pages/assets/readme/icons/route.svg" width="28" height="28" align="absmiddle" alt=""></picture> Roadmap
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/roadmap-en.svg">
+  <img src="pages/assets/readme/roadmap-en.svg" alt="EverWorld roadmap: Oct–Nov 2026 prototype; Dec 9, 2026 EverWorld 1.0; now EverWorld-Omni-1.0; next real-time interaction" width="900">
+</picture>
 
 [**EverWorld**](https://everworld.games/en/) aims to build a world-leading open real-time world model so anyone can create a virtual world, step inside and interact with it.
 
-**EverWorld 1.0 validated interactive control and spatial memory at 1.5B.** Starting with Wan2.1-1.3B, we gave players control of the camera. The model draws on previously seen parts of the scene to generate new views. Across [158 WBench Navi tasks](https://everworld.games/en/#wbench), it placed **first overall (75.2) and first in interaction (86.2)** among six models at or below 2B in our comparison.
+**EverWorld 1.0 validated interactive control and spatial memory at 1.5B.** Starting with Wan2.1-1.3B, we gave players control of the camera. The model draws on previously seen parts of the scene to generate new views. Across [158 WBench Navi tasks](https://everworld.games/en/#wbench), it placed **first overall (75.2) and first in interaction (86.2)** among six models at or below 2B in our comparison. Navigation tests control and scene consistency; long-term memory requires separate evaluation.
 
 **The next challenge is generation quality.** When players choose the viewpoint, the world has to hold up from every angle. Motion must feel plausible, characters have to remain recognizable across views, and sound must follow the action. We started EverWorld-Omni to build a state-of-the-art open multimodal video foundation model.
 
-**From 1.5B to 33B, EverWorld-Omni-1.0 marks our first step in scaling generation.** It leads the open models and ranks third overall in our MultiRef-Compass comparison.
-
-| Stage | Progress and next steps |
-|---|---|
-| **Oct–Nov 2026 · Prototype** | Starting with Wan2.1-1.3B, we added camera control, geometry and spatial memory so the model can draw on earlier views as it explores. |
-| **Dec 9, 2026 · EverWorld 1.0** | The 1.5B model led our size class on [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) for overall and interaction scores. Navigation tests control and scene consistency. Long-term memory requires separate evaluation. |
-| **Now · EverWorld-Omni-1.0** | Our first scaling milestone brings video generation to 33B. The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. |
-| **Next · Real-time interaction** | Bring the control and memory architecture from 1.0 to Omni. Use streaming and fewer inference steps to lower latency. Measure action response, consistency across viewpoints and persistence over long sessions. |
+**From 1.5B to 33B, EverWorld-Omni-1.0 is our first scaling milestone.** The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. It leads the open models and ranks third overall in our MultiRef-Compass comparison. Next, we will bring the control and memory architecture from 1.0 to Omni, use streaming and fewer inference steps to lower latency, and measure action response, consistency across viewpoints and persistence over long sessions.
 
 [![EverWorld roadmap for Play, Compose and Evolve](pages/assets/everworld-series.webp)](https://everworld.games/en/guide/)
 
 
 <a id="overview"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/chip-dark.svg"><img src="pages/assets/readme/icons/chip.svg" width="28" height="28" align="absmiddle" alt=""></picture> Model overview
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/chip-dark.svg"><img src="pages/assets/readme/icons/chip.svg" width="28" height="28" align="absmiddle" alt=""></picture> Specifications
 
 | | Component | Specification |
 |:---:|:---|:---|
-| <img src="pages/assets/readme/icons/t-chip.svg" width="22" height="22" align="absmiddle" alt=""> | **Transformer** | 33,122,992,896 parameters in 15 shards (61.73 GiB) |
+| <img src="pages/assets/readme/icons/t-chip.svg" width="22" height="22" align="absmiddle" alt=""> | **Transformer** | One unified model · 33,122,992,896 parameters in 15 shards (61.73 GiB) |
 | <img src="pages/assets/readme/icons/t-layers.svg" width="22" height="22" align="absmiddle" alt=""> | **Modes** | T2VA · I2VA · FL2VA · REF2VA |
 | <img src="pages/assets/readme/icons/t-play.svg" width="22" height="22" align="absmiddle" alt=""> | **Output** | 24 fps video · 32 kHz stereo sound · 4–15 s per request |
 | <img src="pages/assets/readme/icons/t-clock.svg" width="22" height="22" align="absmiddle" alt=""> | **Sampling** | 50 Euler steps · video and audio shifts of 12 and 3 |
 | <img src="pages/assets/readme/icons/t-file.svg" width="22" height="22" align="absmiddle" alt=""> | **Format** | Diffusers · 638 tensors in BF16 and FP32 |
+| <img src="pages/assets/readme/icons/t-package.svg" width="22" height="22" align="absmiddle" alt=""> | **Base package** | `transformer/` and two schedulers · text encoder, tokenizer, processor and both VAEs from MiniMax-H3 |
 | <img src="pages/assets/readme/icons/t-lock.svg" width="22" height="22" align="absmiddle" alt=""> | **Availability** | Private preview with inference code, a weight manifest and a verifier. Base weights are pending release. |
 | <img src="pages/assets/readme/icons/t-shield.svg" width="22" height="22" align="absmiddle" alt=""> | **License** | SDK · [Apache-2.0](LICENSE) · Base weights · MiniMax H3 Community License Agreement ([NOTICE](NOTICE)) |
 
@@ -210,14 +230,20 @@ We include Pika and HyperFlow in the architecture comparison only. Comparable B1
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> Quickstart
 
-Use Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. From the SDK root, set the two paths to your local packages.
+Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. Run from the SDK root and point the two variables at your local model directories.
 
 ```bash
+# 1 · Install the SDK
 python -m pip install -e ".[ui]"
+
+# 2 · Point to the two local packages
 export OMNI_BASE=/path/to/EverWorld-Omni-1.0
 export H3_COMPONENTS=/path/to/MiniMax-H3
+
+# 3 · Verify the weight package
 python scripts/verify_weights.py "$OMNI_BASE"
 
+# 4 · Generate a 10-second clip with sound
 everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
   --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
   --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
@@ -232,29 +258,38 @@ The CLI uses your prompt as written. Pick one input combination per generation. 
 | <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | First and last frames | `--first-frame start.png --last-frame end.png` |
 | <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | Ordered references | `--ref image:cast.png --ref audio:voice.wav` |
 
-For REF2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md). To open the local interface, run the following command.
+For REF2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md).
+
+<details>
+<summary><b>Local interface</b> · <code>app.py</code></summary>
+<br>
 
 ```bash
 python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
   --output-dir "$HOME/omni-outputs"
 ```
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> 50-step Base weights
+</details>
+
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> Weights
 
 This preview includes the SDK and the [weight manifest](docs/WEIGHTS.md). The separate Base package contains `transformer/` and two schedulers. The text encoder, tokenizer, processor and both VAEs come from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). The examples use local copies of both packages.
 
-| Component | Specification |
-|---|---|
-| Unified transformer | 33,122,992,896 parameters in 15 shards · 61.73 GiB |
-| Sampling | 50 Euler steps · video and audio shifts of 12 and 3 |
-| Format | Diffusers · 638 tensors in BF16 and FP32 |
-| Verification | [SHA-256 manifest](docs/SHA256SUMS) · [Shard sizes](docs/WEIGHTS.md) |
+| Check | Command | What it does |
+|:---|:---|:---|
+| Quick | `python scripts/verify_weights.py "$OMNI_BASE"` | Configuration, routing, names, headers, precision, byte counts and manifest coverage |
+| Full | `python scripts/verify_weights.py "$OMNI_BASE" --sha256` | Reads all 66.28 GB and compares every shard against its checksum |
+
+[SHA-256 manifest](docs/SHA256SUMS) · [Shard sizes and package layout](docs/WEIGHTS.md)
 
 
 <a id="scope-and-license"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> Scope and license
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> License
 
 This preview covers 50-step Base. Turbo and Prompt-8B are in development. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+
+<div align="center"><sub><a href="https://everworld.games/en/">everworld.games</a>　·　<a href="#multiref">Benchmarks</a>　·　<a href="#quickstart">Quickstart</a>　·　<a href="docs/TECHNICAL_NOTES.md">Technical notes</a>　·　<a href="docs/MULTIREF.md">Full MultiRef results</a></sub></div>

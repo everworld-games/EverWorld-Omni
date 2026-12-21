@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img">
+<defs>
+  <linearGradient id="bgpen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1620"/><stop offset="1" stop-color="#123042"/></linearGradient>
+  <radialGradient id="glpen" cx="0.08" cy="0.2" r="0.75"><stop offset="0" stop-color="#1d4a5c" stop-opacity=".45"/><stop offset="1" stop-color="#1d4a5c" stop-opacity="0"/></radialGradient>
+  <clipPath id="cppen"><rect x="0.75" y="0.75" width="898.5" height="208.5" rx="18"/></clipPath>
+</defs>
+<rect x="0.75" y="0.75" width="898.5" height="208.5" rx="18" fill="url(#bgpen)"/>
+<g clip-path="url(#cppen)"><rect width="900" height="210" fill="url(#glpen)"/></g>
+<rect x="0.75" y="0.75" width="898.5" height="208.5" rx="18" fill="none" stroke="#1c3a4b" stroke-width="1.5"/>
+<text x="30" y="33" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.8" font-weight="500" letter-spacing="1.5" fill="#92e5cf">BEST IN CLASS · 3 OF 13 METRICS</text>
+<rect x="8" y="48" width="276" height="146" rx="14" fill="#0e1e2a" stroke="#1c3a4b" stroke-width="1.3"/>
+<g transform="translate(28,64) scale(0.95)" fill="none" stroke="#92e5cf" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.9" r="3.4"/><path d="M3.8 20.2c.5-3.5 3-5.7 6.2-5.7 1.3 0 2.4.32 3.4.9"/><path d="m14.8 17.3 2.3 2.3 4-4.3"/></g>
+<text x="28" y="130" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="-1.4" fill="#92e5cf">4.9300</text>
+<text x="28" y="154" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="640" fill="#f4efe3">Character binding (BC)</text>
+<text x="28" y="174" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.2" fill="#8fa9b8">Right character, right action?</text>
+<rect x="312" y="48" width="276" height="146" rx="14" fill="#0e1e2a" stroke="#1c3a4b" stroke-width="1.3"/>
+<g transform="translate(332,64) scale(0.95)" fill="none" stroke="#92e5cf" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.6h3.2L11.6 6v12L7.2 14.4H4Z"/><path d="M14.9 9.1a4.1 4.1 0 0 1 0 5.8"/><path d="M17.7 6.5a7.9 7.9 0 0 1 0 11"/></g>
+<text x="332" y="130" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="-1.4" fill="#92e5cf">4.9798</text>
+<text x="332" y="154" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="640" fill="#f4efe3">Sound source correctness (SC)</text>
+<text x="332" y="174" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.2" fill="#8fa9b8">Sound from the right source?</text>
+<rect x="616" y="48" width="276" height="146" rx="14" fill="#0e1e2a" stroke="#1c3a4b" stroke-width="1.3"/>
+<g transform="translate(636,64) scale(0.95)" fill="none" stroke="#92e5cf" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11.2" rx="3"/><path d="M5.4 11.4a6.6 6.6 0 0 0 13.2 0"/><path d="M12 18v3"/><path d="M8.8 21.2h6.4"/></g>
+<text x="636" y="130" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="-1.4" fill="#92e5cf">4.8861</text>
+<text x="636" y="154" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="640" fill="#f4efe3">Speech content accuracy (SCA)</text>
+<text x="636" y="174" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.2" fill="#8fa9b8">Words match the script?</text>
+</svg>
