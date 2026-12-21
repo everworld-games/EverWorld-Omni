@@ -1,39 +1,68 @@
 # EverWorld-Omni 1.0
 
-[English](README.md) · **简体中文** · [路线图](#roadmap) · [MultiRef 榜单](#multiref) · [模型与权重](docs/WEIGHTS.md) · [技术说明](docs/TECHNICAL_NOTES.md)
+[English](README.md) · **简体中文** · [看同题对比](#compare) · [技术路线](#roadmap) · [MultiRef 榜单](#multiref) · [模型与权重](docs/WEIGHTS.md) · [使用说明](docs/TECHNICAL_NOTES.md)
 
-## 一个 Omni 模型，四种音视频创作方式
+## 一个能走进去、能改变、也能记住变化的世界
 
-**从文字分镜到指定角色出演，全程使用同一个模型。** EverWorld-Omni 1.0 是 EverWorld 系列首个以单个 33B 模型支持 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 四种生成模式的版本。
+[**EverWorld**](https://everworld.games/zh/) 的愿景是打造开源的实时交互世界模型。创作者定义空间、角色和规则，每个人都能进入其中。你采取的行动、说过的话，会改变这个世界接下来发生的事。
 
-用**文字**构思场景，用**首帧**延展画面，用**首尾帧**设计镜头，或用**多模态参考**指定角色的外貌、动作和声音。每种模式都能同步生成视频与立体声。
+**EverWorld 1.0 先验证了交互控制和空间记忆。** 在 1.5B 规模上，模型能跟随连续的相机指令，并利用看过的场景生成新的视角。在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中，EverWorld 1.0 以综合 **75.2**、交互 **86.2**，在我们对比的 6 款 ≤2B 模型中双项第一。
+
+**当镜头可以自由移动，镜头里的世界要如何保持可信？** 多人同框时，谁在说话、谁在行动、声音从哪里传来，都要在镜头切换后依然对得上。
+
+### EverWorld-Omni 1.0 · Scaling 的第一个里程碑
+
+我们的目标是打造**开源 SOTA 级别的多模态视频生成模型**，为下一代实时交互世界打好基础。基于 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)，我们用**一个 33B Omni 模型**支持**文本、首帧、首尾帧、多模态参考**四种生成模式，同步生成视频和立体声。原版 H3 覆盖这四种模式需要两个生成模型。
+
+在本项目的 MultiRef-Compass 对照中，Omni 完成 **300/300** 条生成，13 项综合 **第 3/8**，按 7 项共有指标在开放模型对照中 **第 1/4**。**角色与属性绑定、声源正确性、语音内容准确性**三项均居首位。
+
+<a id="compare"></a>
+
+## 同题视频对照 · EverWorld-Omni 与 MiniMax-H3
+
+[![观看同题对比，左侧为 Omni，右侧为 MiniMax-H3 Ref2VA](pages/assets/comparison/preview.webp)](pages/assets/comparison/neon.mp4)
+
+| 完整视频 · 每段约 10 秒 | 观察重点 |
+|---|---|
+| [▶ 霓虹夜市](pages/assets/comparison/neon.mp4) | 从街景切到面部特写，观察说话者、口型与声音的对应关系。 |
+| [▶ 林间吊桥](pages/assets/comparison/bridge.mp4) | 沿着绳索观察手部动作，比较运镜时人物与环境的空间关系。 |
+| [▶ 日落门廊](pages/assets/comparison/dusk.mp4) | 从双人全景进入对话，比较人物身份、视线与镜头构图。 |
+
+左为 **Omni**，右为 **H3 Ref2VA**。三组精选样片使用相同的原始创作要求、参考素材与随机种子，各模型分别处理提示词。完整视频保留双方原速画面和两条原声音轨，默认播放 Omni，可用支持多音轨的播放器切换。
+
+### 与 Seedance 2.0、MiniMax-H3 相比，Omni 做到了什么？
+
+在 MultiRef-Compass 的 13 项指标中，Omni 有 **9 项**高于 MiniMax-H3 Ref2VA，**5 项**高于 Seedance 2.0 的论文分数。三者中，Seedance 2.0 综合排名最高，在画质和实体保真上领先。Omni 的优势集中在角色与声音的对应关系上。
+
+| 模型 | 完成数 | 综合名次 | 画质 | 实体保真 | 绑定正确性 | 声源正确性 | 语音准确性 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
+| **EverWorld-Omni 1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
+
+表中名次取自本项目重算的总榜。Omni 与 H3 为本地评测，Seedance 2.0 数据来自[论文表 2、表 3](https://arxiv.org/html/2607.14189v1)。不同来源的评审流程和样本数有差异。下方链接为 Seedance 官方独立样片，未纳入上方同题视频。
+
+[查看 Seedance 2.0 官方独立样片 ↗](https://seed.bytedance.com/zh/seedance2_0) · [查看 13 项完整数据](docs/MULTIREF.md)
+
+### 更多 Omni 原声样片
 
 | [文本生成 · 群舞](pages/assets/videos/unified_t2va.mp4) | [首尾帧 · 逆光剪影](pages/assets/videos/unified_fl2va.mp4) | [多模态参考 · 宴会](pages/assets/videos/unified_ref2va.mp4) |
 |---|---|---|
 | [![T2VA](pages/assets/posters/unified_t2va.jpg)](pages/assets/videos/unified_t2va.mp4) | [![FL2VA](pages/assets/posters/unified_fl2va.jpg)](pages/assets/videos/unified_fl2va.mp4) | [![REF2VA](pages/assets/posters/unified_ref2va.jpg)](pages/assets/videos/unified_ref2va.mp4) |
 
-*点击封面播放原声样片 · 50 步 Base · 24 fps 视频 · 32 kHz 立体声*
-
-**MultiRef-Compass · 300/300 条生成完成。** 在我们的开源与闭源对照中，Omni 的 13 项综合排名为 **第 3/8**，领先专用模型 H3 Ref2VA（第 6/8）。在开放模型共有的 7 项指标上，Omni 排名 **第 1/4**。[查看两张榜单与评测口径 ↓](#multiref)
-
 <a id="roadmap"></a>
 
-## EverWorld 路线图 · 迈向开源实时交互世界模型
+## EverWorld 技术路线
 
-**让创作者定义世界，让每个参与者的选择改变世界的走向。** 为此，模型需要理解连续输入、记住世界的变化，并实时生成逼真的画面与声音。
+| 阶段 | 进展与下一步 |
+|---|---|
+| **2026 年 10–11 月 · 架构原型** | 以 Wan2.1-1.3B 为底模，加入相机控制、几何与空间记忆模块，让模型在探索中利用历史视角。 |
+| **2026 年 12 月 9 日 · EverWorld 1.0** | 1.5B 模型在 [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) 同量级对照中取得综合和交互双第一。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。 |
+| **当前 · Omni 1.0** | 首次将 EverWorld 的生成能力扩展到 33B。50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段。 |
+| **下一步 · 实时交互** | 将 1.0 的交互控制与记忆架构接入 Omni，通过流式生成和少步推理降低延迟。重点衡量动作生效速度、跨视角一致性以及长期交互后世界状态能否保留。 |
 
-[EverWorld](https://everworld.games/zh/#wbench) 和 Omni 是 [@jn-sidao](https://github.com/jn-sidao) 同一条研究路线上的两个里程碑。小模型先验证了交互与记忆架构。接下来，场景能有多丰富、角色能有多真实，取决于基础模型的生成能力。这就是我们构建 Omni 的原因。
+[![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
 
-| 时间 | 里程碑 | 解决的问题 |
-|---|---|---|
-| **2026 年 10–11 月** | **1.3B · 架构验证** | 在 Wan2.1-1.3B 上验证相机控制与空间记忆架构。相机跟随连续指令移动，模型在生成新视角时能重新利用此前观察到的场景信息。 |
-| **2026 年 12 月 9 日** | **EverWorld 1.0 · WBench 同量级双第一** | [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) 上的 1.5B 参评模型取得 **综合 75.2、交互 86.2**，在[同期对照的 6 款不超过 2B 的模型](https://everworld.games/zh/#wbench)中两项均为第一。 |
-| **2026 年 12 月 · 当前** | **Omni 1.0 · 33B 视频基础模型** | **目标是让视频生成质量达到开源 SOTA。** Omni 着重解决复杂场景中角色、动作和声音的准确对应，并在 MultiRef-Compass 上与开源、闭源模型同场对比。 |
-| **下一阶段** | **实时交互与长期记忆** | 将已验证的控制和记忆架构接入 Omni，结合流式生成和少步推理，让用户在生成过程中随时改变方向。重点验证响应延迟、跨视角一致性和长期状态保持。 |
-
-当前的 50 步 Base 按完整片段生成。我们的长期目标是让**开源实时交互世界模型**持续达到领先水平。沿着 [Play → Compose → Evolve](https://everworld.games/zh/guide/) 的路线，创作者将能构建可探索的空间、编排世界运行的规则，并赋予自主角色记忆和目标。
-
-[![EverWorld 长期路线图：可交互的世界、可编排的空间、可自主演化的角色](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
 
 <a id="multiref"></a>
 

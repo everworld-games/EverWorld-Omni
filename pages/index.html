@@ -62,7 +62,8 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 <a class="wordmark" href="https://everworld.games/en/#wbench"><img src="assets/everworld-mark.svg" alt="">EverWorld</a>
 <nav aria-label="Navigation">
 
-<a href="#series">Milestones</a><a href="#scores">MultiRef</a><a href="#base">Weights</a>
+<a href="#series">Milestones</a><a href="#compare">Compare videos &nbsp;↓</a>
+<a href="#scores">MultiRef</a><a href="#base">Weights</a>
 <span class="tag">Base preview</span>
 </nav>
 </header>
@@ -71,7 +72,7 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 <div>
 <div class="eyebrow">EverWorld &nbsp;/&nbsp; Joint audio &amp; video &nbsp;·&nbsp; 50 steps</div>
 <h1>EverWorld<br> Omni <em>1.0</em></h1>
-<p class="lead">One Omni model. Four ways to create with video and sound. Start with text, animate a photo, set the first and last frames or direct a character with visual and audio references.</p>
+<p class="lead">A 33B video foundation model for interactive worlds. One Omni model creates video and stereo sound from text, a first frame, paired keyframes or multimodal references.</p>
 <div class="actions">
 <a class="primary" href="#base">Explore Base &nbsp;↓</a>
 <a href="#scores">View leaderboard &nbsp;↓</a>
@@ -100,21 +101,72 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 </div>
 <section class="content cols" id="series">
 <div>
-<span class="counter">EverWorld &nbsp; / &nbsp; Roadmap</span>
-<h2>The road to real-time interactive worlds</h2>
-<p class="note">Creators define the world. Participants shape what happens next. <a href="https://github.com/jn-sidao">@jn-sidao</a></p>
+<span class="counter">EverWorld &nbsp; / &nbsp; Play · Compose · Evolve</span>
+<h2>Scaling EverWorld</h2>
+<p class="note">EverWorld aims to build an open-source world model for real-time interaction. Creators define spaces, characters and rules. Players shape what happens through action and conversation. The model renders the consequences in sound and vision and remembers how the world changed.</p>
 <a href="https://everworld.games/en/guide/"><img class="series-img" loading="lazy" src="assets/everworld-series.webp" alt="EverWorld · Play, Compose, Evolve"></a>
 </div>
 <div class="series-steps">
-<div><h3>Oct–Nov 2026 · Architecture validation</h3>
-<p>On Wan2.1-1.3B, we tested camera control and spatial memory so the model could follow successive commands and reuse earlier observations from new viewpoints.</p></div>
-<div><h3><a href="https://everworld.games/en/#wbench">Dec 9, 2026 · EverWorld 1.0 ↗</a></h3>
-<p><a href="https://meituan-longcat.github.io/WBench/#leaderboard">WBench Navi</a> · The 1.5B entry led both overall (75.2) and interaction (86.2) in our snapshot of six models at or below 2B.</p></div>
-<div><h3>Now · EverWorld-Omni 1.0</h3>
-<p>Our goal is state-of-the-art open video generation. One 33B model supports four modes. The 50-step Base generates complete clips with stereo sound.</p></div>
-<div><h3>Next · Real-time interaction and long-term memory</h3>
-<p>Bring control and memory to Omni, lower latency through streaming and fewer inference steps, and test whether spaces, characters and sound stay consistent across long interactions.</p></div>
+<div><h3><a href="https://everworld.games/en/#wbench">EverWorld 1.0 · 1.5B ↗</a></h3>
+<p>Starting with Wan2.1-1.3B, we validated control and spatial memory at 1.5B. WBench Navi scores of 75.2 overall and 86.2 for interaction led our selection of six models at or below 2B.</p></div>
+<div><h3>EverWorld-Omni 1.0 · 33B</h3>
+<p>Our first scaling milestone targets state-of-the-art open-source multimodal video generation. One 33B model supports four modes. The 50-step Base generates complete clips with stereo sound.</p></div>
+<div><h3>Next · Streaming and long-term memory</h3>
+<p>Bring control and memory from 1.0 to Omni, reduce response latency and test consistency across long interactions.</p></div>
 </div>
+</section>
+<section class="content" id="compare">
+<h2>Watch the same scenes</h2>
+<p class="note">Omni on the left, MiniMax-H3 Ref2VA on the right. Selected clips use the same original instructions, references and random seed with model-specific prompt processing. Select a clip for the full dual-track video.</p>
+<a href="assets/comparison/neon.mp4"><img class="series-img" src="assets/comparison/preview.webp" alt="EverWorld-Omni 1.0 / MiniMax-H3 Ref2VA"></a>
+<div class="actions"><a href="assets/comparison/neon.mp4">▶ Neon market</a><a href="assets/comparison/bridge.mp4">▶ Forest bridge</a><a href="assets/comparison/dusk.mp4">▶ Dusk on the porch</a></div>
+<div class="frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Cases</th>
+<th style="text-align: right;">Overall</th>
+<th style="text-align: right;">Video quality</th>
+<th style="text-align: right;">Entity fidelity</th>
+<th style="text-align: right;">Binding</th>
+<th style="text-align: right;">Sound source</th>
+<th style="text-align: right;">Speech accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seedance 2.0</td>
+<td style="text-align: right;">282/300</td>
+<td style="text-align: right;">#1</td>
+<td style="text-align: right;"><strong>0.2225</strong></td>
+<td style="text-align: right;"><strong>0.6104</strong></td>
+<td style="text-align: right;">4.6360</td>
+<td style="text-align: right;">4.8492</td>
+<td style="text-align: right;">4.7850</td>
+</tr>
+<tr>
+<td><strong>EverWorld-Omni 1.0</strong></td>
+<td style="text-align: right;">300/300</td>
+<td style="text-align: right;">#3</td>
+<td style="text-align: right;">0.2141</td>
+<td style="text-align: right;">0.6024</td>
+<td style="text-align: right;"><strong>4.9300</strong></td>
+<td style="text-align: right;"><strong>4.9798</strong></td>
+<td style="text-align: right;"><strong>4.8861</strong></td>
+</tr>
+<tr>
+<td>MiniMax-H3 Ref</td>
+<td style="text-align: right;">300/300</td>
+<td style="text-align: right;">#6</td>
+<td style="text-align: right;">0.2027</td>
+<td style="text-align: right;">0.5997</td>
+<td style="text-align: right;">4.9044</td>
+<td style="text-align: right;">4.7055</td>
+<td style="text-align: right;">4.8762</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note">Ranks and scores cover the full evaluation. Seedance 2.0 scores come from the paper. Its official demos are separate. <a href="https://seed.bytedance.com/en/seedance2_0">Seedance 2.0 ↗</a></p>
 </section>
 <section class="content" id="scores">
 <div class="section-heading">

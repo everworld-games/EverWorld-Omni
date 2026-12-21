@@ -1,39 +1,68 @@
 # EverWorld-Omni 1.0
 
-**English** · [简体中文](README.zh-CN.md) · [Roadmap](#roadmap) · [MultiRef results](#multiref) · [Models & weights](docs/WEIGHTS.md) · [Technical notes](docs/TECHNICAL_NOTES.md)
+**English** · [简体中文](README.zh-CN.md) · [Compare videos](#compare) · [Roadmap](#roadmap) · [MultiRef results](#multiref) · [Weights](docs/WEIGHTS.md) · [Usage](docs/TECHNICAL_NOTES.md)
 
-## One Omni model. Four ways to create with video and sound.
+## A world you can enter, change and return to
 
-**Go from a written storyboard to a performance with your chosen cast using the same model.** EverWorld-Omni 1.0 is the first in the EverWorld series to support all four [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) modes in a single 33B generator.
+[**EverWorld**](https://everworld.games/en/) is our effort to build an open-source world model for real-time interaction. Creators define places, characters and rules. Anyone can step inside. The world remembers what you do and say, and those choices shape what happens next.
 
-Describe a scene in **text**, animate a **first frame**, direct a shot with **two keyframes**, or use **multimodal references** to define a character’s appearance, movement and voice. All four modes generate video with synchronized stereo sound.
+**EverWorld 1.0 tested how control and spatial memory work together at 1.5B.** The model follows a sequence of camera commands and uses earlier observations to render new views. Across [158 WBench Navi tasks](https://everworld.games/en/#wbench), it placed **first overall (75.2) and first in interaction (86.2)** in our comparison of six models at or below 2B.
+
+**What makes a world believable when the camera can go anywhere?** When several people share a scene, we need to keep track of who acts, who speaks and where each sound comes from, even as the shot changes.
+
+### EverWorld-Omni 1.0 · Our first scaling milestone
+
+Our goal is a **state-of-the-art open-source multimodal video generator** for the next generation of interactive worlds. Built on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), **one 33B Omni model** generates video and stereo audio from **text, a first frame, paired keyframes or multimodal references**. Original H3 uses two generators to cover those four modes.
+
+Omni completed **300/300** MultiRef-Compass cases. In our comparison it ranks **#3 of 8** across 13 metrics and **#1 of 4** on seven shared open-model metrics. It leads on **binding, sound source correctness and speech content accuracy**.
+
+<a id="compare"></a>
+
+## Watch the same scenes · EverWorld-Omni and MiniMax-H3
+
+[![Watch Omni on the left and MiniMax-H3 Ref2VA on the right](pages/assets/comparison/preview.webp)](pages/assets/comparison/neon.mp4)
+
+| Full clips · About 10 seconds each | What to watch |
+|---|---|
+| [▶ Neon market](pages/assets/comparison/neon.mp4) | Follow the cut from the street to a close-up. Who is speaking, and how do the lips match the voice? |
+| [▶ Forest bridge](pages/assets/comparison/bridge.mp4) | Follow the hands along the rope and track the characters’ positions as the camera moves. |
+| [▶ Dusk on the porch](pages/assets/comparison/dusk.mp4) | Compare identity, eyelines and framing as a wide shot gives way to dialogue. |
+
+**Omni** is on the left and **H3 Ref2VA** on the right. These selected examples use the same original instructions, reference assets and random seed. Each model uses its own prompt processing. The full clips play at native speed and include both original audio tracks. Omni plays by default. Use a multi-track player to hear H3.
+
+### How does Omni compare with Seedance 2.0 and MiniMax-H3?
+
+Across 13 MultiRef-Compass metrics, Omni scores higher than MiniMax-H3 Ref2VA on **9** and higher than the published Seedance 2.0 scores on **5**. Among these three, Seedance 2.0 leads overall and in video quality and entity fidelity. Omni stands out for how it connects characters, actions and sound.
+
+| Model | Cases | Overall | Video quality | Entity fidelity | Binding | Sound source | Speech accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
+| **EverWorld-Omni 1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
+
+Ranks come from our overall comparison. We evaluated Omni and H3 locally and used [Tables 2 and 3](https://arxiv.org/html/2607.14189v1) for Seedance 2.0. Review procedures and sample counts differ. The official Seedance demos below are separate from the matched clips above.
+
+[Watch separate Seedance 2.0 demos ↗](https://seed.bytedance.com/en/seedance2_0) · [All 13 metrics](docs/MULTIREF.md)
+
+### More Omni clips with sound
 
 | [Text · Dance ensemble](pages/assets/videos/unified_t2va.mp4) | [First and last frames · Silhouette](pages/assets/videos/unified_fl2va.mp4) | [Multimodal references · Banquet](pages/assets/videos/unified_ref2va.mp4) |
 |---|---|---|
 | [![T2VA](pages/assets/posters/unified_t2va.jpg)](pages/assets/videos/unified_t2va.mp4) | [![FL2VA](pages/assets/posters/unified_fl2va.jpg)](pages/assets/videos/unified_fl2va.mp4) | [![REF2VA](pages/assets/posters/unified_ref2va.jpg)](pages/assets/videos/unified_ref2va.mp4) |
 
-*Select a cover to watch with sound · 50-step Base · 24 fps video · 32 kHz stereo*
-
-**MultiRef-Compass · 300/300 generations completed.** In our comparison of open and closed models, Omni ranked **#3 of 8** across 13 metrics, ahead of the dedicated H3 Ref2VA model (#6). Omni ranked **#1 of 4** on the seven shared metrics in the open-model comparison. [See both leaderboards and methodology ↓](#multiref)
-
 <a id="roadmap"></a>
 
-## EverWorld roadmap · Toward open, real-time interactive world models
+## EverWorld roadmap
 
-**Creators define the world. Participants shape what happens next.** To make that possible, a model must respond to a continuous stream of actions, remember how those actions change the world, and render it in real time with convincing video and sound.
+| Stage | Progress and next steps |
+|---|---|
+| **Oct–Nov 2026 · Prototype** | Starting with Wan2.1-1.3B, we added camera control, geometry and spatial memory so the model can draw on earlier views as it explores. |
+| **Dec 9, 2026 · EverWorld 1.0** | The 1.5B model led our size class on [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) for overall and interaction scores. Navigation tests control and scene consistency. Long-term memory requires separate evaluation. |
+| **Now · Omni 1.0** | Our first scaling milestone brings video generation to 33B. The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. |
+| **Next · Real-time interaction** | Bring the control and memory architecture from 1.0 to Omni. Use streaming and fewer inference steps to lower latency. Measure action response, consistency across viewpoints and persistence over long sessions. |
 
-[EverWorld](https://everworld.games/en/#wbench) and Omni are milestones in one research program by [@jn-sidao](https://github.com/jn-sidao). Small-scale experiments validated the control and memory architecture. How rich a scene can be and how convincingly its characters can act now depend on the generator. That’s why we built Omni.
+[![EverWorld roadmap for Play, Compose and Evolve](pages/assets/everworld-series.webp)](https://everworld.games/en/guide/)
 
-| When | Milestone | What it enables |
-|---|---|---|
-| **Oct–Nov 2026** | **1.3B · Architecture validation** | We tested camera control and spatial memory on Wan2.1-1.3B. The camera follows successive commands, and the model can reuse earlier observations when generating a new viewpoint. |
-| **Dec 9, 2026** | **EverWorld 1.0 · Two firsts in its size class** | The 1.5B entry on [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) scored **75.2 overall** and **86.2 for interaction**. It led both measures among the [six models at or below 2B in our snapshot](https://everworld.games/en/#wbench). |
-| **Dec 2026 · Now** | **Omni 1.0 · 33B video foundation model** | The next challenge is matching people, actions and sounds in complex scenes. We’re building toward state-of-the-art open video generation and measuring progress against both open and closed models on MultiRef-Compass. |
-| **Next** | **Real-time interaction and long-term memory** | Bring the control and memory architecture to Omni. Stream generation in fewer steps so people can change course mid-scene. Measure response latency, consistency across viewpoints and how long changes persist. |
-
-The 50-step Base generates complete clips. Our long-term goal is to advance the state of the art in **open-source, real-time interactive world models**. The [Play → Compose → Evolve](https://everworld.games/en/guide/) roadmap gives creators a path from building explorable spaces to programming their rules and giving autonomous characters memories and goals.
-
-[![EverWorld roadmap from interactive spaces to programmable worlds and autonomous characters](pages/assets/everworld-series.webp)](https://everworld.games/en/guide/)
 
 <a id="multiref"></a>
 
