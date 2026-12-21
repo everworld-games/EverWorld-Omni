@@ -1,105 +1,61 @@
 # EverWorld-Omni 1.0
 
-[English](README.md) · **简体中文** · [视频](#videos) · [评测榜单](#multiref) · [快速开始](#quickstart) · [技术路线](#roadmap) · [50 步 Base 权重](docs/WEIGHTS.md) · [技术说明](docs/TECHNICAL_NOTES.md)
 
 
-[![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20license-Apache--2.0-blue?style=flat-square)](LICENSE) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square)](#quickstart) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-blue?style=flat-square)](docs/WEIGHTS.md) [![Status: preview](https://img.shields.io/badge/status-preview-orange?style=flat-square)](#scope-and-license)
+### 探索开源视频生成的能力上限
 
+**MultiRef-Compass 开放模型第一，开闭源综合第三。**
 
+EverWorld-Omni 1.0 是一个 **33B 多模态视频基础模型**，也是 EverWorld 迈向开源 SOTA 级实时交互世界模型的首个大规模生成模型。
 
-**MultiRef-Compass 开源 SOTA 级音视频生成**
+在多模态参考生成任务中，Omni 在 **13 项指标中的 9 项超越原版 MiniMax-H3**，并在角色绑定、声源正确性和语音内容准确性三个维度取得包括闭源旗舰在内的全场第一。
 
-EverWorld-Omni 1.0 在开放模型对照中排名 **第 1/4**，在开闭源总榜中排名 **第 3/8**。角色绑定、声源正确性和语音内容准确性三项均居总榜第一。
+| 🏆 第 1 | 🥉 第 3 | 9 / 13 | 3 项第一 |
+|:---:|:---:|:---:|:---:|
+| 开放模型 | 开闭源综合 | 超越 MiniMax-H3 | 单项全场领先 |
 
-**一个 33B 模型，四种创作模式。** 从文本、首帧、首尾帧到多模态参考，全程使用同一个生成模型。对比原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 的专用模型 Ref2VA，Omni 在 **9/13** 项指标上得分更高。
+**[▶ 观看演示](#videos)　[模型权重](docs/WEIGHTS.md)　[评测榜单](#multiref)　[快速开始](#quickstart)**　·　[English](README.md)
 
-<a id="compare"></a>
+<sub>50 步 Base 私有预览，权重尚未公开。排名由本项目基于 MultiRef-Compass B1–B3 重算，开放榜比较 4 款模型，总榜比较 8 款成绩完整的模型。</sub>
 
-[![扫帚俯冲、球场接力、海底快门。左为 EverWorld-Omni，右为 MiniMax-H3 Ref2VA。点击播放完整视频](pages/assets/comparison/preview.webp)](pages/assets/comparison/flight.mp4)
-
-[▶ 扫帚俯冲](pages/assets/comparison/flight.mp4)　·　[▶ 球场接力](pages/assets/comparison/pass.mp4)　·　[▶ 海底快门](pages/assets/comparison/reef.mp4)
-
-
-| **#1/4**　开放模型对照 | **#3/8**　开闭源综合 | **203/300**　同题画质更高 |
-|---|---|---|
-| 7 项共有视频指标 | 13 项完整成绩 | 对比原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) Ref2VA 的画面技术质量（VTQ） |
-
-*50 步 Base 私有预览。我们根据 MultiRef-Compass B1–B3 论文数据与本地评测重算名次，仅覆盖多参考生成。*
-
-<a id="overview"></a>
-
-## 模型速览
-
-| | |
-|---|---|
-| Transformer | 33,122,992,896 个参数，15 个分片（61.73 GiB） |
-| 模式 | T2VA · I2VA · FL2VA · REF2VA |
-| 输出 | 24 fps 视频 · 32 kHz 立体声 · 单次 4–15 秒 |
-| 采样 | 50 步 Euler · 视频 / 音频 shift 为 12 / 3 |
-| 格式 | Diffusers · 638 个张量，BF16 与 FP32 |
-| 获取状态 | 私有预览包含推理代码、模型清单与校验脚本。Base 权重尚未公开。 |
-| 许可 | 代码 · [Apache-2.0](LICENSE) · Base 权重 · MiniMax H3 Community License Agreement（[NOTICE](NOTICE)） |
-
-## 从 1.5B 到 33B，为什么要做 Omni？
-
-[**EverWorld**](https://everworld.games/zh/) 的目标是打造领先的开源实时交互世界模型。创作者可以构建一个世界，让人们走进其中，自由探索、与角色对话、共同改变它的未来。模型需要实时生成每个视角的画面与声音，也需要记住每次交互带来的变化。
-
-**EverWorld 1.0 在 1.5B 上验证了交互控制和空间记忆。** 我们从 Wan2.1-1.3B 出发，让玩家决定镜头往哪里走，模型结合之前看过的场景生成新视角。在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中，EverWorld 1.0 以 **75.2 综合分、86.2 交互分**，在同期对照的六款 ≤2B 模型中两项第一。
-
-**EverWorld-Omni 1.0 是这条路线上的首个规模化里程碑。** 当玩家可以自由移动，模型就要从任意视角生成可信的人物、动作与声音。为此，我们把生成规模扩展到 **33B**，目标是打造**开源 SOTA 级多模态视频生成模型**。当前版本生成完整的有声视频片段。下一步，我们会把 1.0 验证过的控制和记忆能力带到 Omni，推进低延迟、可持续交互的世界生成。
 
 <a id="videos"></a>
 
-## 视频
+[![Omni 原声演示 · 逆光剪影、群舞与宴席](pages/assets/feature/showreel.webp)](pages/assets/feature/showreel.mp4)
 
-### MultiRef-Compass 同题实测 · EverWorld-Omni 与 MiniMax-H3 Ref2VA
+[**▶ 播放原声剪辑**](pages/assets/feature/showreel.mp4)　·　完整作品　[逆光剪影](pages/assets/videos/unified_fl2va.mp4)　[群舞](pages/assets/videos/unified_t2va.mp4)　[宴席](pages/assets/videos/unified_ref2va.mp4)　·　[与 H3 同题对比 ↓](#compare)
 
-| 精选同题视频 | 观看重点 | 单例得分 · Omni / H3 |
-|---|---|---|
-| [▶ 扫帚俯冲](pages/assets/comparison/flight.mp4) | 从厂房深处飞到镜头前，留意扫帚转向时骑手的重心和面部细节。 | 解剖与物理合理性 **4.25 / 2.75** |
-| [▶ 球场接力](pages/assets/comparison/pass.mp4) | 盯住橙色篮球。Omni 在运球后切到接球者，H3 的镜头一直跟着机器人。 | 音频指令遵循 **5.00 / 1.00** |
-| [▶ 海底快门](pages/assets/comparison/reef.mp4) | 从全景推到相机特写，比较帽子、围巾和镜头的形状在转身前后是否一致。 | 细节保留 **5.00 / 4.00** |
-| [▶ 机场交接](pages/assets/comparison/gate.mp4) | 看行李牌如何从手中转移到行李箱，再跟随人物离开。 | 细节保留 **5.00 / 3.17** |
-| [▶ 公园抓拍](pages/assets/comparison/shutter.mp4) | 从双人同框切到单人特写，听两个人如何接话。 | 声源正确性 **5.00 / 1.00** |
-
-左侧为 Omni，右侧为 H3 Ref2VA。每组中两个模型使用相同的原始要求、参考素材和随机种子，各自处理提示词。原速视频保留两条原声音轨，默认播放 Omni。表中为精选案例的单项分数，完整评测见下文。
-
-### 更多 Omni 原声样片
-
-| [文本生成 · 群舞](pages/assets/videos/unified_t2va.mp4) | [首尾帧 · 逆光剪影](pages/assets/videos/unified_fl2va.mp4) | [多模态参考 · 宴会](pages/assets/videos/unified_ref2va.mp4) |
-
-|---|---|---|
-| [![T2VA](pages/assets/posters/unified_t2va.jpg)](pages/assets/videos/unified_t2va.mp4) | [![FL2VA](pages/assets/posters/unified_fl2va.jpg)](pages/assets/videos/unified_fl2va.mp4) | [![REF2VA](pages/assets/posters/unified_ref2va.jpg)](pages/assets/videos/unified_ref2va.mp4) |
 
 <a id="multiref"></a>
 
-## 评测榜单 · MultiRef-Compass B1–B3
+## 与全球领先的视频模型同场竞技
+
+**开闭源总榜第三，仅次于 Seedance 2.0 和 Gemini-Omni。** 在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
+
+![开闭源总榜 · 13 项平均名次，越低越好](pages/assets/feature/overall-zh.png)
+
+Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次计算，Omni（3.69）与第二名 Gemini-Omni（3.62）相差 **0.07**。这是名次差，不能据此判断质量差距或统计显著性。
+
+### 开放模型榜第一
+
+只看四款开放模型共有的七项视频指标，**Omni 以 1.43 的平均名次领先**，其后依次是 MiniMax-H3 Ref2VA、SkyReels-V3 和 Wan2.1-VACE。
+
+![开放模型榜 · 7 项共有视频指标平均名次，越低越好](pages/assets/feature/open-zh.png)
+
+**排名口径**　我们合并了 [MultiRef-Compass 论文表 2、表 3](https://arxiv.org/html/2607.14189v1) 的八款模型和本地评测的 Omni、H3。总榜逐项对有成绩的模型排名，再对 13 项名次求平均。两款纯视频模型缺少音频成绩，不列综合名次。开放榜在四款模型内重新排名。两榜均纳入预览版 Omni。各来源样本量、评审流程有差异，领先结论仅限本次多参考生成对照。
+
+[查看 13 项分数与配对置信区间](docs/MULTIREF.md) · [下载 CSV](pages/data/multiref.csv)
 
 
-### 1. 开源与闭源总榜
+## 超越原版 MiniMax-H3 · 13 项中 9 项领先
 
-Omni 完成 **300/300** 条生成，在有完整成绩的 8 款模型中，**13 项综合第 3，4 项自动指标第 2**。以下三项在开闭源总榜中均列第一。
+在 300 组同题对照中，**Omni 有 203 组画面技术质量（VTQ）得分更高**，原版 H3 Ref2VA 有 97 组更高，0 组持平。两者在 13 项总榜中分别排名第 3 和第 6。Omni 有 9 项均分更高，其中画面技术质量和声源正确性两项的配对差值 95% 置信区间均高于零。
+
+### 三项全场第一，分别衡量什么？
 
 | 角色绑定（BC） | 声源正确性（SC） | 语音内容准确性（SCA） |
 |---|---|---|
 | **4.9300** · 动作是否由指定角色完成 | **4.9798** · 声音是否来自正确的对象 | **4.8861** · 台词是否说对 |
-
-我们将[论文表 2、表 3](https://arxiv.org/html/2607.14189v1)的 8 款模型与本地评测的原版 H3 和 Omni 合并。每项按有效成绩排名，再取名次的算术平均。两款纯视频模型缺少音频成绩，故不计综合名次。
-
-| 综合 | 模型 | 类型 | 完成数 | 13 项均名次 ↓ | 4 项均名次 ↓ | 9 项均分 ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | Seedance 2.0 | 闭源 | 282/300 | 2.69 | 2.50 | 4.6637 |
-| 2 | Gemini-Omni | 闭源 | 245/300 | 3.62 | 3.25 | 4.6052 |
-| 3 | **EverWorld-Omni 1.0** | 预览 | 300/300 | 3.69 | 3.00 | 4.5414 |
-| 4 | Kling 3.0 | 闭源 | 300/300 | 4.38 | 5.25 | 4.6283 |
-| 5 | HappyHouse 1.1 | 闭源 | 300/300 | 4.46 | 5.00 | 4.5692 |
-| 6 | MiniMax-H3 Ref | 开放权重 | 300/300 | 4.69 | 4.00 | 4.4941 |
-| 7 | Wan 2.7 | 闭源 | 300/300 | 6.15 | 8.25 | 4.5328 |
-| 8 | Vidu Q3-Mix | 闭源 | 300/300 | 6.77 | 6.25 | 4.3364 |
-| — | SkyReels-V3 | 开源 | 300/300 | — | — | — |
-| — | Wan2.1-VACE | 开源 | 300/300 | — | — | — |
-
-### 2. 三款对照 · Omni、Seedance 2.0 与 MiniMax-H3
 
 | 模型 | 完成数 | 综合名次 | 画质 | 实体保真 | 绑定正确性 | 声源正确性 | 语音准确性 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -107,18 +63,15 @@ Omni 完成 **300/300** 条生成，在有完整成绩的 8 款模型中，**13 
 | **EverWorld-Omni 1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
 | MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
-Seedance 2.0 综合第一，在这三款模型中画质和实体保真最高。Omni 在 13 项中有 **5 项**高于 Seedance 2.0 的论文分数，其中绑定正确性、声源正确性和语音内容准确性位居本次总榜第一。
+Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项上高于 Seedance 2.0 的论文分数。
 
-[论文表 2、表 3](https://arxiv.org/html/2607.14189v1)提供 Seedance 2.0 分数。Omni 和 H3 为本地评测。不同来源的样本量与评审流程有差异。[Seedance 2.0 官方独立样片](https://seed.bytedance.com/zh/seedance2_0)与上方同题视频分开展示。
 
 
 <a id="h3-comparison"></a>
 
-### 3. 开源与开放权重模型对照
+## 通用模型也能超越专用模型
 
-#### 四种模式，一个生成模型
-
-从文字试拍，到用首尾帧设计运镜，再到用参考素材指定演员、动作和声线，**EverWorld-Omni 1.0 始终使用同一个 33B 生成模型**。切换到多模态参考时，其他四个 H3 版本从 FL2VA 切换到 Ref2VA，Omni 继续使用原来的生成主干。
+**同一个 33B 生成主干覆盖四种模式。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用 FL2VA 处理文字、首帧和首尾帧，另用 Ref2VA 处理多模态参考。Omni 把四种任务统一在一个模型中，在多模态参考生成上取得了比专用 Ref2VA 更高的综合排名。
 
 | 模型 | 生成主干 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 额外 LoRA |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -132,24 +85,113 @@ Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoR
 
 *生成主干数按覆盖四种模式所需的不同 Transformer 权重统计。LoRA 单独列出，文本编码器和 VAE 不计入主干数。*
 
-#### MultiRef-Compass · 开放模型成绩
+Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口径成绩。[VA20 首帧评测](docs/REGRESSION.md)
 
-以下排名只包含有同口径成绩的四款模型。我们尚未取得 Pika H3 Flex 或两款 HyperFlow 的 B1–B3 对应成绩，因此仅在上表比较它们的模型架构。
 
-在 300 组同题对照中，**Omni 有 203 组画面技术质量（VTQ）得分更高**，原版 H3 Ref2VA 有 97 组更高，0 组持平。两者在 13 项总榜中分别排名第 3 和第 6。Omni 有 9 项均分更高，其中画面技术质量和声源正确性两项的配对差值 95% 置信区间均高于零。
+<a id="compare"></a>
 
-**开放模型对照中，Omni 以 1.43 的平均名次位列第 1/4。** 两款开源基线仅报告视频成绩，因此只在这四款模型的 7 项共有指标上重新排名。Omni 在画面技术质量、实体保真、绑定正确性和细节保留上领先，H3 在解剖与物理合理性、视觉指令遵循和时间顺序上领先。
+## 先看输入，再看成片
 
-| 模型 | 7 项均名次 ↓ | VTQ | EF | AQ | BC | DP | VT | TO |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **EverWorld-Omni 1.0** | 1.43 | **0.2141** | **0.6024** | 3.7333 | **4.9300** | **4.3196** | 4.5617 | 4.7511 |
-| MiniMax-H3 Ref | 1.71 | 0.2027 | 0.5997 | **3.7500** | 4.9044 | 4.2324 | **4.5747** | **4.8097** |
-| SkyReels-V3 | 2.86 | 0.2062 | 0.5720 | 3.3761 | 4.2410 | 4.0200 | 3.6126 | 3.0944 |
-| Wan2.1-VACE | 4.00 | 0.1633 | 0.5204 | 3.0923 | 3.8582 | 3.4790 | 3.5198 | 3.0925 |
+每组使用相同的三张参考图、原始英文提示词和随机种子。两边分别扩写，以下比较完整生成流程。点击动图可查看原速双音轨视频，左侧为 Omni，右侧为原版 H3 Ref2VA。
 
-Omni 为预览版。Omni 采用原生 50 步推理与 `caption_v4`。论文与本地评审流程存在差异，跨来源名次仅供参考。转换后的 SDK 尚未复测。
 
-[全部 13 项成绩与置信区间](docs/MULTIREF.md) · [CSV](pages/data/multiref.csv) · [JSON](pages/data/multiref.json) · [VA20 首帧评测](docs/REGRESSION.md)
+### 01　丝绒戏服
+
+> 提示词节选（中译） · 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。
+
+[![丝绒戏服 · Omni / H3](pages/assets/comparison/preview.webp)](pages/assets/comparison/velvet.mp4)
+
+[▶ 播放完整视频](pages/assets/comparison/velvet.mp4)　看最后两秒。Omni 的小猫穿上深色丝绒戏服，H3 的小猫仍戴着蘑菇帽、披着绿斗篷。
+
+原文明确要求换装。Omni 扩写保留猫的脸，替换衣帽。H3 扩写要求保留原来的蘑菇帽和绿斗篷。
+
+<details>
+<summary>展开完整英文提示词</summary>
+
+<p lang="en">@Image1, @Image2, and @Image3 show the same person. @Image1; Scene 1: A wide establishing shot in a toy animation style. A fairy-tale strings track supports the setting. @Image1 stands in the backstage of a small theater, framed by heavy, draped velvet curtains. @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat, maintaining a forward-facing posture with a neutral, curious expression. Scene 2: A medium shot. @Image2 slowly rotates to the left, peering into the dim theater wings with a side-facing posture. The dark metal buttons and a pendant catch the faint stage light. Scene 3: A close-up shot. @Image3 briskly turns back to face forward, shifting to an expression of calm determination. Detailed dark metal earrings and a brooch are visible on the velvet attire. Scene 4: A final holding shot. @Image1 reveals a small ornate scroll, holding it firmly. @Image1 maintains a stable, poised stance against the velvet backdrop, looking directly ahead with a subtle, confident smile.</p>
+
+</details>
+
+
+### 02　试戴墨镜
+
+> 提示词节选（中译） · 图 1 问“眼镜戴正了吗？”图 2 答“再往鼻梁上推一点。”
+
+[![试戴墨镜 · Omni / H3](pages/assets/comparison/lenses.webp)](pages/assets/comparison/lenses.mp4)
+
+[▶ 播放完整视频](pages/assets/comparison/lenses.mp4)　两个人说话时，谁在画面里？Omni 拍到两位角色，H3 的近景始终跟着试戴墨镜的女子。
+
+两边都保留了连续镜头和两句对白。Omni 明写两人同框，H3 强调跟拍女子。原文未指定两人必须同框，末尾有一个未完成的问句。
+
+<details>
+<summary>展开完整英文提示词</summary>
+
+<p lang="en">@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a single continuous shot, @Image1, wearing @Image1&#39;s bohemian layered shawl with an intricate vintage brooch and dangling artisan earrings, raises @Image3 toward @Image1&#39;s face. @Image1 is also wearing a wide-brimmed felt hat. The sound of plastic clicks of @Image3 being adjusted accompanies the action. @Image1 then smoothly slides @Image3 onto the bridge of @Image1&#39;s nose, settling them into place under natural lighting. As the sequence continues, @Image1 says, &#34;Are the lenses sitting straight?&#34;. @Image2 says, &#34;A little higher on the bridge.&#34;. @Image1 asks, &#39;</p>
+
+</details>
+
+
+### 03　海底快门
+
+> 提示词节选（中译） · 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。
+
+[![海底快门 · Omni / H3](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+
+[▶ 播放完整视频](pages/assets/comparison/reef.mp4)　从全景看到相机举起。Omni 保留了图 1 的护耳帽和绿围巾，H3 露出圆耳朵，省去了帽子和围巾。
+
+原文指定换上紫色背心和圆头靴。Omni 扩写还点名保留帽子和围巾，H3 扩写强调脸颊与圆耳朵。
+
+<details>
+<summary>展开完整英文提示词</summary>
+
+<p lang="en">@Image1 is the person, @Image2 is the object, and @Image3 is the background. In a cartoon style, @Image1, who is @Image1, is exploring @Image3&#39;s underwater coral reef. @Image1 wears a purple adventure vest with orange trim and rounded boots. As the sequence continues, @Image1 says, &#34;This place makes the moment feel real&#34;. @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2, and presses the button on @Image2 to capture the surroundings.</p>
+
+</details>
+
+
+参考图与英文提示词来自 [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef-Compass)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。参考图已等比缩放，动图展示原文节选与中文翻译。
+
+
+
+<a id="roadmap"></a>
+
+## 开源视频生成的前沿，实时交互世界的起点。
+
+[**EverWorld**](https://everworld.games/zh/) 的目标是构建世界领先的开源实时交互世界模型，让每个人都能创造并进入一个可以实时交互的虚拟世界。
+
+**EverWorld 1.0 在 1.5B 上验证了交互控制和空间记忆。** 我们从 Wan2.1-1.3B 出发，让玩家决定镜头往哪里走，模型结合之前看过的场景生成新视角。在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中，EverWorld 1.0 以 **75.2 综合分、86.2 交互分**，在同期对照的六款 ≤2B 模型中两项第一。
+
+**下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。为此，我们启动了 EverWorld-Omni，目标是打造开源 SOTA 级多模态视频基础模型。
+
+**从 1.5B 到 33B，Omni 1.0 是规模扩展的第一个里程碑。** 在 MultiRef-Compass 多参考生成对照中，它登顶开放模型榜，进入开闭源综合前三。
+
+| 阶段 | 进展与下一步 |
+|---|---|
+| **2026 年 10–11 月 · 架构原型** | 以 Wan2.1-1.3B 为底模，加入相机控制、几何与空间记忆模块，让模型在探索中利用历史视角。 |
+| **2026 年 12 月 9 日 · EverWorld 1.0** | 1.5B 模型在 [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) 同量级对照中取得综合和交互双第一。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。 |
+| **当前 · Omni 1.0** | 首次将 EverWorld 的生成能力扩展到 33B。50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段。 |
+| **下一步 · 实时交互** | 将 1.0 的交互控制与记忆架构接入 Omni，通过流式生成和少步推理降低延迟。重点衡量动作生效速度、跨视角一致性以及长期交互后世界状态能否保留。 |
+
+[![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
+
+
+<a id="overview"></a>
+
+## 模型速览
+
+
+[![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20license-Apache--2.0-blue?style=flat-square)](LICENSE) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square)](#quickstart) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-blue?style=flat-square)](docs/WEIGHTS.md) [![Status: preview](https://img.shields.io/badge/status-preview-orange?style=flat-square)](#scope-and-license)
+
+
+| | |
+|---|---|
+| Transformer | 33,122,992,896 个参数，15 个分片（61.73 GiB） |
+| 模式 | T2VA · I2VA · FL2VA · REF2VA |
+| 输出 | 24 fps 视频 · 32 kHz 立体声 · 单次 4–15 秒 |
+| 采样 | 50 步 Euler · 视频 / 音频 shift 为 12 / 3 |
+| 格式 | Diffusers · 638 个张量，BF16 与 FP32 |
+| 获取状态 | 私有预览包含推理代码、模型清单与校验脚本。Base 权重尚未公开。 |
+| 许可 | 代码 · [Apache-2.0](LICENSE) · Base 权重 · MiniMax H3 Community License Agreement（[NOTICE](NOTICE)） |
 
 
 <a id="quickstart"></a>
@@ -195,20 +237,6 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 | 采样 | 50 步 Euler，视频 / 音频 shift 为 12 / 3 |
 | 模型格式 | Diffusers，638 个张量，BF16 与 FP32 混合 |
 | 核对文件 | [SHA-256 清单](docs/SHA256SUMS) · [分片大小](docs/WEIGHTS.md) |
-
-
-<a id="roadmap"></a>
-
-## EverWorld 技术路线
-
-| 阶段 | 进展与下一步 |
-|---|---|
-| **2026 年 10–11 月 · 架构原型** | 以 Wan2.1-1.3B 为底模，加入相机控制、几何与空间记忆模块，让模型在探索中利用历史视角。 |
-| **2026 年 12 月 9 日 · EverWorld 1.0** | 1.5B 模型在 [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) 同量级对照中取得综合和交互双第一。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。 |
-| **当前 · Omni 1.0** | 首次将 EverWorld 的生成能力扩展到 33B。50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段。 |
-| **下一步 · 实时交互** | 将 1.0 的交互控制与记忆架构接入 Omni，通过流式生成和少步推理降低延迟。重点衡量动作生效速度、跨视角一致性以及长期交互后世界状态能否保留。 |
-
-[![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
 
 
 <a id="scope-and-license"></a>
