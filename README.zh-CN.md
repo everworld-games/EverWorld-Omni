@@ -97,18 +97,29 @@ Omni 完成 **300/300** 条生成，在有完整成绩的 8 款模型中，**13 
 | — | SkyReels-V3 | 开源 | 300/300 | — | — | — |
 | — | Wan2.1-VACE | 开源 | 300/300 | — | — | — |
 
+<a id="h3-comparison"></a>
+
 ### 2. 开源与开放权重模型对照
 
-#### 同样四种模式，Omni 用一个模型完成
+#### 四种模式，一个生成模型
 
-[MiniMax-H3 官方版本](https://huggingface.co/MiniMaxAI/MiniMax-H3) 将四种模式分给两个生成模型。FL2VA 负责文本、首帧和首尾帧，Ref2VA 专门处理多模态参考。**Omni 用同一个 33B 模型完成全部四种任务。** 创作者可以先用文字试拍，再加入演员形象、动作和声线参考。开发者只需部署一个生成模型，切换模式无需换模型。
+从文字试拍，到用首尾帧设计运镜，再到用参考素材指定演员、动作和声线，**EverWorld-Omni 1.0 始终使用同一个 33B 生成模型**。切换到多模态参考时，其他四个 H3 版本从 FL2VA 切换到 Ref2VA，Omni 继续使用原来的生成主干。
 
-| 覆盖四种模式 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 所需生成模型 |
-|---|---|---|---|---|---|
-| MiniMax-H3 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 个 |
-| **EverWorld-Omni 1.0** | Omni | Omni | Omni | Omni | **1 个** |
+| 模型 | 生成主干 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 额外 LoRA |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **EverWorld-Omni 1.0** | **1** | Omni | Omni | Omni | Omni | 无需 |
+| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 无需 |
+| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 份专用 |
+| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 份共用 |
+| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 无需 |
 
-#### 多模态参考生成，统一模型与专用模型同场比较
+Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoRA 可在两个主干间共用。HyperFlow H3 Flash 是独立的压缩版，表中选用支持图像、视频和音频参考的 INT8 版本。
+
+*生成主干数按覆盖四种模式所需的不同 Transformer 权重统计。LoRA 单独列出，文本编码器和 VAE 不计入主干数。*
+
+#### MultiRef-Compass · 开放模型成绩
+
+以下排名只包含有同口径成绩的四款模型。我们尚未取得 Pika H3 Flex 或两款 HyperFlow 的 B1–B3 对应成绩，因此仅在上表比较它们的模型架构。
 
 在 MultiRef-Compass 上，我们用 Omni 的参考模式对比原版 H3 Ref2VA。**Omni 在 13 项中有 9 项得分更高，综合排名第 3，H3 Ref2VA 第 6。** 同题配对结果中，画面技术质量和声源正确性两项提升的 95% 置信区间均高于零。该评测仅覆盖多模态参考生成。
 

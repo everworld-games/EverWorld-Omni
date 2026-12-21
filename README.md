@@ -97,18 +97,29 @@ We combine eight models from [Tables 2 and 3](https://arxiv.org/html/2607.14189v
 | — | SkyReels-V3 | Open | 300/300 | — | — | — |
 | — | Wan2.1-VACE | Open | 300/300 | — | — | — |
 
+<a id="h3-comparison"></a>
+
 ### 2. Open-source and open-weight model comparison
 
 #### Four modes with a single generator
 
-[MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) distributes these tasks across two generators. FL2VA handles text, a first frame or both keyframes. Ref2VA specializes in multimodal references. **One 33B Omni model handles all four.** Creators can start with a written scene and then add a cast, motion and voices. Developers deploy a single generator for the full workflow.
+Start with a prompt, set the opening and closing frames, then direct the cast, motion and voices with references. **EverWorld-Omni 1.0 uses the same 33B generator throughout.** The other four H3 releases switch from FL2VA to Ref2VA when you introduce multimodal references.
 
-| Four-mode coverage | Text | First frame | First and last frames | Multimodal references | Generators needed |
-|---|---|---|---|---|---|
-| MiniMax-H3 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 |
-| **EverWorld-Omni 1.0** | Omni | Omni | Omni | Omni | **1** |
+| Model | Generators | Text | First frame | First + last | References | Extra LoRAs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **EverWorld-Omni 1.0** | **1** | Omni | Omni | Omni | Omni | None |
+| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
+| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 task-specific |
+| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 shared |
+| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
 
-#### How does Omni compare with a dedicated reference model?
+Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares one eight-step LoRA across both generators. HyperFlow H3 Flash is a separate compressed release. We show its INT8 version, which supports image, video and audio references.
+
+*Generator counts cover the distinct Transformer checkpoints needed for all four modes. We count LoRAs separately and exclude text encoders and VAEs.*
+
+#### MultiRef-Compass · Open-model results
+
+The ranking covers four models with comparable scores. We have no matching B1–B3 results for Pika H3 Flex or either HyperFlow release, so they appear only in the architecture comparison above.
 
 On MultiRef-Compass, **Omni scored higher on 9 of 13 metrics and ranked #3 overall, compared with #6 for H3 Ref2VA.** Paired 95% intervals for the gains in video technical quality and sound source correctness were above zero. This benchmark evaluates multimodal reference generation only.
 

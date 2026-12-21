@@ -262,8 +262,70 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 <p class="note">Underlines indicate the highest score. Local results use native 50-step inference with caption_v4. SDK reproduction is pending. External results come from
 <a href="https://arxiv.org/html/2607.14189v1">MultiRef-Compass v1 · Tables 2 &amp; 3</a>. Differences in review procedures limit cross-source comparisons.</p>
 <h3>Open-source and open-weight model comparison</h3>
-<p class="note">The Omni preview ranks #1 of 4 on seven shared metrics with a mean rank of 1.43. We recompute ranks within these four entries.</p>
-<p class="note"><a href="https://huggingface.co/MiniMaxAI/MiniMax-H3">MiniMax-H3</a> uses FL2VA for text and keyframes and Ref2VA for multimodal references. Omni supports all four modes in one model. On reference generation, Omni ranks third across 13 metrics and H3 Ref2VA sixth.</p>
+<p class="note">Omni uses one 33B generator for text, first frames, paired keyframes and multimodal references. Pika H3 Flex uses two six-step LoRAs. HyperFlow shares one eight-step LoRA across two generators. The Flash row covers its compressed INT8 release.</p>
+<div class="frame" id="h3-comparison" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Generators</th>
+<th style="text-align: right;">Text</th>
+<th style="text-align: right;">First frame</th>
+<th style="text-align: right;">First + last</th>
+<th style="text-align: right;">References</th>
+<th style="text-align: right;">Extra LoRAs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EverWorld-Omni 1.0</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: right;">Omni</td>
+<td style="text-align: right;">Omni</td>
+<td style="text-align: right;">Omni</td>
+<td style="text-align: right;">Omni</td>
+<td style="text-align: right;">None</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/MiniMaxAI/MiniMax-H3">MiniMax-H3</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">Ref2VA</td>
+<td style="text-align: right;">None</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/Pika-Labs/Pika-H3-Flex">Pika H3 Flex</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">Ref2VA</td>
+<td style="text-align: right;">2 task-specific</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Video-Rebirth/hyperflow">HyperFlow for MiniMax-H3</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">Ref2VA</td>
+<td style="text-align: right;">1 shared</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash">HyperFlow H3 Flash (INT8)</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">FL2VA</td>
+<td style="text-align: right;">Ref2VA</td>
+<td style="text-align: right;">None</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note">We count distinct Transformer checkpoints. Pika H3 Flex and both HyperFlow releases appear only in the architecture comparison because we lack matching B1–B3 scores.</p>
+<h3>MultiRef-Compass · Open-model results</h3>
+<p class="note">Omni ranks #1 of the four models below on seven shared metrics with a mean rank of 1.43. Across all 13 metrics, Omni ranks third overall and H3 Ref2VA sixth.</p>
 <div class="frame" tabindex="0"><table>
 <thead>
 <tr>
