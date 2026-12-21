@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="232" viewBox="0 0 900 232" role="img" aria-label="EverWorld-Omni-1.0">
+<rect x="0.75" y="0.75" width="898.5" height="230.5" rx="18" fill="#14161a" stroke="#2a2d34" stroke-width="1.5"/>
+<circle cx="812" cy="96" r="150" fill="none" stroke="#1e2127" stroke-width="1.5"/>
+<circle cx="812" cy="96" r="104" fill="none" stroke="#1e2127" stroke-width="1.5"/>
+<circle cx="760" cy="36" r="3.5" fill="#e0704a"/>
+<g transform="translate(44,72)">
+  <rect width="88" height="88" rx="21" fill="#1f2024" stroke="#3a3d46" stroke-width="1.5"/>
+  <g transform="scale(0.6875)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M109 45A48 48 0 1 1 86 21" stroke="#a5ebd2" stroke-width="5"/>
+    <path d="m64 31 29 17v33L64 98 35 81V48Z" stroke="#a5ebd2" stroke-width="3.5"/>
+    <path d="m35 48 29 17 29-17M64 65v33" stroke="#84bde9" stroke-width="3.5"/>
+    <path d="m35 81 29-16" stroke="#a5ebd2" stroke-width="3.5" opacity=".4"/>
+  </g>
+  <circle cx="71.5" cy="20.6" r="4.1" fill="#edc38d"/>
+</g>
+<text x="156" y="46" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="1.6" fill="#a39d8f">33B · 4 MODES · 50-STEP BASE</text>
+<text x="154" y="116" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="55" font-weight="700" letter-spacing="-1.9" fill="#f0ece2">EverWorld-Omni-1.0</text>
+<text x="157" y="147" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12.6" font-weight="600" letter-spacing="1.9" fill="#e0704a">AN ALL-IN-ONE OPEN MULTIMODAL VIDEO FOUNDATION MODEL</text>
+<text x="157" y="176" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" fill="#a39d8f">Text, first frame, keyframes or references — one 33B model, with sound.</text>
+<line x1="44" y1="199" x2="856" y2="199" stroke="#262931" stroke-width="1"/>
+<text x="856" y="217" text-anchor="end" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.4" fill="#7d786c">PRIVATE PREVIEW · WEIGHTS PENDING RELEASE</text>
+<text x="44" y="217" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.4" fill="#7d786c">EVERWORLD.GAMES</text>
+</svg>

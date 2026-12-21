@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="140" viewBox="0 0 900 140" role="img">
+<line x1="225" y1="4" x2="225" y2="124" stroke="#ddd8ca" stroke-width="1.5"/>
+<line x1="455" y1="4" x2="455" y2="124" stroke="#ddd8ca" stroke-width="1.5"/>
+<line x1="695" y1="4" x2="695" y2="124" stroke="#ddd8ca" stroke-width="1.5"/>
+<text x="2" y="62" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-2.2" fill="#ac3d1d">#1 / 4</text>
+<text x="4" y="94" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="640" fill="#1b1a17">开放模型</text>
+<text x="4" y="117" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#625f58">7 项共有视频指标</text>
+<text x="249" y="62" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-2.2" fill="#ac3d1d">#3 / 8</text>
+<text x="251" y="94" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="640" fill="#1b1a17">开闭源综合</text>
+<text x="251" y="117" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#625f58">13 项平均名次</text>
+<text x="479" y="62" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-2.2" fill="#ac3d1d">9 / 13</text>
+<text x="481" y="94" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="640" fill="#1b1a17">超越 MiniMax-H3</text>
+<text x="481" y="117" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#625f58">均分更高的指标数</text>
+<text x="719" y="62" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-2.2" fill="#ac3d1d">3 × #1</text>
+<text x="721" y="94" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="640" fill="#1b1a17">单项全场第一</text>
+<text x="721" y="117" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#625f58">BC · SC · SCA</text>
+</svg>

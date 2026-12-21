@@ -1,90 +1,45 @@
+<div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/banner-zh-dark.svg">
+  <img src="pages/assets/readme/banner-zh-light.svg" alt="EverWorld-Omni-1.0 — All-in-One 开源多模态视频生成基础模型" width="900">
+</picture>
 
-# EverWorld-Omni-1.0
+<br>
 
-### All-in-One 开源多模态视频生成基础模型
+<a href="#scope-and-license"><img src="https://img.shields.io/badge/status-%E7%A7%81%E6%9C%89%E9%A2%84%E8%A7%88-ac3d1d?labelColor=1b1a17&style=flat-square" alt="状态：私有预览"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SDK%20%E8%AE%B8%E5%8F%AF-Apache--2.0-5f5b53?labelColor=1b1a17&style=flat-square" alt="SDK 许可：Apache-2.0"></a> <a href="docs/WEIGHTS.md"><img src="https://img.shields.io/badge/Transformer-33B-5f5b53?labelColor=1b1a17&style=flat-square" alt="Transformer：33B"></a> <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-5f5b53?labelColor=1b1a17&style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a> <a href="pyproject.toml"><img src="https://img.shields.io/badge/PyTorch-2.5%2B-5f5b53?labelColor=1b1a17&style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.5+"></a>
 
 从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐。
-
 我们的目标是打造全球最强的开源多模态视频生成模型，让每个人都能创造并进入一个可以实时交互的世界。
 
-| 第 1 | 第 3 | 9 / 13 | 3 项第一 |
-|:---:|:---:|:---:|:---:|
-| 开放模型 | 开闭源综合 | 超越 MiniMax-H3 | 单项全场领先 |
 
-**[评测榜单](#multiref)　[同题对照](#compare)　[模型权重](docs/WEIGHTS.md)　[快速开始](#quickstart)　[技术路线](#roadmap)**　·　[English](README.md)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/stats-zh-dark.svg">
+  <img src="pages/assets/readme/stats-zh-light.svg" alt="MultiRef-Compass B1–B3：开放模型第 1 / 4（7 项共有视频指标）；开闭源综合第 3 / 8（13 项平均名次）；超越 MiniMax-H3 9 / 13 项；BC、SC、SCA 三项全场第一。" width="900">
+</picture>
+
+</div>
+
+
+<div align="center">
+
+**[同题对照](#compare)　·　[评测榜单](#multiref)　·　[模型权重](docs/WEIGHTS.md)　·　[快速开始](#quickstart)　·　[技术路线](#roadmap)　·　[English](README.md)**
 
 <sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 私有预览，权重尚未公开。</sub>
 
-
-<a id="multiref"></a>
-
-## 与全球领先的视频模型同场竞技
-
-**MultiRef-Compass 开放模型第一，开闭源综合第三。** 总榜仅次于 Seedance 2.0 和 Gemini-Omni。在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
-
-![开闭源总榜 · 13 项平均名次，越低越好](pages/assets/feature/overall-zh.png)
-
-Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次计算，Omni（3.69）与第二名 Gemini-Omni（3.62）相差 **0.07**。这是名次差，不能据此判断质量差距或统计显著性。
-
-### 开放模型榜第一
-
-只看四款开放模型共有的七项视频指标，**Omni 以 1.43 的平均名次领先**，其后依次是 MiniMax-H3 Ref2VA、SkyReels-V3 和 Wan2.1-VACE。
-
-![开放模型榜 · 7 项共有视频指标平均名次，越低越好](pages/assets/feature/open-zh.png)
-
-**排名口径**　我们合并了 [MultiRef-Compass 论文表 2、表 3](https://arxiv.org/html/2607.14189v1) 的八款模型和本地评测的 Omni、H3。总榜逐项对有成绩的模型排名，再对 13 项名次求平均。两款纯视频模型缺少音频成绩，不列综合名次。开放榜在四款模型内重新排名。两榜均纳入预览版 Omni。各来源样本量、评审流程有差异，领先结论仅限本次多参考生成对照。
-
-[查看 13 项分数与配对置信区间](docs/MULTIREF.md) · [下载 CSV](pages/data/multiref.csv)
-
-
-## 超越原版 MiniMax-H3 · 13 项中 9 项领先
-
-在 300 组同题对照中，**Omni 有 203 组画面技术质量（VTQ）得分更高**，原版 H3 Ref2VA 有 97 组更高，0 组持平。两者在 13 项总榜中分别排名第 3 和第 6。Omni 有 9 项均分更高，其中画面技术质量和声源正确性两项的配对差值 95% 置信区间均高于零。
-
-### 三项全场第一，分别衡量什么？
-
-| 角色绑定（BC） | 声源正确性（SC） | 语音内容准确性（SCA） |
-|---|---|---|
-| **4.9300** · 动作是否由指定角色完成 | **4.9798** · 声音是否来自正确的对象 | **4.8861** · 台词是否说对 |
-
-| 模型 | 完成数 | 综合名次 | 画质 | 实体保真 | 绑定正确性 | 声源正确性 | 语音准确性 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
-| **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
-| MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
-
-Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项上高于 Seedance 2.0 的论文分数。
-
-
-
-<a id="h3-comparison"></a>
-
-## 通用模型也能超越专用模型
-
-**同一个 33B 生成主干覆盖四种模式。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用 FL2VA 处理文字、首帧和首尾帧，另用 Ref2VA 处理多模态参考。Omni 把四种任务统一在一个模型中，在多模态参考生成上取得了比专用 Ref2VA 更高的综合排名。
-
-| 模型 | 生成主干 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 额外 LoRA |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | 无需 |
-| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 无需 |
-| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 份专用 |
-| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 份共用 |
-| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 无需 |
-
-Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoRA 可在两个主干间共用。HyperFlow H3 Flash 是独立的压缩版，表中选用支持图像、视频和音频参考的 INT8 版本。
-
-*生成主干数按覆盖四种模式所需的不同 Transformer 权重统计。LoRA 单独列出，文本编码器和 VAE 不计入主干数。*
-
-Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口径成绩。[VA20 首帧评测](docs/REGRESSION.md)
+</div>
 
 
 <a id="compare"></a>
 
-## 同题对照 · 参考图、提示词与生成结果
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> 同题对照 · 参考图、提示词与生成结果
 
 每组使用相同的三张参考图、原始英文提示词和随机种子。两边各自扩写。左侧为 Omni，右侧为原版 H3 Ref2VA。点击动图可打开完整同步视频。MP4 默认播放 Omni 原声，在支持多音轨的播放器中可切换到 H3。
 
+**快速跳转**　[01 丝绒戏服](#clip-01)　·　[02 排练室系鞋带](#clip-02)　·　[03 海底快门](#clip-03)
+
+
+<a id="clip-01"></a>
 
 ### 01　丝绒戏服
 
@@ -106,6 +61,8 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 </details>
 
 
+<a id="clip-02"></a>
+
 ### 02　排练室系鞋带
 
 > 提示词节选（中译） · 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。
@@ -125,6 +82,8 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 
 </details>
 
+
+<a id="clip-03"></a>
 
 ### 03　海底快门
 
@@ -149,16 +108,76 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 参考图与英文提示词来自 [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef-Compass)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。参考图已等比缩放，对照图展示原文节选与中文翻译。
 
 
+<a id="multiref"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> 与全球领先的视频模型同场竞技
+
+**MultiRef-Compass 开放模型第一，开闭源综合第三。** 总榜仅次于 Seedance 2.0 和 Gemini-Omni。在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
+
+![开闭源总榜 · 13 项平均名次，越低越好](pages/assets/feature/overall-zh.png)
+
+Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次计算，Omni（3.69）与第二名 Gemini-Omni（3.62）相差 **0.07**。这是名次差，不能据此判断质量差距或统计显著性。
+
+### 开放模型榜第一
+
+只看四款开放模型共有的七项视频指标，**Omni 以 1.43 的平均名次领先**，其后依次是 MiniMax-H3 Ref2VA、SkyReels-V3 和 Wan2.1-VACE。
+
+![开放模型榜 · 7 项共有视频指标平均名次，越低越好](pages/assets/feature/open-zh.png)
+
+**排名口径**　我们合并了 [MultiRef-Compass 论文表 2、表 3](https://arxiv.org/html/2607.14189v1) 的八款模型和本地评测的 Omni、H3。总榜逐项对有成绩的模型排名，再对 13 项名次求平均。两款纯视频模型缺少音频成绩，不列综合名次。开放榜在四款模型内重新排名。两榜均纳入预览版 Omni。各来源样本量、评审流程有差异，领先结论仅限本次多参考生成对照。
+
+[查看 13 项分数与配对置信区间](docs/MULTIREF.md) · [下载 CSV](pages/data/multiref.csv)
+
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ahead-dark.svg"><img src="pages/assets/readme/icons/ahead.svg" width="28" height="28" align="absmiddle" alt=""></picture> 超越原版 MiniMax-H3 · 13 项中 9 项领先
+
+在 300 组同题对照中，**Omni 有 203 组画面技术质量（VTQ）得分更高**，原版 H3 Ref2VA 有 97 组更高，0 组持平。两者在 13 项总榜中分别排名第 3 和第 6。Omni 有 9 项均分更高，其中画面技术质量和声源正确性两项的配对差值 95% 置信区间均高于零。
+
+### 三项全场第一，分别衡量什么？
+
+| <img src="pages/assets/readme/icons/t-binding.svg" width="20" height="20" align="absmiddle" alt=""> 角色绑定（BC） | <img src="pages/assets/readme/icons/t-sound.svg" width="20" height="20" align="absmiddle" alt=""> 声源正确性（SC） | <img src="pages/assets/readme/icons/t-speech.svg" width="20" height="20" align="absmiddle" alt=""> 语音内容准确性（SCA） |
+|---|---|---|
+| **4.9300** · 动作是否由指定角色完成 | **4.9798** · 声音是否来自正确的对象 | **4.8861** · 台词是否说对 |
+
+| 模型 | 完成数 | 综合名次 | 画质 | 实体保真 | 绑定正确性 | 声源正确性 | 语音准确性 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
+| **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
+
+Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项上高于 Seedance 2.0 的论文分数。
+
+
+<a id="h3-comparison"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> 通用模型也能超越专用模型
+
+**同一个 33B 生成主干覆盖四种模式。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用 FL2VA 处理文字、首帧和首尾帧，另用 Ref2VA 处理多模态参考。Omni 把四种任务统一在一个模型中，在多模态参考生成上取得了比专用 Ref2VA 更高的综合排名。
+
+| 模型 | 生成主干 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 额外 LoRA |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | 无需 |
+| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 无需 |
+| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 份专用 |
+| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 份共用 |
+| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 无需 |
+
+Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoRA 可在两个主干间共用。HyperFlow H3 Flash 是独立的压缩版，表中选用支持图像、视频和音频参考的 INT8 版本。
+
+*生成主干数按覆盖四种模式所需的不同 Transformer 权重统计。LoRA 单独列出，文本编码器和 VAE 不计入主干数。*
+
+Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口径成绩。[VA20 首帧评测](docs/REGRESSION.md)
+
 
 <a id="roadmap"></a>
 
-## 从 1.5B 到 33B，走向实时交互世界
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/route-dark.svg"><img src="pages/assets/readme/icons/route.svg" width="28" height="28" align="absmiddle" alt=""></picture> 从 1.5B 到 33B，走向实时交互世界
 
 [**EverWorld**](https://everworld.games/zh/) 的目标是构建世界领先的开源实时交互世界模型，让每个人都能创造并进入一个可以实时交互的虚拟世界。
 
 **EverWorld 1.0 在 1.5B 上验证了交互控制和空间记忆。** 我们从 Wan2.1-1.3B 出发，让玩家决定镜头往哪里走，模型结合之前看过的场景生成新视角。在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中，EverWorld 1.0 以 **75.2 综合分、86.2 交互分**，在同期对照的六款 ≤2B 模型中两项第一。
 
-**下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。为此，我们启动了 EverWorld-Omni，目标是打造开源 SOTA 级多模态视频基础模型。
+**下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。为此，我们启动了 EverWorld-Omni，目标是打造开源 SOTA 级多模态视频生成基础模型。
 
 **从 1.5B 到 33B，EverWorld-Omni-1.0 是规模扩展的第一个里程碑。** 在 MultiRef-Compass 多参考生成对照中，它登顶开放模型榜，进入开闭源综合前三。
 
@@ -174,26 +193,22 @@ Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口�
 
 <a id="overview"></a>
 
-## 模型速览
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/chip-dark.svg"><img src="pages/assets/readme/icons/chip.svg" width="28" height="28" align="absmiddle" alt=""></picture> 模型速览
 
-
-[![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20license-Apache--2.0-blue?style=flat-square)](LICENSE) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square)](#quickstart) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-blue?style=flat-square)](docs/WEIGHTS.md) [![Status: preview](https://img.shields.io/badge/status-preview-orange?style=flat-square)](#scope-and-license)
-
-
-| | |
-|---|---|
-| Transformer | 33,122,992,896 个参数，15 个分片（61.73 GiB） |
-| 模式 | T2VA · I2VA · FL2VA · REF2VA |
-| 输出 | 24 fps 视频 · 32 kHz 立体声 · 单次 4–15 秒 |
-| 采样 | 50 步 Euler · 视频 / 音频 shift 为 12 / 3 |
-| 格式 | Diffusers · 638 个张量，BF16 与 FP32 |
-| 获取状态 | 私有预览包含推理代码、模型清单与校验脚本。Base 权重尚未公开。 |
-| 许可 | 代码 · [Apache-2.0](LICENSE) · Base 权重 · MiniMax H3 Community License Agreement（[NOTICE](NOTICE)） |
+| | 组件 | 规格 |
+|:---:|:---|:---|
+| <img src="pages/assets/readme/icons/t-chip.svg" width="22" height="22" align="absmiddle" alt=""> | **Transformer** | 33,122,992,896 个参数，15 个分片（61.73 GiB） |
+| <img src="pages/assets/readme/icons/t-layers.svg" width="22" height="22" align="absmiddle" alt=""> | **模式** | T2VA · I2VA · FL2VA · REF2VA |
+| <img src="pages/assets/readme/icons/t-play.svg" width="22" height="22" align="absmiddle" alt=""> | **输出** | 24 fps 视频 · 32 kHz 立体声 · 单次 4–15 秒 |
+| <img src="pages/assets/readme/icons/t-clock.svg" width="22" height="22" align="absmiddle" alt=""> | **采样** | 50 步 Euler · 视频 / 音频 shift 为 12 / 3 |
+| <img src="pages/assets/readme/icons/t-file.svg" width="22" height="22" align="absmiddle" alt=""> | **格式** | Diffusers · 638 个张量，BF16 与 FP32 |
+| <img src="pages/assets/readme/icons/t-lock.svg" width="22" height="22" align="absmiddle" alt=""> | **获取状态** | 私有预览包含推理代码、模型清单与校验脚本。Base 权重尚未公开。 |
+| <img src="pages/assets/readme/icons/t-shield.svg" width="22" height="22" align="absmiddle" alt=""> | **许可** | 代码 · [Apache-2.0](LICENSE) · Base 权重 · MiniMax H3 Community License Agreement（[NOTICE](NOTICE)） |
 
 
 <a id="quickstart"></a>
 
-## 快速开始
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> 快速开始
 
 准备兼容的 PyTorch 和 CUDA 环境、Python 3.10+、Git 和 FFmpeg。请在 SDK 根目录执行下方命令。先将两个路径改为你的模型目录。
 
@@ -211,11 +226,11 @@ everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 默认直接传入提示词。每次生成只选一种输入组合。输出时长按模型帧数规则对齐，10 秒请求对应 243 帧。
 
 | 模式 | 输入 | 在示例命令中添加 |
-|---|---|---|
-| T2VA | 文本 | 无需额外参数 |
-| I2VA | 首帧 | `--first-frame start.png` |
-| FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
-| REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
+|:---|:---|:---|
+| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | 文本 | 无需额外参数 |
+| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | 首帧 | `--first-frame start.png` |
+| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
+| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
 
 启动本地界面可使用下方命令。准备参考生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写脚本。
 
@@ -224,7 +239,7 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
   --output-dir "$HOME/omni-outputs"
 ```
 
-## 50 步 Base 权重
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> 50 步 Base 权重
 
 本次预览包含推理代码和已整理的 [模型包清单](docs/WEIGHTS.md)。权重单独存放，模型目录需包含 `transformer/` 及两份调度器配置。文本编码器、分词器、处理器和两个 VAE 从 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 加载。上方示例需要这两个本地目录。
 
@@ -238,7 +253,7 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 
 <a id="scope-and-license"></a>
 
-## 范围与许可
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> 范围与许可
 
 本次预览仅提供 50 步 Base。Turbo 与 Prompt-8B 仍在准备中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
 
