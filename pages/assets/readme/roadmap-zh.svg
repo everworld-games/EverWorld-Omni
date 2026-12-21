@@ -7,33 +7,33 @@
 <rect x="0.75" y="0.75" width="898.5" height="194.5" rx="18" fill="url(#bgrzh)"/>
 <g clip-path="url(#cprzh)"><rect width="900" height="196" fill="url(#glrzh)"/></g>
 <rect x="0.75" y="0.75" width="898.5" height="194.5" rx="18" fill="none" stroke="#1c3a4b" stroke-width="1.5"/>
-<text x="30" y="32" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600" letter-spacing="1.1" fill="#92e5cf">EVERWORLD 技术路线</text>
+<text x="30" y="32" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" font-weight="600" letter-spacing="1.1" fill="#92e5cf">EVERWORLD 技术路线</text>
 <line x1="42" y1="74" x2="864" y2="74" stroke="#1e3a48" stroke-width="2"/>
 <line x1="42" y1="74" x2="456" y2="74" stroke="#5fbfae" stroke-width="2"/>
 <line x1="464" y1="74" x2="864" y2="74" stroke="#2c5567" stroke-width="2" stroke-dasharray="3 6"/>
-<text x="36" y="58" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600" letter-spacing="1" fill="#92e5cf">2026.10–11</text>
+<text x="36" y="58" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" font-weight="600" letter-spacing="1" fill="#92e5cf">2026.10–11</text>
 <circle cx="42" cy="74" r="6" fill="#92e5cf"/>
-<text x="36" y="112" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="16.5" font-weight="660" fill="#f4efe3">架构原型</text>
-<text x="36" y="134" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">Wan2.1-1.3B 底模</text>
-<text x="36" y="152" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">相机控制、几何</text>
-<text x="36" y="170" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">与空间记忆</text>
-<text x="243" y="58" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600" letter-spacing="1" fill="#92e5cf">2026.12.09</text>
+<text x="36" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">架构原型</text>
+<text x="36" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">Wan2.1-1.3B 底模</text>
+<text x="36" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">相机控制、几何</text>
+<text x="36" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">与空间记忆</text>
+<text x="243" y="58" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" font-weight="600" letter-spacing="1" fill="#92e5cf">2026.12.09</text>
 <circle cx="249" cy="74" r="6" fill="#92e5cf"/>
-<text x="243" y="112" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="16.5" font-weight="660" fill="#f4efe3">EverWorld 1.0</text>
-<text x="243" y="134" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">1.5B · WBench Navi</text>
-<text x="243" y="152" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">综合 75.2 · 交互 86.2</text>
-<text x="243" y="170" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">≤2B 六款中两项第一</text>
-<text x="450" y="58" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600" letter-spacing="1" fill="#edc38d">现在</text>
+<text x="243" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">EverWorld 1.0</text>
+<text x="243" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">1.5B · WBench Navi</text>
+<text x="243" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">综合 75.2 · 交互 86.2</text>
+<text x="243" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">≤2B 六款中两项第一</text>
+<text x="450" y="58" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" font-weight="600" letter-spacing="1" fill="#edc38d">现在</text>
 <circle cx="456" cy="74" r="11" fill="#edc38d" opacity=".16"/>
 <circle cx="456" cy="74" r="6.5" fill="#edc38d"/>
-<text x="450" y="112" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="16.5" font-weight="660" fill="#f4efe3">EverWorld-Omni-1.0</text>
-<text x="450" y="134" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">33B · 50 步 Base</text>
-<text x="450" y="152" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">24 fps 视频</text>
-<text x="450" y="170" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">32 kHz 立体声</text>
-<text x="657" y="58" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600" letter-spacing="1" fill="#8fa9b8">下一步</text>
+<text x="450" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">EverWorld-Omni-1.0</text>
+<text x="450" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">33B · 50 步 Base</text>
+<text x="450" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">24 fps 视频</text>
+<text x="450" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">32 kHz 立体声</text>
+<text x="657" y="58" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" font-weight="600" letter-spacing="1" fill="#8fa9b8">下一步</text>
 <circle cx="663" cy="74" r="5.6" fill="#0a1620" stroke="#6f9cb0" stroke-width="2"/>
-<text x="657" y="112" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="16.5" font-weight="660" fill="#f4efe3">实时交互</text>
-<text x="657" y="134" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">控制与记忆接入 Omni</text>
-<text x="657" y="152" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">流式生成 · 少步推理</text>
-<text x="657" y="170" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12.3" fill="#8fa9b8">跨视角一致、长期保持</text>
+<text x="657" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">实时交互</text>
+<text x="657" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">控制与记忆接入 Omni</text>
+<text x="657" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">流式生成 · 少步推理</text>
+<text x="657" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.3" fill="#8fa9b8">跨视角一致、长期保持</text>
 </svg>

@@ -12,10 +12,9 @@
 Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together.
 Our goal is to build the world’s most capable open model for multimodal video generation, so anyone can create a world and interact with it in real time.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/stats-en-dark.svg">
-  <img src="pages/assets/readme/stats-en-light.svg" alt="MultiRef-Compass B1-B3: #1 of 4 open models on 7 shared video metrics; #3 of 8 overall on mean rank across 13 metrics; ahead of MiniMax-H3 on 9 of 13 metrics; first across the field on BC, SC and SCA." width="900">
-</picture>
+| **#1 / 4** | **#3 / 8** | **9 / 13** | **3 × #1** |
+|:---:|:---:|:---:|:---:|
+| Open models<br><sub>7 shared video metrics</sub> | Overall<br><sub>Mean rank on 13 metrics</sub> | Ahead of MiniMax-H3<br><sub>Higher mean scores than Ref2VA</sub> | First across the field<br><sub>BC · SC · SCA</sub> |
 
 </div>
 
@@ -140,18 +139,15 @@ Across the seven video metrics shared by all four open models, **Omni leads with
 
 **Ahead on 9 of 13 metrics across 300 matched pairs.** Omni scores higher on video technical quality (VTQ) in **203** pairs, H3 Ref2VA in 97, with 0 ties. The two models rank #3 and #6 overall. Paired 95% confidence intervals for the gains in video technical quality and sound source correctness were above zero.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/podium-en.svg">
-  <img src="pages/assets/readme/podium-en.svg" alt="Best in class on 3 of 13 metrics: Character binding 4.9300, Sound source correctness 4.9798, Speech content accuracy 4.8861" width="900">
-</picture>
+**Best in class on 3 of 13 metrics:** character binding (BC) **4.9300**, sound source correctness (SC) **4.9798** and speech content accuracy (SCA) **4.8861**.
 
-| Model | Cases | Overall | Video quality | Entity fidelity | Binding | Sound source | Speech accuracy |
+| Model | Cases | Overall | Video quality | Entity fidelity | Binding (BC) | Sound source (SC) | Speech accuracy (SCA) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
 | **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
 | MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
-*BC · character binding · SC · sound source correctness · SCA · speech content accuracy. Bold marks the highest score in each column.*
+*Bold marks the highest score in each column.*
 
 Seedance 2.0 leads these three models in video quality and entity fidelity. Omni scores higher on 5 metrics than the published Seedance 2.0 results.
 

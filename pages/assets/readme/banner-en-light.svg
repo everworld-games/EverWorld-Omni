@@ -1,30 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="EverWorld-Omni-1.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="316" viewBox="0 0 900 316" role="img" aria-label="EverWorld-Omni-1.0">
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1620"/><stop offset="1" stop-color="#123042"/></linearGradient>
   <radialGradient id="glow" cx="0.13" cy="0.48" r="0.62"><stop offset="0" stop-color="#1d4a5c" stop-opacity=".55"/><stop offset="1" stop-color="#1d4a5c" stop-opacity="0"/></radialGradient>
-  <clipPath id="clip"><rect x="0.75" y="0.75" width="898.5" height="298.5" rx="20"/></clipPath>
+  <clipPath id="clip"><rect x="0.75" y="0.75" width="898.5" height="314.5" rx="20"/></clipPath>
 </defs>
-<rect x="0.75" y="0.75" width="898.5" height="298.5" rx="20" fill="url(#bg)"/>
+<rect x="0.75" y="0.75" width="898.5" height="314.5" rx="20" fill="url(#bg)"/>
 <g clip-path="url(#clip)">
-  <rect x="0" y="0" width="900" height="300" fill="url(#glow)"/>
+  <rect x="0" y="0" width="900" height="316" fill="url(#glow)"/>
   <circle cx="836" cy="52" r="118" fill="none" stroke="#193443" stroke-width="1.2"/>
   <circle cx="836" cy="52" r="172" fill="none" stroke="#193443" stroke-width="1.2" opacity=".8"/>
   <circle cx="836" cy="52" r="232" fill="none" stroke="#193443" stroke-width="1.2" opacity=".55"/>
   <circle cx="742" cy="118" r="4" fill="#edc38d"/>
 </g>
-<rect x="0.75" y="0.75" width="898.5" height="298.5" rx="20" fill="none" stroke="#1c3a4b" stroke-width="1.5"/>
-<circle cx="96" cy="138" r="64" fill="none" stroke="#1c3a4b" stroke-width="1.2"/>
-<g transform="translate(46,88) scale(0.78125)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0.75" y="0.75" width="898.5" height="314.5" rx="20" fill="none" stroke="#1c3a4b" stroke-width="1.5"/>
+<circle cx="96" cy="140" r="64" fill="none" stroke="#1c3a4b" stroke-width="1.2"/>
+<g transform="translate(46,90) scale(0.78125)" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path d="M109 45A48 48 0 1 1 86 21" stroke="#a5ebd2" stroke-width="5"/>
   <path d="m64 31 29 17v33L64 98 35 81V48Z" stroke="#a5ebd2" stroke-width="3.5"/>
   <path d="m35 48 29 17 29-17M64 65v33" stroke="#84bde9" stroke-width="3.5"/>
   <path d="m35 81 29-16" stroke="#a5ebd2" stroke-width="3.5" opacity=".4"/>
 </g>
-<circle cx="127.3" cy="111.4" r="4.7" fill="#edc38d"/>
-<text x="172" y="80" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.8" font-weight="500" letter-spacing="1.9" fill="#92e5cf">AN ALL-IN-ONE OPEN MULTIMODAL VIDEO FOUNDATION MODEL</text>
-<text x="168" y="150" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="64" font-weight="700" letter-spacing="-2.5" fill="#f4efe3">EverWorld-Omni-1.0</text>
-<text x="170" y="200" font-family="Georgia,'Iowan Old Style','Times New Roman',serif" font-style="italic" font-size="27" fill="#f4efe3" fill-opacity=".93">Four ways in. One world out.</text>
-<line x1="46" y1="238" x2="854" y2="238" stroke="#21404f" stroke-width="1"/>
-<text x="46" y="270" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" letter-spacing="1.5" fill="#8fa9b8">EVERWORLD.GAMES</text>
-<text x="854" y="270" text-anchor="end" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" letter-spacing="1.5" fill="#8fa9b8">33B · 4 MODES · 50-STEP BASE · PRIVATE PREVIEW</text>
+<circle cx="127.3" cy="113.4" r="4.7" fill="#edc38d"/>
+<text x="172" y="84" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="1.5" fill="#92e5cf">AN ALL-IN-ONE OPEN MULTIMODAL VIDEO FOUNDATION MODEL</text>
+<text x="168" y="154" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="60" font-weight="700" letter-spacing="-1.6" fill="#f4efe3">EverWorld-Omni-1.0</text>
+<text x="170" y="194" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="21" fill="#f4efe3" fill-opacity=".9">Four ways in. One world out.</text>
+<rect x="170" y="212" width="62" height="28" rx="7" fill="#0f2635" stroke="#2a566d" stroke-width="1.2"/>
+<text x="201" y="230.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="500" letter-spacing="0.6" fill="#cfe3ea">T2VA</text>
+<rect x="240" y="212" width="62" height="28" rx="7" fill="#0f2635" stroke="#2a566d" stroke-width="1.2"/>
+<text x="271" y="230.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="500" letter-spacing="0.6" fill="#cfe3ea">I2VA</text>
+<rect x="310" y="212" width="70" height="28" rx="7" fill="#0f2635" stroke="#2a566d" stroke-width="1.2"/>
+<text x="345" y="230.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="500" letter-spacing="0.6" fill="#cfe3ea">FL2VA</text>
+<rect x="388" y="212" width="82" height="28" rx="7" fill="#0f2635" stroke="#2a566d" stroke-width="1.2"/>
+<text x="429" y="230.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="500" letter-spacing="0.6" fill="#cfe3ea">REF2VA</text>
+<line x1="46" y1="270" x2="854" y2="270" stroke="#1e3a48" stroke-width="1"/>
+<text x="46" y="294" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" letter-spacing="1.4" fill="#8fa9b8">EVERWORLD.GAMES</text>
+<text x="854" y="294" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" letter-spacing="1.4" fill="#8fa9b8">33B · 4 MODES · 50-STEP BASE · PRIVATE PREVIEW</text>
 </svg>
