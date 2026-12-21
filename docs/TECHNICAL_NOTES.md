@@ -2,6 +2,12 @@
 
 [Overview](../README.md) · [Package](WEIGHTS.md) · [Evaluation](MULTIREF.md)
 
+## One model for four modes
+
+The original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) distribution uses FL2VA for text, first-frame and paired-keyframe generation, and Ref2VA for multimodal references. EverWorld-Omni uses the same 33B transformer instance in all four modes. The SDK routes both generation paths to `transformer/`.
+
+For an installation covering all four modes, transformer tensors occupy 61.73 GiB in Omni, compared with 2 × 61.73 GiB in the original H3 distribution. This counts tensor storage only. It excludes encoders, VAEs, file headers and runtime memory.
+
 ## Inputs
 
 The Base CLI accepts a finished prompt. Keep dialogue in its original language. Describe a sound next to the action that produces it. Give music its own section so the model can distinguish the score from events in the scene.

@@ -2,25 +2,20 @@
 
 **English** · [简体中文](README.zh-CN.md) · [EverWorld series](https://everworld.games/en/#wbench) · [MultiRef results](docs/MULTIREF.md) · [Weights](docs/WEIGHTS.md) · [Technical notes](docs/TECHNICAL_NOTES.md)
 
-## Two H3 checkpoints, one 33B video foundation model
+## One Omni model. Four ways to create with video and sound.
 
-**EverWorld-Omni 1.0 is the first model in the EverWorld series to unify MiniMax-H3’s FL2VA and Ref2VA checkpoints in one set of generation weights.** Start with text, a first frame, two keyframes or a set of visual and audio references. The same transformer generates the video and stereo soundtrack for all four modes. Switching modes requires no weight swap.
+**Start with a sentence. Bring a photo to life. Set the opening and closing shots. Or direct a character with visual and audio references.** Built on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), EverWorld-Omni 1.0 is the first 33B audiovisual foundation model in the EverWorld series to support all four modes. Each generation pairs video with synchronized stereo sound.
 
-**We’re building a strong open-source video foundation model for real-time interactive worlds.** In our MultiRef-Compass comparison, Omni ranks **#3 of 8** complete entries across open and closed models and **#1 of 4** on the seven shared metrics in the open-model comparison. This preview uses the 50-step Base to generate complete clips.
+Imagine a rainy night at a harbor shop. Someone opens the door. Which parts of that moment do you want to direct?
 
-| Covering all four modes | [Original MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | EverWorld-Omni 1.0 |
-|---|---|---|
-| Text, first frame, paired keyframes | FL2VA | One shared 33B transformer |
-| Multimodal references | Ref2VA | The same transformer |
-| Total generation weights | 2 × 61.73 GiB | **61.73 GiB · 50% less** |
+| Mode | Your creative control |
+|---|---|
+| **Text** · T2VA | Write “A wooden door opens slowly. A brass bell chimes over the rain.” Start with just those words. |
+| **First frame** · I2VA | Start from a photo of the shop. Keep the opening composition and let a visitor walk into the frame. |
+| **First and last frames** · FL2VA | Open on a wide shot of the doorway and end on a close-up of a map on the counter. Omni fills in the motion. |
+| **Multimodal references** · REF2VA | Give the shopkeeper a face from a photo, a gesture from a video and a voice from a recording. |
 
-This comparison counts transformer tensors for both workflows. It excludes shared encoders, VAEs and runtime memory. Output is 24 fps video with 32 kHz stereo audio.
-
-**Why bring these checkpoints together?** Imagine the harbor shop in [EverWorld](https://everworld.games/en/#wbench). A photo defines the shopkeeper’s appearance. A recording gives them a voice. Then a player walks in and speaks. Each new input should build on the same scene. With Omni, [@jn-sidao](https://github.com/jn-sidao) is building a strong open-source video foundation model for a world that can eventually respond to the player in real time.
-
-[![The EverWorld roadmap from the harbor shop to the lighthouse](pages/assets/everworld-series.webp)](https://everworld.games/en/#wbench)
-
-[EverWorld 1.0 (1.5B)](https://everworld.games/en/#wbench) tested whether the camera follows a sequence of movement instructions. It scored **75.2 overall** and **86.2 for interaction** on [WBench Navi](https://meituan-longcat.github.io/WBench/). Omni 1.0 asks how well one generator can preserve identities and match actions to sounds. The clips below show Omni in action.
+**In our MultiRef-Compass comparison, Omni ranks #3 of 8 complete entries across open and closed models, and #1 of 4 on the seven shared metrics in the open-model comparison.** This milestone brings EverWorld closer to a strong open-source video foundation model for real-time interactive worlds.
 
 ## Watch with sound
 
@@ -68,14 +63,18 @@ Native 50-step inference used `caption_v4`. Against original H3, paired 95% inte
 
 [All ten entries and paired intervals](docs/MULTIREF.md) · [CSV](pages/data/multiref.csv) · [JSON](pages/data/multiref.json) · [VA20 I2VA evaluation](docs/REGRESSION.md)
 
-## From a clip to a world you can revisit
+## From directing a shot to interacting with a world
+
+The door chimes. The player turns away. The camera needs to follow. When they turn back, the shopkeeper should still look and sound like the same person.
+
+That moment connects two milestones by [@jn-sidao](https://github.com/jn-sidao). [EverWorld 1.0 (1.5B)](https://everworld.games/en/#wbench) tested whether the camera follows successive movement commands. It scored **75.2 overall** and **86.2 for interaction** on [WBench Navi](https://meituan-longcat.github.io/WBench/). **Omni 1.0** gives creators control over characters, actions and sound. The 50-step Base produces complete clips with 24 fps video and 32 kHz stereo audio.
+
+[![The EverWorld roadmap from the harbor shop to the lighthouse](pages/assets/everworld-series.webp)](https://everworld.games/en/#wbench)
 
 The [EverWorld roadmap](https://everworld.games/en/guide/) follows the same harbor. In **Play**, you can ring the bell, open the map and see the changes when you turn back. **Compose** gives creators control of the paths and rules connecting the shop, the docks and the lighthouse. In **Evolve**, a guide can remember your agreement and revise the plan with you when you change course.
 
-Omni contributes the audiovisual generation capability. Our long-term goal is state-of-the-art, open-source real-time interactive video generation. The next step is to accept new actions during generation, bring down response time and measure whether object state, character identity and sound persist across successive clips.
+Our long-term goal is state-of-the-art, open-source real-time interactive video generation. The next step is to accept new actions during generation, bring down response time and measure whether object state, character identity and sound persist across successive clips.
 
-
-*First and last frames · Select the frame to play with sound.* [Text to video](pages/assets/videos/unified_t2va.mp4) · [Multimodal references](pages/assets/videos/unified_ref2va.mp4)
 
 ## 50-step Base weights
 
