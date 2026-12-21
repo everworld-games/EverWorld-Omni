@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>EverWorld-Omni 1.0 · Audio and video generation</title>
+<style>
+:root{--ink:#1b1a17;--paper:#faf9f5;--accent:#ac3d1d;--light:#f7e6d5;--rule:#d8d5cb;--soft:#625f58;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:15px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(1320px,91%);margin:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--accent)}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid #207f8b;outline-offset:4px}
+header,nav,.wordmark,.actions,.tools,.section-heading,.downloads,footer{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--rule);padding:24px 0;font-size:14px}
+nav a,.wordmark,.actions a,.downloads a{text-decoration:none}
+.wordmark{font-size:20px;font-weight:720;letter-spacing:-.7px;gap:9px}
+.wordmark img{width:32px;height:32px}.series-img{width:100%;display:block;margin-top:22px;border-radius:9px}
+.series-steps{display:grid;gap:20px}.series-steps p{font-size:15px;color:var(--soft)}.series-steps h3{letter-spacing:-.025em;font-size:20px;margin-bottom:8px}
+.tag,.eyebrow,.counter,.cap,.overline{font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}.tag{background:#f6e6d9;color:#943416;letter-spacing:.03em;padding:5px 10px;border-radius:4px}.eyebrow,.counter{color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.32fr);gap:5%;align-items:center;padding:clamp(45px,5.2vw,86px) 0}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.06}
+h1{font-size:clamp(58px,6.9vw,106px);font-weight:630;letter-spacing:-.072em;margin:22px 0 24px;line-height:.98}
+h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.05em;color:var(--accent);font-size:.97em}
+.lead{font-size:clamp(16px,1.35vw,20px);max-width:440px;line-height:1.65;color:#514f48}
+.actions{gap:12px 19px;margin-top:27px;font-size:14px;font-weight:600}.primary{background:var(--ink);color:#fff;padding:13px 21px;border-radius:7px}.primary:hover{color:white;background:var(--accent)}
+.actions a:not(.primary){border-bottom:1px solid var(--ink);padding:6px 0}
+.film{min-width:0}.player{aspect-ratio:960/548;display:block;overflow:hidden;border-radius:10px;background:#111;position:relative}
+video{width:100%;height:100%;object-fit:contain;display:block;background:#0b0a0d}video[hidden]{display:none}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:13px;color:var(--soft);margin:13px 0}
+#clip-label{color:var(--ink);font-weight:600}.switch{display:flex;gap:7px;flex-wrap:wrap}.switch button{padding:8px 14px;border:1px solid var(--rule);border-radius:5px;background:transparent;font-size:13px;font-weight:550}
+.switch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}.switch button:hover{border-color:var(--ink)}
+.strip{border-block:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr);padding:30px 0}
+.strip div{border-left:1px solid var(--rule);padding:0 10%}.strip div:first-child{border:none;padding-left:0}
+.strip strong{font-size:clamp(29px,3.2vw,46px);font-weight:560;letter-spacing:-.05em;line-height:1.16;white-space:nowrap}.strip small{display:block;color:var(--soft);font-size:14px;margin-top:7px}
+h2{font-size:clamp(32px,3.5vw,52px);font-weight:600;margin:11px 0 17px}h3{font-size:23px;font-weight:600;margin-bottom:13px}
+section.content{padding:65px 0;border-bottom:1px solid var(--rule)}
+.section-heading{align-items:flex-end;justify-content:space-between;gap:8px 26px}
+.section-heading p,.note{font-size:15px;color:var(--soft);max-width:815px}
+.downloads{gap:8px}.downloads a{font:600 13px var(--mono);padding:10px 13px;border:1px solid var(--rule);border-radius:6px;background:#fff}.downloads a:hover{border-color:var(--accent)}
+.tools{justify-content:space-between;gap:10px;padding:30px 0 14px}
+.tools label,.tools select{font-size:14px}.tools select{border:1px solid var(--rule);border-radius:6px;background:transparent;padding:9px;color:inherit;max-width:100%}
+.frame{overflow:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;font:14px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #ebe9e3;padding:13px 16px}th{color:var(--soft);font-weight:600;background:#f1f0e9;font-size:12px}th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:inherit;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}thead tr{background:#f1f0e9}
+tbody tr{background:white}tbody tr:last-child td{border:none}tbody tr:hover{background:#f9f7f0}tr.ours,tr.ours:hover{background:var(--light);color:#7e2b13;font-weight:700}tr.ours td:first-child{box-shadow:inset 4px 0 var(--accent)}
+td b{color:#922b0d;text-decoration:underline;text-underline-offset:4px}.note{margin-top:15px;font-size:14px}.gloss{display:flex;gap:4px 18px;margin-top:14px;color:var(--soft);font-size:13px;flex-wrap:wrap}.gloss b{font-family:var(--mono);color:var(--ink)}
+details{margin-top:24px}summary{cursor:pointer;font-weight:650}details .frame{margin-top:16px}
+.cols{display:grid;grid-template-columns:.95fr 1.25fr;gap:5%;align-items:start}.cols>div{min-width:0}.cols .downloads{margin-top:20px}
+pre{background:#1e1e1b;color:#fff4e4;border-radius:8px;padding:23px;overflow:auto;margin:15px 0;font:13px/1.85 var(--mono)}code{font-family:var(--mono);font-size:.91em}.filelist{display:grid;grid-template-columns:1fr auto;gap:0;margin:0}.filelist dt,.filelist dd{padding:12px 0;border-bottom:1px solid var(--rule);margin:0}.filelist dd{font-variant-numeric:tabular-nums;font-weight:600}.filelist dt{color:var(--soft)}
+footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28px 0 48px}footer p{max-width:850px}
+@media(max-width:930px){.hero,.cols{grid-template-columns:1fr;gap:30px}.lead{max-width:700px}.hero{padding:35px 0}.hero h1{font-size:clamp(46px,8.5vw,79px)}h1 br{display:none}.strip div{padding:0 7%}section.content{padding:44px 0}.section-heading{align-items:flex-start}.wordmark{font-size:18px}}
+@media(max-width:640px){body{font-size:15px}header{padding:14px 0;gap:12px}nav{font-size:13px;gap:15px}.hero h1{font-size:clamp(48px,13vw,67px);margin:15px 0 19px}h1 br{display:block}.strip{grid-template-columns:1fr 1fr;gap:22px 0;padding:22px 0}.strip div:nth-child(3){border:none;padding-left:0}.strip small{font-size:12px}figcaption{align-items:flex-start;font-size:12px}.switch button{padding:8px 10px}th,td{padding:11px 10px;font-size:12px}th:first-child,td:first-child{max-width:135px;white-space:normal;font-size:12px;min-width:105px}.tools{padding-top:20px}.actions{margin-top:19px}.overline{font-size:11px}.filelist{font-size:14px}.downloads a{font-size:12px}.cap{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+
+
+<body>
+<header>
+
+<a class="wordmark" href="https://everworld.games/en/#wbench"><img src="assets/everworld-mark.svg" alt="">EverWorld</a>
+<nav aria-label="Navigation">
+
+<a href="#series">Milestones</a><a href="#scores">MultiRef</a><a href="#base">Weights</a>
+<span class="tag">Base preview</span>
+</nav>
+</header>
+<main id="top">
+<section class="hero">
+<div>
+<div class="eyebrow">EverWorld &nbsp;/&nbsp; Joint audio &amp; video &nbsp;·&nbsp; 50 steps</div>
+<h1>EverWorld<br> Omni <em>1.0</em></h1>
+<p class="lead">One 33B transformer generates video and stereo sound from text, a first frame, two keyframes or multimodal references.</p>
+<div class="actions">
+<a class="primary" href="#base">Explore Base &nbsp;↓</a>
+<a href="#scores">View leaderboard &nbsp;↓</a>
+</div></div>
+<figure class="film">
+<div class="player">
+
+<video controls playsinline preload="none"  id="clip-FL2VA" aria-label="First and last frames" poster="assets/posters/unified_fl2va.jpg" src="assets/videos/unified_fl2va.mp4"></video>
+
+<video controls playsinline preload="none" hidden id="clip-T2VA" aria-label="Text only" poster="assets/posters/unified_t2va.jpg" src="assets/videos/unified_t2va.mp4"></video>
+
+<video controls playsinline preload="none" hidden id="clip-REF2VA" aria-label="Multimodal references" poster="assets/posters/unified_ref2va.jpg" src="assets/videos/unified_ref2va.mp4"></video>
+
+</div>
+<figcaption><span id="clip-label" aria-live="polite">First and last frames</span><span>Play with sound</span></figcaption>
+<div class="switch" id="modes" role="group" aria-label="Mode">
+<button type="button" aria-controls="clip-FL2VA" aria-pressed="true">FL2VA</button><button type="button" aria-controls="clip-T2VA" aria-pressed="false">T2VA</button><button type="button" aria-controls="clip-REF2VA" aria-pressed="false">REF2VA</button>
+</div>
+</figure>
+</section>
+<div class="strip">
+<div><strong>300 / 300</strong><small>MultiRef generations</small></div>
+<div><strong>#3 / 8</strong><small>Mean rank across 13 metrics · 3.69</small></div>
+<div><strong>4.9300</strong><small>Binding correctness · #1</small></div>
+<div><strong>4.9798</strong><small>Sound source correctness · #1</small></div>
+</div>
+<section class="content cols" id="series">
+<div>
+<span class="counter">EverWorld &nbsp; / &nbsp; Play · Compose · Evolve</span>
+<h2>A turn, a bell, a memory</h2>
+<p class="note">The EverWorld series by <a href="https://github.com/jn-sidao">@jn-sidao</a>. The series aims to advance the state of the art in open-source, real-time interactive video world models.</p>
+<a href="https://everworld.games/en/#wbench"><img class="series-img" loading="lazy" src="assets/everworld-series.webp" alt="EverWorld · Play, Compose, Evolve"></a>
+</div>
+<div class="series-steps">
+<div><h3><a href="https://everworld.games/en/#wbench">EverWorld 1.0 · 1.5B ↗</a></h3>
+<p>Walk into the harbor shop. Turn left to face the counter. This milestone measures how the camera follows successive movement instructions.
+<a href="https://meituan-longcat.github.io/WBench/">WBench Navi</a> · 75.2 overall, 86.2 interaction.</p></div>
+<div><h3>EverWorld-Omni 1.0 · 33B</h3>
+<p>The bell should chime as the fingertip touches it. Omni connects people, objects and sounds in a complete clip generated in 50 steps.</p></div>
+<div><h3><a href="https://everworld.games/en/guide/">Next · Continuous interaction ↗</a></h3>
+<p>Open a map, look toward the lighthouse, then turn back. The map should still be open. Next we want to measure response latency, persistent state and audiovisual continuity as the user changes course.</p></div>
+</div>
+</section>
+<section class="content" id="scores">
+<div class="section-heading">
+<div><span class="counter">01 &nbsp;/&nbsp; B1 – B3</span><h2>MultiRef-Compass</h2>
+<p>Omni scores higher than the paper’s two open-source baselines on all seven shared metrics. We rank eight published entries and two local runs. Two video-only models lack audio scores, leaving eight complete entries.</p></div>
+<div class="downloads"><a download href="data/multiref.csv">CSV ↓</a><a download href="data/multiref.json">JSON ↓</a></div>
+</div>
+<div class="tools">
+<div class="switch" role="group" aria-label="Metrics" id="groups">
+<button type="button" aria-pressed="true" data-group="auto">Automated · 4</button>
+<button type="button" aria-pressed="false" data-group="judge">Judge · 9</button>
+<button type="button" aria-pressed="false" data-group="all">All · 13</button>
+</div>
+<label>Sort by &nbsp;<select id="sort">
+<option value="overall">Mean rank · 13</option><option value="four">Mean rank · 4</option>
+<option value="mean">Judge mean</option>
+<option value="VTQ">VTQ</option><option value="ATQ">ATQ</option><option value="EF">EF</option><option value="SLS">SLS</option><option value="AQ">AQ</option><option value="BC">BC</option><option value="DP">DP</option><option value="ESM">ESM</option><option value="SC">SC</option><option value="VT">VT</option><option value="AT">AT</option><option value="SCA">SCA</option><option value="TO">TO</option>
+</select></label>
+</div>
+<div class="frame" tabindex="0">
+<table id="board">
+<thead><tr><th>Model / variant</th><th>Cases</th>
+<th data-metric="VTQ" data-set="auto"  title="Video technical quality">VTQ ↑</th><th data-metric="ATQ" data-set="auto"  title="Audio technical quality">ATQ ↑</th><th data-metric="EF" data-set="auto"  title="Entity fidelity">EF ↑</th><th data-metric="SLS" data-set="auto"  title="Lip synchronization">SLS ↑</th><th data-metric="AQ" data-set="judge" hidden title="Anatomy and physics">AQ ↑</th><th data-metric="BC" data-set="judge" hidden title="Binding correctness">BC ↑</th><th data-metric="DP" data-set="judge" hidden title="Detail preservation">DP ↑</th><th data-metric="ESM" data-set="judge" hidden title="Event–sound match">ESM ↑</th><th data-metric="SC" data-set="judge" hidden title="Sound source correctness">SC ↑</th><th data-metric="VT" data-set="judge" hidden title="Visual instruction following">VT ↑</th><th data-metric="AT" data-set="judge" hidden title="Audio instruction following">AT ↑</th><th data-metric="SCA" data-set="judge" hidden title="Speech content accuracy">SCA ↑</th><th data-metric="TO" data-set="judge" hidden title="Temporal ordering">TO ↑</th>
+<th data-set="judge" hidden>Mean 9 ↑</th><th data-set="auto">Rank 4 ↓</th><th>Rank 13 ↓</th></tr></thead>
+<tbody>
+
+<tr  data-index="0" data-overall="2.69" data-four="2.5" data-mean="4.6637">
+<td>Seedance 2.0</td><td>282/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · #2">0.2225</td><td data-metric="ATQ" data-set="auto"  title="ATQ · #2">7.4562</td><td data-metric="EF" data-set="auto"  title="EF · #2">0.6104</td><td data-metric="SLS" data-set="auto"  title="SLS · #4">3.1727</td><td data-metric="AQ" data-set="judge" hidden title="AQ · #1"><b>3.9452</b></td><td data-metric="BC" data-set="judge" hidden title="BC · #3">4.6360</td><td data-metric="DP" data-set="judge" hidden title="DP · #1"><b>4.8500</b></td><td data-metric="ESM" data-set="judge" hidden title="ESM · #1"><b>4.8528</b></td><td data-metric="SC" data-set="judge" hidden title="SC · #6">4.8492</td><td data-metric="VT" data-set="judge" hidden title="VT · #1"><b>4.7054</b></td><td data-metric="AT" data-set="judge" hidden title="AT · #2">4.6377</td><td data-metric="SCA" data-set="judge" hidden title="SCA · #5">4.7850</td><td data-metric="TO" data-set="judge" hidden title="TO · #5">4.7123</td>
+<td data-set="judge" hidden>4.6637</td><td data-set="auto">2.50</td><td>2.69</td>
+</tr>
+
+<tr  data-index="1" data-overall="3.62" data-four="3.25" data-mean="4.6052">
+<td>Gemini-Omni</td><td>245/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · #1"><b>0.2373</b></td><td data-metric="ATQ" data-set="auto"  title="ATQ · #6">7.3126</td><td data-metric="EF" data-set="auto"  title="EF · #5">0.5967</td><td data-metric="SLS" data-set="auto"  title="SLS · #1"><b>4.5333</b></td><td data-metric="AQ" data-set="judge" hidden title="AQ · #2">3.9100</td><td data-metric="BC" data-set="judge" hidden title="BC · #4">4.6290</td><td data-metric="DP" data-set="judge" hidden title="DP · #5">4.4370</td><td data-metric="ESM" data-set="judge" hidden title="ESM · #4">4.8079</td><td data-metric="SC" data-set="judge" hidden title="SC · #3">4.8933</td><td data-metric="VT" data-set="judge" hidden title="VT · #3">4.6865</td><td data-metric="AT" data-set="judge" hidden title="AT · #3">4.6114</td><td data-metric="SCA" data-set="judge" hidden title="SCA · #6">4.7233</td><td data-metric="TO" data-set="judge" hidden title="TO · #4">4.7481</td>
+<td data-set="judge" hidden>4.6052</td><td data-set="auto">3.25</td><td>3.62</td>
+</tr>
+
+<tr class="ours" data-index="2" data-overall="3.69" data-four="3" data-mean="4.5414">
+<td>EverWorld-Omni 1.0</td><td>300/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · n=300 · #3">0.2141</td><td data-metric="ATQ" data-set="auto"  title="ATQ · n=300 · #4">7.4222</td><td data-metric="EF" data-set="auto"  title="EF · n=289 · #3">0.6024</td><td data-metric="SLS" data-set="auto"  title="SLS · n=117 · #2">4.1659</td><td data-metric="AQ" data-set="judge" hidden title="AQ · n=300 · #6">3.7333</td><td data-metric="BC" data-set="judge" hidden title="BC · n=300 · #1"><b>4.9300</b></td><td data-metric="DP" data-set="judge" hidden title="DP · n=300 · #7">4.3196</td><td data-metric="ESM" data-set="judge" hidden title="ESM · n=225 · #7">4.2667</td><td data-metric="SC" data-set="judge" hidden title="SC · n=198 · #1"><b>4.9798</b></td><td data-metric="VT" data-set="judge" hidden title="VT · n=294 · #5">4.5617</td><td data-metric="AT" data-set="judge" hidden title="AT · n=207 · #5">4.4444</td><td data-metric="SCA" data-set="judge" hidden title="SCA · n=202 · #1"><b>4.8861</b></td><td data-metric="TO" data-set="judge" hidden title="TO · n=221 · #3">4.7511</td>
+<td data-set="judge" hidden>4.5414</td><td data-set="auto">3.00</td><td>3.69</td>
+</tr>
+
+<tr  data-index="3" data-overall="4.38" data-four="5.25" data-mean="4.6283">
+<td>Kling 3.0</td><td>300/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · #8">0.1869</td><td data-metric="ATQ" data-set="auto"  title="ATQ · #5">7.3333</td><td data-metric="EF" data-set="auto"  title="EF · #1"><b>0.6160</b></td><td data-metric="SLS" data-set="auto"  title="SLS · #7">2.8560</td><td data-metric="AQ" data-set="judge" hidden title="AQ · #3">3.8994</td><td data-metric="BC" data-set="judge" hidden title="BC · #6">4.5180</td><td data-metric="DP" data-set="judge" hidden title="DP · #3">4.8000</td><td data-metric="ESM" data-set="judge" hidden title="ESM · #2">4.8421</td><td data-metric="SC" data-set="judge" hidden title="SC · #4">4.8792</td><td data-metric="VT" data-set="judge" hidden title="VT · #7">4.4508</td><td data-metric="AT" data-set="judge" hidden title="AT · #1"><b>4.7101</b></td><td data-metric="SCA" data-set="judge" hidden title="SCA · #3">4.8630</td><td data-metric="TO" data-set="judge" hidden title="TO · #7">4.6919</td>
+<td data-set="judge" hidden>4.6283</td><td data-set="auto">5.25</td><td>4.38</td>
+</tr>
+
+<tr  data-index="4" data-overall="4.46" data-four="5" data-mean="4.5692">
+<td>HappyHouse 1.1</td><td>300/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · #7">0.1953</td><td data-metric="ATQ" data-set="auto"  title="ATQ · #1"><b>7.7729</b></td><td data-metric="EF" data-set="auto"  title="EF · #6">0.5952</td><td data-metric="SLS" data-set="auto"  title="SLS · #6">3.0951</td><td data-metric="AQ" data-set="judge" hidden title="AQ · #7">3.4909</td><td data-metric="BC" data-set="judge" hidden title="BC · #5">4.5740</td><td data-metric="DP" data-set="judge" hidden title="DP · #1"><b>4.8500</b></td><td data-metric="ESM" data-set="judge" hidden title="ESM · #3">4.8181</td><td data-metric="SC" data-set="judge" hidden title="SC · #2">4.9441</td><td data-metric="VT" data-set="judge" hidden title="VT · #2">4.6954</td><td data-metric="AT" data-set="judge" hidden title="AT · #8">4.1932</td><td data-metric="SCA" data-set="judge" hidden title="SCA · #4">4.8537</td><td data-metric="TO" data-set="judge" hidden title="TO · #6">4.7033</td>
+<td data-set="judge" hidden>4.5692</td><td data-set="auto">5.00</td><td>4.46</td>
+</tr>
+
+<tr  data-index="5" data-overall="4.69" data-four="4" data-mean="4.4941">
+<td>MiniMax-H3 Ref</td><td>300/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · n=300 · #6">0.2027</td><td data-metric="ATQ" data-set="auto"  title="ATQ · n=300 · #3">7.4254</td><td data-metric="EF" data-set="auto"  title="EF · n=291 · #4">0.5997</td><td data-metric="SLS" data-set="auto"  title="SLS · n=62 · #3">4.0723</td><td data-metric="AQ" data-set="judge" hidden title="AQ · n=300 · #5">3.7500</td><td data-metric="BC" data-set="judge" hidden title="BC · n=300 · #2">4.9044</td><td data-metric="DP" data-set="judge" hidden title="DP · n=300 · #8">4.2324</td><td data-metric="ESM" data-set="judge" hidden title="ESM · n=211 · #8">4.2417</td><td data-metric="SC" data-set="judge" hidden title="SC · n=163 · #8">4.7055</td><td data-metric="VT" data-set="judge" hidden title="VT · n=294 · #4">4.5747</td><td data-metric="AT" data-set="judge" hidden title="AT · n=207 · #7">4.3527</td><td data-metric="SCA" data-set="judge" hidden title="SCA · n=202 · #2">4.8762</td><td data-metric="TO" data-set="judge" hidden title="TO · n=226 · #1"><b>4.8097</b></td>
+<td data-set="judge" hidden>4.4941</td><td data-set="auto">4.00</td><td>4.69</td>
+</tr>
+
+<tr  data-index="6" data-overall="6.15" data-four="8.25" data-mean="4.5328">
+<td>Wan 2.7</td><td>300/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · #9">0.1846</td><td data-metric="ATQ" data-set="auto"  title="ATQ · #7">7.2296</td><td data-metric="EF" data-set="auto"  title="EF · #9">0.5656</td><td data-metric="SLS" data-set="auto"  title="SLS · #8">2.7732</td><td data-metric="AQ" data-set="judge" hidden title="AQ · #4">3.7869</td><td data-metric="BC" data-set="judge" hidden title="BC · #7">4.5110</td><td data-metric="DP" data-set="judge" hidden title="DP · #4">4.7970</td><td data-metric="ESM" data-set="judge" hidden title="ESM · #6">4.7458</td><td data-metric="SC" data-set="judge" hidden title="SC · #5">4.8699</td><td data-metric="VT" data-set="judge" hidden title="VT · #6">4.5319</td><td data-metric="AT" data-set="judge" hidden title="AT · #6">4.3816</td><td data-metric="SCA" data-set="judge" hidden title="SCA · #7">4.4100</td><td data-metric="TO" data-set="judge" hidden title="TO · #2">4.7611</td>
+<td data-set="judge" hidden>4.5328</td><td data-set="auto">8.25</td><td>6.15</td>
+</tr>
+
+<tr  data-index="7" data-overall="6.77" data-four="6.25" data-mean="4.3364">
+<td>Vidu Q3-Mix</td><td>300/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · #5">0.2041</td><td data-metric="ATQ" data-set="auto"  title="ATQ · #8">7.1909</td><td data-metric="EF" data-set="auto"  title="EF · #7">0.5763</td><td data-metric="SLS" data-set="auto"  title="SLS · #5">3.1603</td><td data-metric="AQ" data-set="judge" hidden title="AQ · #9">3.3038</td><td data-metric="BC" data-set="judge" hidden title="BC · #8">4.3570</td><td data-metric="DP" data-set="judge" hidden title="DP · #6">4.3630</td><td data-metric="ESM" data-set="judge" hidden title="ESM · #5">4.7461</td><td data-metric="SC" data-set="judge" hidden title="SC · #7">4.8308</td><td data-metric="VT" data-set="judge" hidden title="VT · #8">4.2875</td><td data-metric="AT" data-set="judge" hidden title="AT · #4">4.5894</td><td data-metric="SCA" data-set="judge" hidden title="SCA · #8">4.2830</td><td data-metric="TO" data-set="judge" hidden title="TO · #8">4.2670</td>
+<td data-set="judge" hidden>4.3364</td><td data-set="auto">6.25</td><td>6.77</td>
+</tr>
+
+<tr  data-index="8" data-overall="" data-four="" data-mean="">
+<td>SkyReels-V3</td><td>300/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · #4">0.2062</td><td data-metric="ATQ" data-set="auto"  title="ATQ">—</td><td data-metric="EF" data-set="auto"  title="EF · #8">0.5720</td><td data-metric="SLS" data-set="auto"  title="SLS">—</td><td data-metric="AQ" data-set="judge" hidden title="AQ · #8">3.3761</td><td data-metric="BC" data-set="judge" hidden title="BC · #9">4.2410</td><td data-metric="DP" data-set="judge" hidden title="DP · #9">4.0200</td><td data-metric="ESM" data-set="judge" hidden title="ESM">—</td><td data-metric="SC" data-set="judge" hidden title="SC">—</td><td data-metric="VT" data-set="judge" hidden title="VT · #9">3.6126</td><td data-metric="AT" data-set="judge" hidden title="AT">—</td><td data-metric="SCA" data-set="judge" hidden title="SCA">—</td><td data-metric="TO" data-set="judge" hidden title="TO · #9">3.0944</td>
+<td data-set="judge" hidden>—</td><td data-set="auto">—</td><td>—</td>
+</tr>
+
+<tr  data-index="9" data-overall="" data-four="" data-mean="">
+<td>Wan2.1-VACE</td><td>300/300</td>
+<td data-metric="VTQ" data-set="auto"  title="VTQ · #10">0.1633</td><td data-metric="ATQ" data-set="auto"  title="ATQ">—</td><td data-metric="EF" data-set="auto"  title="EF · #10">0.5204</td><td data-metric="SLS" data-set="auto"  title="SLS">—</td><td data-metric="AQ" data-set="judge" hidden title="AQ · #10">3.0923</td><td data-metric="BC" data-set="judge" hidden title="BC · #10">3.8582</td><td data-metric="DP" data-set="judge" hidden title="DP · #10">3.4790</td><td data-metric="ESM" data-set="judge" hidden title="ESM">—</td><td data-metric="SC" data-set="judge" hidden title="SC">—</td><td data-metric="VT" data-set="judge" hidden title="VT · #10">3.5198</td><td data-metric="AT" data-set="judge" hidden title="AT">—</td><td data-metric="SCA" data-set="judge" hidden title="SCA">—</td><td data-metric="TO" data-set="judge" hidden title="TO · #10">3.0925</td>
+<td data-set="judge" hidden>—</td><td data-set="auto">—</td><td>—</td>
+</tr>
+
+</tbody></table>
+</div>
+<div class="gloss">
+<span data-set="auto" ><b>VTQ</b> Video technical quality</span><span data-set="auto" ><b>ATQ</b> Audio technical quality</span><span data-set="auto" ><b>EF</b> Entity fidelity</span><span data-set="auto" ><b>SLS</b> Lip synchronization</span><span data-set="judge" hidden><b>AQ</b> Anatomy and physics</span><span data-set="judge" hidden><b>BC</b> Binding correctness</span><span data-set="judge" hidden><b>DP</b> Detail preservation</span><span data-set="judge" hidden><b>ESM</b> Event–sound match</span><span data-set="judge" hidden><b>SC</b> Sound source correctness</span><span data-set="judge" hidden><b>VT</b> Visual instruction following</span><span data-set="judge" hidden><b>AT</b> Audio instruction following</span><span data-set="judge" hidden><b>SCA</b> Speech content accuracy</span><span data-set="judge" hidden><b>TO</b> Temporal ordering</span>
+</div>
+<p class="note">Underlines indicate the highest score. Local results use native 50-step inference with caption_v4. SDK reproduction is pending. External results come from
+<a href="https://arxiv.org/html/2607.14189v1">MultiRef-Compass v1 · Tables 2 &amp; 3</a>. Differences in review procedures limit cross-source comparisons.</p>
+
+<details>
+<summary>Paired scores · Omni 1.0 vs MiniMax-H3 Ref &nbsp; / &nbsp; 95% CI</summary>
+<p class="note">20,000 bootstrap draws stratified by board. Bold deltas have per-metric intervals excluding zero, without multiplicity adjustment. Means use only eligible pairs.</p>
+<div class="frame" tabindex="0"><table>
+<thead><tr><th>Metric</th><th>n · Omni</th><th>Pairs</th><th>Omni</th><th>MiniMax-H3 Ref</th><th>Δ</th><th>95% CI</th><th>W / T / L</th></tr></thead>
+<tbody><tr><td>VTQ</td><td>300</td><td>300</td><td>0.2141</td><td>0.2027</td><td><strong>+0.0114</strong></td><td>[+0.0084, +0.0143]</td><td>203 / 0 / 97</td></tr><tr><td>ATQ</td><td>300</td><td>300</td><td>7.4222</td><td>7.4254</td><td>-0.0032</td><td>[-0.0690, +0.0602]</td><td>162 / 0 / 138</td></tr><tr><td>EF</td><td>289</td><td>288</td><td>0.6017</td><td>0.5989</td><td>+0.0028</td><td>[-0.0076, +0.0131]</td><td>151 / 0 / 137</td></tr><tr><td>SLS</td><td>117</td><td>54</td><td>4.1241</td><td>4.0989</td><td>+0.0252</td><td>[-0.1944, +0.2447]</td><td>24 / 3 / 27</td></tr><tr><td>AQ</td><td>300</td><td>300</td><td>3.7333</td><td>3.7500</td><td>-0.0167</td><td>[-0.1425, +0.1100]</td><td>136 / 50 / 114</td></tr><tr><td>BC</td><td>300</td><td>300</td><td>4.9300</td><td>4.9044</td><td>+0.0256</td><td>[-0.0111, +0.0622]</td><td>33 / 240 / 27</td></tr><tr><td>DP</td><td>300</td><td>300</td><td>4.3196</td><td>4.2324</td><td>+0.0872</td><td>[-0.0498, +0.2274]</td><td>86 / 140 / 74</td></tr><tr><td>ESM</td><td>225</td><td>184</td><td>4.2826</td><td>4.2663</td><td>+0.0163</td><td>[-0.1793, +0.2120]</td><td>49 / 85 / 50</td></tr><tr><td>SC</td><td>198</td><td>162</td><td>4.9753</td><td>4.7284</td><td><strong>+0.2469</strong></td><td>[+0.1235, +0.3951]</td><td>13 / 149 / 0</td></tr><tr><td>VT</td><td>294</td><td>294</td><td>4.5617</td><td>4.5747</td><td>-0.0130</td><td>[-0.1116, +0.0854]</td><td>65 / 160 / 69</td></tr><tr><td>AT</td><td>207</td><td>207</td><td>4.4444</td><td>4.3527</td><td>+0.0918</td><td>[-0.0966, +0.2802]</td><td>27 / 160 / 20</td></tr><tr><td>SCA</td><td>202</td><td>202</td><td>4.8861</td><td>4.8762</td><td>+0.0099</td><td>[-0.0099, +0.0297]</td><td>3 / 198 / 1</td></tr><tr><td>TO</td><td>221</td><td>216</td><td>4.7454</td><td>4.8287</td><td>-0.0833</td><td>[-0.2037, +0.0324]</td><td>11 / 187 / 18</td></tr></tbody>
+</table></div>
+</details>
+
+</section>
+<section class="content cols" id="base">
+<div><div class="counter">02 &nbsp;/&nbsp; Diffusers</div><h2>50-step Base</h2>
+<p class="note">All four modes share one transformer. Load the text encoder, tokenizer, processor and both VAEs from MiniMax-H3. The preview provides the manifest separately from the weights.</p>
+<div class="downloads"><a download href="data/SHA256SUMS">SHA256SUMS ↓</a><a download href="data/weights.json">Shards ↓</a></div>
+
+</div>
+<div><dl class="filelist">
+<dt>Parameters</dt><dd>33,122,992,896</dd>
+<dt>Safetensors</dt><dd>15 &nbsp;·&nbsp; 61.73 GiB</dd>
+<dt>Tensors</dt><dd>626 BF16 &nbsp;·&nbsp; 12 FP32</dd>
+<dt>Video and stereo</dt><dd>24 fps &nbsp;·&nbsp; 32 kHz</dd>
+<dt>Euler · video / audio shift</dt><dd>12 &nbsp;/&nbsp; 3</dd>
+</dl>
+<pre>python scripts/verify_weights.py "$OMNI_BASE"</pre>
+<p class="note">The default checks headers, the index and checksum coverage. Add --sha256 to read and hash all 66.28 GB of shards.</p>
+</div>
+</section>
+</main>
+<footer><p>EverWorld-Omni 1.0 &nbsp;·&nbsp; SDK Apache-2.0<br>MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.</p><a href="#top">Back to top ↑</a></footer>
+<script>
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const choices = (id, onClick) => {
+  const buttons = all('#'+id+' button');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed',String(btn === item)));
+    onClick(btn);
+  }));
+};
+choices('modes', btn => {
+  const chosen = document.getElementById(btn.getAttribute('aria-controls'));
+  all('video').forEach(v => { if (v !== chosen) v.pause(); v.hidden = v !== chosen; });
+  document.getElementById('clip-label').textContent = chosen.getAttribute('aria-label');
+});
+const sorter = document.getElementById('sort');
+const body = document.querySelector('#board tbody');
+const rows = all('tr',body);
+function sortBoard() {
+  const key = sorter.value;
+  const lowFirst = key === 'overall' || key === 'four';
+  const value = (row) => {
+    const raw = row.dataset[key] ?? row.querySelector('[data-metric="'+key+'"]').textContent;
+    if (!raw || raw === '—') return Infinity;
+    return (lowFirst ? 1 : -1) * Number(raw);
+  };
+  rows.sort((a,b) => value(a) - value(b) || Number(a.dataset.index) - Number(b.dataset.index));
+  rows.forEach(row => body.appendChild(row));
+}
+choices('groups', btn => {
+  const group = btn.dataset.group;
+  all('[data-set]').forEach(el => {el.hidden = group !== 'all' && group !== el.dataset.set;});
+  sorter.value = 'overall';
+  sortBoard();
+});
+sorter.addEventListener('change', () => {
+  const key=sorter.value;
+  const head = document.querySelector('#board thead [data-metric="'+key+'"]');
+  const group = head?.dataset.set || ({four:'auto',mean:'judge'})[key];
+  if (group && document.querySelector('#board thead [data-set="'+group+'"]').hidden) {
+    document.querySelector('#groups [data-group="'+group+'"]').click();
+    sorter.value=key;
+  }
+  sortBoard();
+});
+</script>
+</body>
+</html>

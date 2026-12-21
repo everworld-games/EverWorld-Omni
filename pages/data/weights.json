@@ -1,0 +1,102 @@
+{
+  "shards": [
+    {
+      "name": "diffusion_pytorch_model-00001-of-00015.safetensors",
+      "bytes": 4702846128,
+      "keys": 46,
+      "sha256": "1ca0abbc404eb865307bfcdc16c8e8df89d9f5e5e56bbf3de0c09f5df9a0bd80"
+    },
+    {
+      "name": "diffusion_pytorch_model-00002-of-00015.safetensors",
+      "bytes": 4336072880,
+      "keys": 41,
+      "sha256": "92bf351e673dfd99b8479fb6e49a28f8df922ba3dbb763312da5903f07bb34b6"
+    },
+    {
+      "name": "diffusion_pytorch_model-00003-of-00015.safetensors",
+      "bytes": 4701942704,
+      "keys": 43,
+      "sha256": "bafeb59e00a2a0f5a970774bcdf2a41bffbd0123f525fef104413799e47f8750"
+    },
+    {
+      "name": "diffusion_pytorch_model-00004-of-00015.safetensors",
+      "bytes": 4336072872,
+      "keys": 41,
+      "sha256": "756581e1ab243118455c986c72e7163a77c2f31b165c7a7c51803ceb5afce286"
+    },
+    {
+      "name": "diffusion_pytorch_model-00005-of-00015.safetensors",
+      "bytes": 4701942704,
+      "keys": 43,
+      "sha256": "c62a874c6a514085ea27370912358badbd4f32532e1f47733a4cb45e681738c5"
+    },
+    {
+      "name": "diffusion_pytorch_model-00006-of-00015.safetensors",
+      "bytes": 4336072880,
+      "keys": 41,
+      "sha256": "14a5fc773a3cdaabaf4659fe79629d60e4d29954d2c4a7f4b2d0fcbcbea42446"
+    },
+    {
+      "name": "diffusion_pytorch_model-00007-of-00015.safetensors",
+      "bytes": 4701942688,
+      "keys": 43,
+      "sha256": "bfa991bb3380a19fb675b74405dd88ca82245e175137cc64ca0bf47aaaaca7f4"
+    },
+    {
+      "name": "diffusion_pytorch_model-00008-of-00015.safetensors",
+      "bytes": 4336072880,
+      "keys": 41,
+      "sha256": "d5fa542c6c3e4b85883b421b6bd74f7dcd3ba7ced3a8ae4f258718178796ebb3"
+    },
+    {
+      "name": "diffusion_pytorch_model-00009-of-00015.safetensors",
+      "bytes": 4701942704,
+      "keys": 43,
+      "sha256": "aee093007dffe03c550e8d444a73418f27dfe6be1361c75f602876ca2310bb43"
+    },
+    {
+      "name": "diffusion_pytorch_model-00010-of-00015.safetensors",
+      "bytes": 4336072872,
+      "keys": 41,
+      "sha256": "f6d3da04edea0adccbebd7a74249ffc691911ed97c45a83aae6cf2fb189d4853"
+    },
+    {
+      "name": "diffusion_pytorch_model-00011-of-00015.safetensors",
+      "bytes": 4701942704,
+      "keys": 43,
+      "sha256": "5334f04ddfc31b027fb9f0c5311784f8d5c55a0987b5a2b64b9ee9bf6ccddc90"
+    },
+    {
+      "name": "diffusion_pytorch_model-00012-of-00015.safetensors",
+      "bytes": 4336072880,
+      "keys": 41,
+      "sha256": "a7c98657aa93badecf81eb7813c1571163120b944ff9c9e1f48df936331eb75c"
+    },
+    {
+      "name": "diffusion_pytorch_model-00013-of-00015.safetensors",
+      "bytes": 4701942696,
+      "keys": 43,
+      "sha256": "afe59ff88141a8f919af624421d20aca762569255d59ca150d53cc76d0661976"
+    },
+    {
+      "name": "diffusion_pytorch_model-00014-of-00015.safetensors",
+      "bytes": 4336072840,
+      "keys": 41,
+      "sha256": "0182f20b8e6e5e5cf45c4d661154ac4aa0156b8787434edc475641c43141b547"
+    },
+    {
+      "name": "diffusion_pytorch_model-00015-of-00015.safetensors",
+      "bytes": 3013491816,
+      "keys": 47,
+      "sha256": "123120071bfdf43f29d0e2ead81eae5d80fe781e1998207773ffa3e4d555bc91"
+    }
+  ],
+  "total_bytes": 66280504248,
+  "parameters": 33122992896,
+  "tensor_bytes": 66280430080,
+  "keys": 638,
+  "dtypes": {
+    "F32": 12,
+    "BF16": 626
+  }
+}

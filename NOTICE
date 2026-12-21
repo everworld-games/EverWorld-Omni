@@ -1,0 +1,11 @@
+MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+
+Modifications Notice:
+EverWorld-Omni-1.0 is a Model Derivative of MiniMaxAI/MiniMax-H3 created by the EverWorld team (December 2026).
+Modifications include:
+- Adaptation of MiniMax-H3 through cross-mode training, quality fine-tuning and weight averaging. One 33B transformer serves T2VA, I2VA, FL2VA and REF2VA.
+- Conversion of the unified transformer to Hugging Face Diffusers MiniMaxH3Transformer3DModel format and unified modular_model_index.json routing both `transformer` and `transformer_ref` to the single `transformer/` subfolder.
+
+The original MiniMax-H3 text encoder (Qwen3-VL-32B, Apache-2.0), Visual VAE, Audio VAE, tokenizer, and processor are referenced unmodified from MiniMaxAI/MiniMax-H3.
+
+EverWorld-Omni source code © 2026 EverWorld Contributors.

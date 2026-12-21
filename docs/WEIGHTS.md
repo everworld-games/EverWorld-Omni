@@ -1,0 +1,72 @@
+# EverWorld-Omni 1.0 · 50-step Base weights
+
+[Overview](../README.md) · [SHA-256 manifest](SHA256SUMS) · [Machine-readable shard inventory](../pages/data/weights.json) · [Conversion notes](TECHNICAL_NOTES.md)
+
+**Preview status** · The Diffusers transformer is packaged separately from this repository. The preview ships its manifest and verifier. Use a local copy of the model package. A public download has not been announced.
+
+## Contents
+
+The 15 shards contain **33,122,992,896 parameters** and occupy **66,280,504,248 bytes** (66.28 GB, 61.73 GiB). These figures exclude the shared MiniMax-H3 components and runtime memory. The index accounts for 66,280,430,080 bytes of tensor data. Safetensors headers account for the difference.
+
+```text
+EverWorld-Omni-1.0/
+├── LICENSE
+├── NOTICE
+├── README.md
+├── SHA256SUMS
+├── model_index.json
+├── modular_model_index.json
+├── multiref.csv
+├── multiref.json
+├── audio_scheduler/scheduler_config.json
+├── scheduler/scheduler_config.json
+└── transformer/
+    ├── config.json
+    ├── diffusion_pytorch_model.safetensors.index.json
+    ├── diffusion_pytorch_model-00001-of-00015.safetensors
+    ├── …
+    ├── diffusion_pytorch_model-00015-of-00015.safetensors
+    └── SHA256SUMS
+```
+
+Pass the parent directory as `--model-id`. Provide a local MiniMax-H3 component directory through `--base-components` with its modular index, `text_encoder/`, `tokenizer/`, `processor/`, `vae/`, `audio_vae/` and both scheduler configs. The SDK loads only the shared components from H3 and uses the Omni transformer for all modes.
+
+## Verification
+
+Run the first command from the SDK root for a quick check of configuration, routing, names, headers, precision, byte counts and manifest coverage. It does not hash the weight payloads. The second command reads all 66.28 GB to compare every shard against the supplied checksums.
+
+```bash
+python scripts/verify_weights.py "$OMNI_BASE"
+python scripts/verify_weights.py "$OMNI_BASE" --sha256
+```
+
+To compare the complete package with this preview’s manifest, use the following command from the SDK root on Linux.
+
+```bash
+manifest="$PWD/docs/SHA256SUMS"
+(cd "$OMNI_BASE" && sha256sum --check "$manifest")
+```
+
+The manifest reuses the shard hashes recorded at conversion. Configuration and metadata digests are computed when the preview is built.
+
+## Shards
+
+| Shard | Bytes | Tensors |
+| --- | ---: | ---: |
+| `diffusion_pytorch_model-00001-of-00015.safetensors` | 4,702,846,128 | 46 |
+| `diffusion_pytorch_model-00002-of-00015.safetensors` | 4,336,072,880 | 41 |
+| `diffusion_pytorch_model-00003-of-00015.safetensors` | 4,701,942,704 | 43 |
+| `diffusion_pytorch_model-00004-of-00015.safetensors` | 4,336,072,872 | 41 |
+| `diffusion_pytorch_model-00005-of-00015.safetensors` | 4,701,942,704 | 43 |
+| `diffusion_pytorch_model-00006-of-00015.safetensors` | 4,336,072,880 | 41 |
+| `diffusion_pytorch_model-00007-of-00015.safetensors` | 4,701,942,688 | 43 |
+| `diffusion_pytorch_model-00008-of-00015.safetensors` | 4,336,072,880 | 41 |
+| `diffusion_pytorch_model-00009-of-00015.safetensors` | 4,701,942,704 | 43 |
+| `diffusion_pytorch_model-00010-of-00015.safetensors` | 4,336,072,872 | 41 |
+| `diffusion_pytorch_model-00011-of-00015.safetensors` | 4,701,942,704 | 43 |
+| `diffusion_pytorch_model-00012-of-00015.safetensors` | 4,336,072,880 | 41 |
+| `diffusion_pytorch_model-00013-of-00015.safetensors` | 4,701,942,696 | 43 |
+| `diffusion_pytorch_model-00014-of-00015.safetensors` | 4,336,072,840 | 41 |
+| `diffusion_pytorch_model-00015-of-00015.safetensors` | 3,013,491,816 | 47 |
+
+The 638 keys include 626 BF16 and 12 FP32 tensors. The MiniMax H3 Community License Agreement in the weight package applies to the derivative weights.

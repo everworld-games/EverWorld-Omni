@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "everworld-omni"
+version = "1.0.0"
+description = "EverWorld-Omni 1.0 · A 50-step transformer for four audio-video generation modes"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5.0",
+    "transformers>=4.57.0",
+    "diffusers @ git+https://github.com/huggingface/diffusers.git@0a0bdb377aa7716a1f5033faaa370c088f6903a8",
+    "accelerate>=1.0.0",
+    "safetensors>=0.4.5",
+    "huggingface_hub>=0.30.0",
+    "pillow>=10.0.0",
+    "numpy>=1.26.0",
+    "av>=14.0.0",
+    "torchvision>=0.20.0",
+]
+
+[project.optional-dependencies]
+ui = ["gradio>=5.0.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+everworld-omni = "everworld_omni.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["everworld_omni*"]
