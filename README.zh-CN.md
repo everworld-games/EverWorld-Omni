@@ -1,29 +1,41 @@
 # EverWorld-Omni 1.0
 
-[English](README.md) · **简体中文** · [EverWorld 系列](https://everworld.games/zh/#wbench) · [MultiRef 完整榜单](docs/MULTIREF.md) · [权重](docs/WEIGHTS.md) · [技术说明](docs/TECHNICAL_NOTES.md)
+[English](README.md) · **简体中文** · [路线图](#roadmap) · [MultiRef 榜单](#multiref) · [模型与权重](docs/WEIGHTS.md) · [技术说明](docs/TECHNICAL_NOTES.md)
 
 ## 一个 Omni 模型，四种音视频创作方式
 
-**写下一个场景，让一张照片动起来，指定镜头的起点和终点，或用多种素材塑造角色。** EverWorld-Omni 1.0 是 EverWorld 系列首个基于 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)、同时支持这四种模式的 33B 音视频基础模型。一次生成，画面与立体声同步呈现。
+**从文字分镜到指定角色出演，全程使用同一个模型。** EverWorld-Omni 1.0 是 EverWorld 系列首个以单个 33B 模型支持 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 四种生成模式的版本。
 
-想象一个雨夜，有人推开港口小店的门。你想决定这一幕的哪些细节？
+用**文字**构思场景，用**首帧**延展画面，用**首尾帧**设计镜头，或用**多模态参考**指定角色的外貌、动作和声音。每种模式都能同步生成视频与立体声。
 
-| 创作模式 | 你来决定 |
-|---|---|
-| **文本生成** · T2VA | 写下「雨声中，木门缓缓推开，铜铃轻响」，从一句话开始拍。 |
-| **首帧生成** · I2VA | 给出小店的照片，保留开场构图，让门外的人走进画面。 |
-| **首尾帧生成** · FL2VA | 从门口的远景开始，以柜台上的地图特写结束，让 Omni 衔接两个画面。 |
-| **多模态参考** · REF2VA | 用照片指定店主的样貌，用视频参考手势，用录音定义问候的声音。 |
-
-**在我们的 MultiRef-Compass 对照中，Omni 在开源与闭源总榜排名第 3/8，在开放模型的 7 项共有指标上排名第 1/4。** 对 EverWorld 而言，这一里程碑的目标是构建足够强大的开源视频基础模型，为后续实时交互世界打好基础。
-
-## 打开声音，观看 Omni 生成的片段
-
-| 文本生成 · T2VA | 首尾帧生成 · FL2VA | 多模态参考 · REF2VA |
+| [文本生成 · 群舞](pages/assets/videos/unified_t2va.mp4) | [首尾帧 · 逆光剪影](pages/assets/videos/unified_fl2va.mp4) | [多模态参考 · 宴会](pages/assets/videos/unified_ref2va.mp4) |
 |---|---|---|
 | [![T2VA](pages/assets/posters/unified_t2va.jpg)](pages/assets/videos/unified_t2va.mp4) | [![FL2VA](pages/assets/posters/unified_fl2va.jpg)](pages/assets/videos/unified_fl2va.mp4) | [![REF2VA](pages/assets/posters/unified_ref2va.jpg)](pages/assets/videos/unified_ref2va.mp4) |
 
-[播放文本样片](pages/assets/videos/unified_t2va.mp4) · [播放首尾帧样片](pages/assets/videos/unified_fl2va.mp4) · [播放多模态样片](pages/assets/videos/unified_ref2va.mp4)
+*点击封面播放原声样片 · 50 步 Base · 24 fps 视频 · 32 kHz 立体声*
+
+**MultiRef-Compass · 300/300 条生成完成。** 在我们的开源与闭源对照中，Omni 的 13 项综合排名为 **第 3/8**，领先专用模型 H3 Ref2VA（第 6/8）。在开放模型共有的 7 项指标上，Omni 排名 **第 1/4**。[查看两张榜单与评测口径 ↓](#multiref)
+
+<a id="roadmap"></a>
+
+## EverWorld 路线图 · 迈向开源实时交互世界模型
+
+**让创作者定义世界，让每个参与者的选择改变世界的走向。** 为此，模型需要理解连续输入、记住世界的变化，并实时生成逼真的画面与声音。
+
+[EverWorld](https://everworld.games/zh/#wbench) 和 Omni 是 [@jn-sidao](https://github.com/jn-sidao) 同一条研究路线上的两个里程碑。小模型先验证了交互与记忆架构。接下来，场景能有多丰富、角色能有多真实，取决于基础模型的生成能力。这就是我们构建 Omni 的原因。
+
+| 时间 | 里程碑 | 解决的问题 |
+|---|---|---|
+| **2026 年 10–11 月** | **1.3B · 架构验证** | 在 Wan2.1-1.3B 上验证相机控制与空间记忆架构。相机跟随连续指令移动，模型在生成新视角时能重新利用此前观察到的场景信息。 |
+| **2026 年 12 月 9 日** | **EverWorld 1.0 · WBench 同量级双第一** | [WBench Navi](https://meituan-longcat.github.io/WBench/#leaderboard) 上的 1.5B 参评模型取得 **综合 75.2、交互 86.2**，在[同期对照的 6 款不超过 2B 的模型](https://everworld.games/zh/#wbench)中两项均为第一。 |
+| **2026 年 12 月 · 当前** | **Omni 1.0 · 33B 视频基础模型** | **目标是让视频生成质量达到开源 SOTA。** Omni 着重解决复杂场景中角色、动作和声音的准确对应，并在 MultiRef-Compass 上与开源、闭源模型同场对比。 |
+| **下一阶段** | **实时交互与长期记忆** | 将已验证的控制和记忆架构接入 Omni，结合流式生成和少步推理，让用户在生成过程中随时改变方向。重点验证响应延迟、跨视角一致性和长期状态保持。 |
+
+当前的 50 步 Base 按完整片段生成。我们的长期目标是让**开源实时交互世界模型**持续达到领先水平。沿着 [Play → Compose → Evolve](https://everworld.games/zh/guide/) 的路线，创作者将能构建可探索的空间、编排世界运行的规则，并赋予自主角色记忆和目标。
+
+[![EverWorld 长期路线图：可交互的世界、可编排的空间、可自主演化的角色](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
+
+<a id="multiref"></a>
 
 ## MultiRef-Compass · B1–B3
 
@@ -48,9 +60,20 @@ Omni 完成 **300/300** 条生成，在有完整成绩的 8 款模型中，**13 
 
 ### 2. 开源与开放权重模型对照
 
-**Omni 在 7 项共有指标上的平均名次为 1.43，位列第 1/4。** 在这四款模型中，Omni 领跑画面技术质量、实体保真、绑定正确性和细节保留。原版 H3 在解剖与物理合理性、视觉指令遵循和时间顺序上更高。
+#### 同样四种模式，Omni 用一个模型完成
 
-下表只在四款模型间重新排名。Omni 以待发布预览版参加，MiniMax-H3 为开放权重模型。论文中的两款开源模型仅有视频成绩，Omni 在所有 7 个可比项上都高于它们。
+[MiniMax-H3 官方版本](https://huggingface.co/MiniMaxAI/MiniMax-H3) 将四种模式分给两个生成模型。FL2VA 负责文本、首帧和首尾帧，Ref2VA 专门处理多模态参考。**Omni 用同一个 33B 模型完成全部四种任务。** 创作者可以先用文字试拍，再加入演员形象、动作和声线参考。开发者只需部署一个生成模型，切换模式无需换模型。
+
+| 覆盖四种模式 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 所需生成模型 |
+|---|---|---|---|---|---|
+| MiniMax-H3 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 个 |
+| **EverWorld-Omni 1.0** | Omni | Omni | Omni | Omni | **1 个** |
+
+#### 多模态参考生成，统一模型与专用模型同场比较
+
+在 MultiRef-Compass 上，我们用 Omni 的参考模式对比原版 H3 Ref2VA。**Omni 在 13 项中有 9 项得分更高，综合排名第 3，H3 Ref2VA 第 6。** 同题配对结果中，画面技术质量和声源正确性两项提升的 95% 置信区间均高于零。该评测仅覆盖多模态参考生成。
+
+**开放模型对照中，Omni 以 1.43 的平均名次位列第 1/4。** 两款开源基线仅报告视频成绩，因此只在这四款模型的 7 项共有指标上重新排名。Omni 在画面技术质量、实体保真、绑定正确性和细节保留上领先，H3 在解剖与物理合理性、视觉指令遵循和时间顺序上领先。
 
 | 模型 | 7 项均名次 ↓ | VTQ | EF | AQ | BC | DP | VT | TO |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -59,21 +82,9 @@ Omni 完成 **300/300** 条生成，在有完整成绩的 8 款模型中，**13 
 | SkyReels-V3 | 2.86 | 0.2062 | 0.5720 | 3.3761 | 4.2410 | 4.0200 | 3.6126 | 3.0944 |
 | Wan2.1-VACE | 4.00 | 0.1633 | 0.5204 | 3.0923 | 3.8582 | 3.4790 | 3.5198 | 3.0925 |
 
-原生 50 步推理使用 `caption_v4`。与原版 H3 的同题配对中，画面技术质量 VTQ 和声源正确性 SC 的 95% 置信区间完全高于零。论文和本地评审的清单与复核流程存在差异，跨来源比较仅供参考。转换后的 SDK 尚未复测。
+Omni 为预览版。Omni 采用原生 50 步推理与 `caption_v4`。论文与本地评审流程存在差异，跨来源名次仅供参考。转换后的 SDK 尚未复测。
 
-[10 个模型完整对照与置信区间](docs/MULTIREF.md) · [CSV](pages/data/multiref.csv) · [JSON](pages/data/multiref.json) · [VA20 首帧评测](docs/REGRESSION.md)
-
-## 从生成一段视频，到让世界回应你的动作
-
-推门声响起之后，如果玩家突然转身，镜头要跟上。等玩家再回头，店主应该还是那个人，声音也应该和刚才一样。
-
-这串动作连接了 [@jn-sidao](https://github.com/jn-sidao) 的两项 EverWorld 里程碑。[EverWorld 1.0（1.5B）](https://everworld.games/zh/#wbench)验证连续移动指令下的镜头控制，在 [WBench Navi](https://meituan-longcat.github.io/WBench/) 获得综合 **75.2**、交互 **86.2**。**Omni 1.0** 则为世界提供可控的角色、动作与声音。当前 50 步 Base 按完整片段生成 24 fps 视频和 32 kHz 立体声。
-
-[![从港口小店到灯塔的 EverWorld 路线图](pages/assets/everworld-series.webp)](https://everworld.games/zh/#wbench)
-
-[EverWorld 路线图](https://everworld.games/zh/guide/)沿着同一个场景展开。**Play** 要让你在店里按铃、打开地图，转身后还能看见自己的改变。**Compose** 让创作者连起小店、码头和灯塔，修改路线与规则。**Evolve** 让引路人记得和你的约定，并在你中途改道时一起调整计划。
-
-我们的长期目标是让开源实时交互世界视频模型持续达到领先水平。接下来要把 Omni 接入连续生成，让新指令及时生效，并在降低延迟的同时验证物体状态、角色身份与声音能否跨段保持。
+[全部 13 项成绩与置信区间](docs/MULTIREF.md) · [CSV](pages/data/multiref.csv) · [JSON](pages/data/multiref.json) · [VA20 首帧评测](docs/REGRESSION.md)
 
 
 ## 50 步 Base 权重

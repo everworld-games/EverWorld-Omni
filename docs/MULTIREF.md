@@ -21,6 +21,8 @@ The 50-step native model with caption_v4 completed 300 of 300 cases. Its mean ra
 
 ## Open-source and open-weight baselines · seven shared metrics
 
+[MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) uses two generators across four modes. FL2VA handles text and keyframes, while Ref2VA handles multimodal references. Omni covers all four modes with one generator. This benchmark compares only the reference mode against H3’s specialized Ref2VA model.
+
 | Model | Mean rank 7 ↓ | VTQ | EF | AQ | BC | DP | VT | TO |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **EverWorld-Omni 1.0** | 1.43 | **0.2141** | **0.6024** | 3.7333 | **4.9300** | **4.3196** | 4.5617 | 4.7511 |

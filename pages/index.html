@@ -100,19 +100,20 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 </div>
 <section class="content cols" id="series">
 <div>
-<span class="counter">EverWorld &nbsp; / &nbsp; Play · Compose · Evolve</span>
-<h2>A turn, a bell, a memory</h2>
-<p class="note">The EverWorld series by <a href="https://github.com/jn-sidao">@jn-sidao</a>. The series aims to advance the state of the art in open-source, real-time interactive video world models.</p>
-<a href="https://everworld.games/en/#wbench"><img class="series-img" loading="lazy" src="assets/everworld-series.webp" alt="EverWorld · Play, Compose, Evolve"></a>
+<span class="counter">EverWorld &nbsp; / &nbsp; Roadmap</span>
+<h2>The road to real-time interactive worlds</h2>
+<p class="note">Creators define the world. Participants shape what happens next. <a href="https://github.com/jn-sidao">@jn-sidao</a></p>
+<a href="https://everworld.games/en/guide/"><img class="series-img" loading="lazy" src="assets/everworld-series.webp" alt="EverWorld · Play, Compose, Evolve"></a>
 </div>
 <div class="series-steps">
-<div><h3><a href="https://everworld.games/en/#wbench">EverWorld 1.0 · 1.5B ↗</a></h3>
-<p>Walk into the harbor shop. Turn left to face the counter. This milestone measures how the camera follows successive movement instructions.
-<a href="https://meituan-longcat.github.io/WBench/">WBench Navi</a> · 75.2 overall, 86.2 interaction.</p></div>
-<div><h3>EverWorld-Omni 1.0 · 33B</h3>
-<p>The bell should chime as the fingertip touches it. Omni connects people, objects and sounds in a complete clip generated in 50 steps.</p></div>
-<div><h3><a href="https://everworld.games/en/guide/">Next · Continuous interaction ↗</a></h3>
-<p>Open a map, look toward the lighthouse, then turn back. The map should still be open. Next we want to measure response latency, persistent state and audiovisual continuity as the user changes course.</p></div>
+<div><h3>Oct–Nov 2026 · Architecture validation</h3>
+<p>On Wan2.1-1.3B, we tested camera control and spatial memory so the model could follow successive commands and reuse earlier observations from new viewpoints.</p></div>
+<div><h3><a href="https://everworld.games/en/#wbench">Dec 9, 2026 · EverWorld 1.0 ↗</a></h3>
+<p><a href="https://meituan-longcat.github.io/WBench/#leaderboard">WBench Navi</a> · The 1.5B entry led both overall (75.2) and interaction (86.2) in our snapshot of six models at or below 2B.</p></div>
+<div><h3>Now · EverWorld-Omni 1.0</h3>
+<p>Our goal is state-of-the-art open video generation. One 33B model supports four modes. The 50-step Base generates complete clips with stereo sound.</p></div>
+<div><h3>Next · Real-time interaction and long-term memory</h3>
+<p>Bring control and memory to Omni, lower latency through streaming and fewer inference steps, and test whether spaces, characters and sound stay consistent across long interactions.</p></div>
 </div>
 </section>
 <section class="content" id="scores">
@@ -210,6 +211,7 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 <a href="https://arxiv.org/html/2607.14189v1">MultiRef-Compass v1 · Tables 2 &amp; 3</a>. Differences in review procedures limit cross-source comparisons.</p>
 <h3>Open-source and open-weight model comparison</h3>
 <p class="note">The Omni preview ranks #1 of 4 on seven shared metrics with a mean rank of 1.43. We recompute ranks within these four entries.</p>
+<p class="note"><a href="https://huggingface.co/MiniMaxAI/MiniMax-H3">MiniMax-H3</a> uses FL2VA for text and keyframes and Ref2VA for multimodal references. Omni supports all four modes in one model. On reference generation, Omni ranks third across 13 metrics and H3 Ref2VA sixth.</p>
 <div class="frame" tabindex="0"><table>
 <thead>
 <tr>
