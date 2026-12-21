@@ -1,38 +1,43 @@
 # EverWorld-Omni 1.0
 
-[English](README.md) · **简体中文** · [看同题对比](#compare) · [技术路线](#roadmap) · [MultiRef 榜单](#multiref) · [模型与权重](docs/WEIGHTS.md) · [使用说明](docs/TECHNICAL_NOTES.md)
+[English](README.md) · **简体中文** · [同题视频](#compare) · [MultiRef 榜单](#multiref) · [项目路线](#roadmap) · [50 步 Base](docs/WEIGHTS.md) · [推理指南](docs/TECHNICAL_NOTES.md)
 
-## 一个能走进去、能改变、也能记住变化的世界
+## 一个 33B 模型，四种音视频创作模式
 
-[**EverWorld**](https://everworld.games/zh/) 的愿景是打造开源的实时交互世界模型。创作者定义空间、角色和规则，每个人都能进入其中。你采取的行动、说过的话，会改变这个世界接下来发生的事。
+**MultiRef-Compass 开放模型对照第 1，开闭源综合第 3。**  
+原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用两个模型覆盖四种模式。EverWorld-Omni 1.0 用同一个生成模型支持**文本、首帧、首尾帧和多模态参考**，在多模态参考生成上与 H3 专用模型 Ref2VA 同场对比，**13 项指标中 9 项得分更高**。
 
-**EverWorld 1.0 先验证了交互控制和空间记忆。** 在 1.5B 规模上，模型能跟随连续的相机指令，并利用看过的场景生成新的视角。在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中，EverWorld 1.0 以综合 **75.2**、交互 **86.2**，在我们对比的 6 款 ≤2B 模型中双项第一。
+| **#1 / 4**　开放模型 | **#3 / 8**　开闭源综合 | **3 项第一**　角色与声音 |
+|---|---|---|
+| 7 项共有视频指标 | 13 项完整成绩，Omni 完成 300/300 | 绑定正确性、声源正确性、语音内容准确性 |
 
-**当镜头可以自由移动，镜头里的世界要如何保持可信？** 多人同框时，谁在说话、谁在行动、声音从哪里传来，都要在镜头切换后依然对得上。
-
-### EverWorld-Omni 1.0 · Scaling 的第一个里程碑
-
-我们的目标是打造**开源 SOTA 级别的多模态视频生成模型**，为下一代实时交互世界打好基础。基于 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)，我们用**一个 33B Omni 模型**支持**文本、首帧、首尾帧、多模态参考**四种生成模式，同步生成视频和立体声。原版 H3 覆盖这四种模式需要两个生成模型。
-
-在本项目的 MultiRef-Compass 对照中，Omni 完成 **300/300** 条生成，13 项综合 **第 3/8**，按 7 项共有指标在开放模型对照中 **第 1/4**。**角色与属性绑定、声源正确性、语音内容准确性**三项均居首位。
+*本项目按 MultiRef-Compass B1–B3 论文数据与本地评测重算排名。Omni 为 50 步 Base 预览版。*
 
 <a id="compare"></a>
 
-## 同题视频对照 · EverWorld-Omni 与 MiniMax-H3
+[![雪夜木屋、机场交接、公园抓拍。左为 EverWorld-Omni，右为 MiniMax-H3 Ref2VA。点击播放完整视频](pages/assets/comparison/preview.webp)](pages/assets/comparison/snow.mp4)
 
-[![观看同题对比，左侧为 Omni，右侧为 MiniMax-H3 Ref2VA](pages/assets/comparison/preview.webp)](pages/assets/comparison/neon.mp4)
+[▶ 雪夜木屋](pages/assets/comparison/snow.mp4)　·　[▶ 机场交接](pages/assets/comparison/gate.mp4)　·　[▶ 公园抓拍](pages/assets/comparison/shutter.mp4)
 
-| 完整视频 · 每段约 10 秒 | 观察重点 |
-|---|---|
-| [▶ 霓虹夜市](pages/assets/comparison/neon.mp4) | 从街景切到面部特写，观察说话者、口型与声音的对应关系。 |
-| [▶ 林间吊桥](pages/assets/comparison/bridge.mp4) | 沿着绳索观察手部动作，比较运镜时人物与环境的空间关系。 |
-| [▶ 日落门廊](pages/assets/comparison/dusk.mp4) | 从双人全景进入对话，比较人物身份、视线与镜头构图。 |
+## 从 1.5B 到 33B，为什么要做 Omni？
 
-左为 **Omni**，右为 **H3 Ref2VA**。三组精选样片使用相同的原始创作要求、参考素材与随机种子，各模型分别处理提示词。完整视频保留双方原速画面和两条原声音轨，默认播放 Omni，可用支持多音轨的播放器切换。
+[**EverWorld**](https://everworld.games/zh/) 的目标是打造领先的开源实时交互世界模型。创作者可以构建一个世界，让人们走进其中，自由探索、与角色对话、共同改变它的未来。模型需要实时生成每个视角的画面与声音，也需要记住每次交互带来的变化。
 
-### 与 Seedance 2.0、MiniMax-H3 相比，Omni 做到了什么？
+**EverWorld 1.0 在 1.5B 上验证了交互控制和空间记忆。** 玩家决定镜头往哪里走，模型结合之前看过的场景生成新视角。在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中，EverWorld 1.0 以 **75.2 综合分、86.2 交互分**，在同期对照的六款 ≤2B 模型中两项第一。
 
-在 MultiRef-Compass 的 13 项指标中，Omni 有 **9 项**高于 MiniMax-H3 Ref2VA，**5 项**高于 Seedance 2.0 的论文分数。三者中，Seedance 2.0 综合排名最高，在画质和实体保真上领先。Omni 的优势集中在角色与声音的对应关系上。
+**EverWorld-Omni 1.0 是这条路线上的首个 Scaling 里程碑。** 当玩家可以自由移动，模型就要从任意视角生成可信的人物、动作与声音。为此，我们把生成规模扩展到 **33B**，目标是打造**开源 SOTA 级多模态视频生成模型**。当前版本生成完整的有声视频片段。下一步，我们会把 1.0 验证过的控制和记忆能力带到 Omni，推进低延迟、可持续交互的世界生成。
+
+## 看同一场戏，听两种模型如何处理声音
+
+| 精选同题视频 | 观看重点 | 单例得分 · Omni / H3 |
+|---|---|---|
+| [▶ 雪夜木屋](pages/assets/comparison/snow.mp4) | 从雪地全景切到双人近景，听声音与角色能否对应。 | 声源正确性 **5.00 / 3.00** |
+| [▶ 机场交接](pages/assets/comparison/gate.mp4) | 看行李牌如何从手中转移到行李箱，再跟随人物离开。 | 细节保留 **5.00 / 3.17** |
+| [▶ 公园抓拍](pages/assets/comparison/shutter.mp4) | 从双人同框切到单人特写，听两个人如何接话。 | 声源正确性 **5.00 / 1.00** |
+
+左侧为 Omni，右侧为 H3 Ref2VA。三组均使用相同的原始要求、参考素材和随机种子，各自处理提示词。原速视频保留两条原声音轨，默认播放 Omni。表中为精选案例的单项分数，完整评测见下文。
+
+### 与 Seedance 2.0、MiniMax-H3 的正面对照
 
 | 模型 | 完成数 | 综合名次 | 画质 | 实体保真 | 绑定正确性 | 声源正确性 | 语音准确性 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -40,9 +45,9 @@
 | **EverWorld-Omni 1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
 | MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
-表中名次取自本项目重算的总榜。Omni 与 H3 为本地评测，Seedance 2.0 数据来自[论文表 2、表 3](https://arxiv.org/html/2607.14189v1)。不同来源的评审流程和样本数有差异。下方链接为 Seedance 官方独立样片，未纳入上方同题视频。
+Seedance 2.0 综合第一，在这三款模型中画质和实体保真最高。Omni 在 13 项中有 **5 项**高于 Seedance 2.0 的论文分数，其中绑定正确性、声源正确性和语音内容准确性位居本次总榜第一。
 
-[查看 Seedance 2.0 官方独立样片 ↗](https://seed.bytedance.com/zh/seedance2_0) · [查看 13 项完整数据](docs/MULTIREF.md)
+[论文表 2、表 3](https://arxiv.org/html/2607.14189v1)提供 Seedance 2.0 分数。Omni 和 H3 为本地评测。不同来源的样本量与评审流程有差异。[Seedance 2.0 官方独立样片](https://seed.bytedance.com/zh/seedance2_0)与上方同题视频分开展示。
 
 ### 更多 Omni 原声样片
 
