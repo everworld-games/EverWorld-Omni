@@ -35,7 +35,6 @@
 - <img src="pages/assets/readme/icons/film.svg" width="20" height="20" align="absmiddle" alt=""> **画面与声音一次生成。** 24 fps 视频与 32 kHz 立体声，单次 4–15 秒，50 步 Euler 采样。
 - <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **开放模型第一。** MultiRef-Compass B1–B3 开放模型 4 款中第 1、开闭源 8 款中第 3，完成 300/300 条生成，并在 3 项指标（BC · SC · SCA）位列全场第一。
 - <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **超越专用模型。** 300 组同题对照，13 项指标中 9 项均分高于 MiniMax-H3 Ref2VA——画面技术质量 203 胜 97 负。
-- <img src="pages/assets/readme/icons/route.svg" width="20" height="20" align="absmiddle" alt=""> **同参数量级第一。** EverWorld 1.0（1.5B）在 WBench Navi 取得 **75.2 综合分、86.2 交互分**，六款 ≤2B 模型中两项第一。
 
 
 <a id="compare"></a>

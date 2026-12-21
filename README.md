@@ -35,7 +35,6 @@ Our goal is to build the world’s most capable open model for multimodal video 
 - <img src="pages/assets/readme/icons/film.svg" width="20" height="20" align="absmiddle" alt=""> **Picture and sound in one pass.** 24 fps video with 32 kHz stereo sound, 4–15 seconds per request, 50 Euler steps.
 - <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **First among open models.** #1 of 4 open models and #3 of 8 overall on MultiRef-Compass B1–B3, with 300/300 generations completed and first place on 3 of 13 metrics (BC · SC · SCA).
 - <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **Ahead of the dedicated specialist.** Higher mean scores than MiniMax-H3 Ref2VA on 9 of 13 metrics across 300 matched pairs — 203 wins to 97 on video technical quality, 0 ties.
-- <img src="pages/assets/readme/icons/route.svg" width="20" height="20" align="absmiddle" alt=""> **First in its parameter class.** EverWorld 1.0 (1.5B) scored **75.2 overall and 86.2 on interaction** on WBench Navi — first among six models at or below 2B.
 
 
 <a id="compare"></a>
