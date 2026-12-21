@@ -20,7 +20,7 @@ Our goal is to build the world’s most capable open model for multimodal video 
 
 <div align="center">
 
-**[Samples](#compare)　·　[Benchmarks](#multiref)　·　[Architecture](#h3-comparison)　·　[Roadmap](#roadmap)　·　[Quickstart](#quickstart)　·　[Weights](docs/WEIGHTS.md)　·　[简体中文](README.zh-CN.md)**
+**[Project Page](https://everworld.games/en/omni/)　·　[Samples](#compare)　·　[Benchmarks](#multiref)　·　[Architecture](#h3-comparison)　·　[Roadmap](#roadmap)　·　[Quickstart](#quickstart)　·　[Weights](docs/WEIGHTS.md)　·　[简体中文](README.zh-CN.md)**
 
 <sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base is in private preview. Weights are pending release.</sub>
 

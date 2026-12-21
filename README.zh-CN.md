@@ -20,7 +20,7 @@
 
 <div align="center">
 
-**[样片](#compare)　·　[评测榜单](#multiref)　·　[模型架构](#h3-comparison)　·　[技术路线](#roadmap)　·　[快速开始](#quickstart)　·　[权重](docs/WEIGHTS.md)　·　[English](README.md)**
+**[项目主页](https://everworld.games/zh/omni/)　·　[样片](#compare)　·　[评测榜单](#multiref)　·　[模型架构](#h3-comparison)　·　[技术路线](#roadmap)　·　[快速开始](#quickstart)　·　[权重](docs/WEIGHTS.md)　·　[English](README.md)**
 
 <sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 私有预览，权重尚未公开。</sub>
 
