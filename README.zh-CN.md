@@ -15,9 +15,11 @@
 
 <a id="compare"></a>
 
-[![雪夜木屋、机场交接、公园抓拍。左为 EverWorld-Omni，右为 MiniMax-H3 Ref2VA。点击播放完整视频](pages/assets/comparison/preview.webp)](pages/assets/comparison/snow.mp4)
+**同题实测 · EverWorld-Omni 1.0　/　MiniMax-H3 Ref2VA　/　Seedance 2.5 Flash**
 
-[▶ 雪夜木屋](pages/assets/comparison/snow.mp4)　·　[▶ 机场交接](pages/assets/comparison/gate.mp4)　·　[▶ 公园抓拍](pages/assets/comparison/shutter.mp4)
+[![三方同题视频。左为 EverWorld-Omni，中为 MiniMax-H3 Ref2VA，右为 Seedance 2.5 Flash](pages/assets/comparison/preview.webp)](pages/assets/comparison/snow.mp4)
+
+[▶ 雪夜木屋](pages/assets/comparison/snow.mp4)　·　[▶ 竹林提灯](pages/assets/comparison/lantern.mp4)　·　[▶ 霓虹茶摊](pages/assets/comparison/tea.mp4)
 
 ## 从 1.5B 到 33B，为什么要做 Omni？
 
@@ -27,15 +29,18 @@
 
 **EverWorld-Omni 1.0 是这条路线上的首个 Scaling 里程碑。** 当玩家可以自由移动，模型就要从任意视角生成可信的人物、动作与声音。为此，我们把生成规模扩展到 **33B**，目标是打造**开源 SOTA 级多模态视频生成模型**。当前版本生成完整的有声视频片段。下一步，我们会把 1.0 验证过的控制和记忆能力带到 Omni，推进低延迟、可持续交互的世界生成。
 
-## 看同一场戏，听两种模型如何处理声音
+## EverWorld-Omni、MiniMax-H3、Seedance 2.5 Flash 同题实测
 
-| 精选同题视频 | 观看重点 | 单例得分 · Omni / H3 |
-|---|---|---|
-| [▶ 雪夜木屋](pages/assets/comparison/snow.mp4) | 从雪地全景切到双人近景，听声音与角色能否对应。 | 声源正确性 **5.00 / 3.00** |
-| [▶ 机场交接](pages/assets/comparison/gate.mp4) | 看行李牌如何从手中转移到行李箱，再跟随人物离开。 | 细节保留 **5.00 / 3.17** |
-| [▶ 公园抓拍](pages/assets/comparison/shutter.mp4) | 从双人同框切到单人特写，听两个人如何接话。 | 声源正确性 **5.00 / 1.00** |
+| 三方同题视频 | 观看重点 |
+|---|---|
+| [▶ 雪夜木屋](pages/assets/comparison/snow.mp4) | 先看镜头落在雪地还是壁炉旁，再切换原声，听清是谁在说话。 |
+| [▶ 竹林提灯](pages/assets/comparison/lantern.mp4) | **第 8 秒**，Omni 和 Flash 里的角色面向镜头，H3 里的角色已经转身。再看提灯的位置。 |
+| [▶ 霓虹茶摊](pages/assets/comparison/tea.mp4) | **第 5 至 8 秒**，跟着茶杯走。Omni 推近到握住杯柄的手，H3 保留双人构图，Flash 从杯子切回人物。 |
 
-左侧为 Omni，右侧为 H3 Ref2VA。三组均使用相同的原始要求、参考素材和随机种子，各自处理提示词。原速视频保留两条原声音轨，默认播放 Omni。表中为精选案例的单项分数，完整评测见下文。
+三列依次为 **Omni、H3 Ref2VA、Seedance 2.5 Flash**。每组给三款模型相同的创作要求与三张参考图，各模型分别处理提示词。原速展示共同的前 10 秒，保留三条原声音轨，默认播放 Omni。本次演示使用 `doubao-seedance-2-5-flash-261115`，由服务端选择随机种子。下方榜单收录的是 **Seedance 2.0** 的论文成绩，2.5 Flash 未参与排名。
+
+另看 Omni 与 H3 的双人场景对比　[机场交接](pages/assets/comparison/gate.mp4) · [公园抓拍](pages/assets/comparison/shutter.mp4)
+
 
 ### 与 Seedance 2.0、MiniMax-H3 的正面对照
 

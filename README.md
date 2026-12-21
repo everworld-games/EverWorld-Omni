@@ -15,9 +15,11 @@
 
 <a id="compare"></a>
 
-[![Watch three matched scenes with EverWorld-Omni on the left and MiniMax-H3 Ref2VA on the right](pages/assets/comparison/preview.webp)](pages/assets/comparison/snow.mp4)
+**Side by side · EverWorld-Omni 1.0　/　MiniMax-H3 Ref2VA　/　Seedance 2.5 Flash**
 
-[▶ Snowbound](pages/assets/comparison/snow.mp4)　·　[▶ At the gate](pages/assets/comparison/gate.mp4)　·　[▶ The photographer](pages/assets/comparison/shutter.mp4)
+[![Matched scenes. Left to right, EverWorld-Omni, MiniMax-H3 Ref2VA and Seedance 2.5 Flash](pages/assets/comparison/preview.webp)](pages/assets/comparison/snow.mp4)
+
+[▶ Snowbound](pages/assets/comparison/snow.mp4)　·　[▶ Bamboo forest](pages/assets/comparison/lantern.mp4)　·　[▶ Neon tea](pages/assets/comparison/tea.mp4)
 
 ## Why scale EverWorld from 1.5B to 33B?
 
@@ -27,15 +29,18 @@
 
 **EverWorld-Omni 1.0 is our first scaling milestone.** A player can move anywhere, so characters, actions and sounds need to stay believable from any viewpoint. We are scaling generation to **33B** to build **a state-of-the-art open-source multimodal video generator**. Today, Omni generates complete clips with stereo sound. Next, we will bring the control and memory architecture from EverWorld 1.0 to Omni for continuous, low-latency interaction.
 
-## Watch the same scene. Listen for who speaks.
+## Side by side with MiniMax-H3 and Seedance 2.5 Flash
 
-| Selected clip | What to watch | Case score · Omni / H3 |
-|---|---|---|
-| [▶ Snowbound](pages/assets/comparison/snow.mp4) | As the camera moves in from the snow, match each voice to its character. | Sound source **5.00 / 3.00** |
-| [▶ At the gate](pages/assets/comparison/gate.mp4) | Follow the luggage tag from the handoff to the departing suitcase. | Detail preservation **5.00 / 3.17** |
-| [▶ The photographer](pages/assets/comparison/shutter.mp4) | Listen as the conversation cuts from a two-shot to alternating close-ups. | Sound source **5.00 / 1.00** |
+| Matched clip | What to watch |
+|---|---|
+| [▶ Snowbound](pages/assets/comparison/snow.mp4) | Notice who is out in the snow and who is by the fire. Switch tracks to match voices to faces. |
+| [▶ Bamboo forest](pages/assets/comparison/lantern.mp4) | **At 0:08**, the character faces the camera in Omni and Flash and turns away in H3. Check where the lantern ends up. |
+| [▶ Neon tea](pages/assets/comparison/tea.mp4) | **From 0:05 to 0:08**, follow the cup. Omni moves in on the grip, H3 holds a two-shot and Flash cuts from the cup back to the characters. |
 
-Omni appears on the left and H3 Ref2VA on the right. We matched the original instructions, references and random seed. Each model processed its own prompt. The clips play at normal speed with both original audio tracks, defaulting to Omni. The scores above are for selected cases. Full results follow.
+Left to right, **Omni, H3 Ref2VA and Seedance 2.5 Flash**. All three received the same original instructions and three reference images with model-specific prompt processing. We show the first 10 seconds at original speed. All three original soundtracks are included, with Omni selected by default. We used `doubao-seedance-2-5-flash-261115` with a service-selected seed. The benchmark below includes published **Seedance 2.0** scores. It does not rank 2.5 Flash.
+
+More Omni and H3 pair comparisons · [At the gate](pages/assets/comparison/gate.mp4) · [The photographer](pages/assets/comparison/shutter.mp4)
+
 
 ### Omni, Seedance 2.0 and MiniMax-H3 on MultiRef-Compass
 
