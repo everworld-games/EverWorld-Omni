@@ -33,7 +33,7 @@ Our goal is to build the world’s most capable open model for multimodal video 
 
 - <img src="pages/assets/readme/icons/chip.svg" width="20" height="20" align="absmiddle" alt=""> **One 33B transformer for every mode.** Text, first frame, first + last frames and multimodal references all route to the same model. No task-specific LoRAs.
 - <img src="pages/assets/readme/icons/film.svg" width="20" height="20" align="absmiddle" alt=""> **Picture and sound in one pass.** 24 fps video with 32 kHz stereo sound, 4–15 seconds per request, 50 Euler steps.
-- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **First among open models.** #1 of 4 open models and #3 of 8 overall on MultiRef-Compass B1–B3, with 300/300 generations completed and first place on 3 of 13 metrics (BC · SC · SCA).
+- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **First among open models.** #1 of 4 open models and #3 of 8 overall on MultiRef-Compass B1–B3, and first place on 3 of 13 metrics (BC · SC · SCA).
 - <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **Ahead of the dedicated specialist.** Higher mean scores than MiniMax-H3 Ref2VA on 9 of 13 metrics across 300 matched pairs — 203 wins to 97 on video technical quality, 0 ties.
 
 
@@ -127,7 +127,7 @@ Images and prompts from [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef
 
 ![Overall · Mean rank across 13 metrics, lower is better](pages/assets/feature/overall-en.png)
 
-Omni completed **300/300** generations. Using the two-decimal values above, the gap between Omni (3.69) and second-place Gemini-Omni (3.62) is **0.07** in mean rank. That difference alone tells us neither the size of a quality gap nor its statistical significance.
+Using the two-decimal values above, the gap between Omni (3.69) and second-place Gemini-Omni (3.62) is **0.07** in mean rank. That difference alone tells us neither the size of a quality gap nor its statistical significance.
 
 ### Open models
 
@@ -141,11 +141,11 @@ Across the seven video metrics shared by all four open models, **Omni leads with
 
 **Best in class on 3 of 13 metrics:** character binding (BC) **4.9300**, sound source correctness (SC) **4.9798** and speech content accuracy (SCA) **4.8861**.
 
-| Model | Cases | Overall | Video quality | Entity fidelity | Binding (BC) | Sound source (SC) | Speech accuracy (SCA) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
-| **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
-| MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
+| Model | Overall | Video quality | Entity fidelity | Binding (BC) | Sound source (SC) | Speech accuracy (SCA) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Seedance 2.0 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
+| **EverWorld-Omni-1.0** | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| MiniMax-H3 Ref | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
 *Bold marks the highest score in each column.*
 

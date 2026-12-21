@@ -33,7 +33,7 @@
 
 - <img src="pages/assets/readme/icons/chip.svg" width="20" height="20" align="absmiddle" alt=""> **一个 33B Transformer 覆盖全部模式。** 文本、首帧、首尾帧与多模态参考都走同一个模型，无需额外 LoRA。
 - <img src="pages/assets/readme/icons/film.svg" width="20" height="20" align="absmiddle" alt=""> **画面与声音一次生成。** 24 fps 视频与 32 kHz 立体声，单次 4–15 秒，50 步 Euler 采样。
-- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **开放模型第一。** MultiRef-Compass B1–B3 开放模型 4 款中第 1、开闭源 8 款中第 3，完成 300/300 条生成，并在 3 项指标（BC · SC · SCA）位列全场第一。
+- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **开放模型第一。** MultiRef-Compass B1–B3 开放模型 4 款中第 1、开闭源 8 款中第 3，并在 3 项指标（BC · SC · SCA）位列全场第一。
 - <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **超越专用模型。** 300 组同题对照，13 项指标中 9 项均分高于 MiniMax-H3 Ref2VA——画面技术质量 203 胜 97 负。
 
 
@@ -127,7 +127,7 @@
 
 ![开闭源总榜 · 13 项平均名次，越低越好](pages/assets/feature/overall-zh.png)
 
-Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次计算，Omni（3.69）与第二名 Gemini-Omni（3.62）相差 **0.07**。这是名次差，不能据此判断质量差距或统计显著性。
+按图中保留两位小数的平均名次计算，Omni（3.69）与第二名 Gemini-Omni（3.62）相差 **0.07**。这是名次差，不能据此判断质量差距或统计显著性。
 
 ### 开放模型
 
@@ -141,11 +141,11 @@ Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次�
 
 **三项全场第一：** 角色绑定（BC）**4.9300**、声源正确性（SC）**4.9798**、语音内容准确性（SCA）**4.8861**。
 
-| 模型 | 完成数 | 综合名次 | 画质 | 实体保真 | 绑定正确性 (BC) | 声源正确性 (SC) | 语音准确性 (SCA) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
-| **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
-| MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
+| 模型 | 综合名次 | 画质 | 实体保真 | 绑定正确性 (BC) | 声源正确性 (SC) | 语音准确性 (SCA) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Seedance 2.0 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
+| **EverWorld-Omni-1.0** | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| MiniMax-H3 Ref | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
 *加粗为该列最高分。*
 
