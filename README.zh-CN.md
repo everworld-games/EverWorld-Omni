@@ -9,7 +9,7 @@
 
 <a href="#scope-and-license"><img src="https://img.shields.io/badge/status-%E7%A7%81%E6%9C%89%E9%A2%84%E8%A7%88-92e5cf?labelColor=0a1620&style=flat-square" alt="状态：私有预览"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SDK%20%E8%AE%B8%E5%8F%AF-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square" alt="SDK 许可：Apache-2.0"></a> <a href="docs/WEIGHTS.md"><img src="https://img.shields.io/badge/Transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square" alt="Transformer：33B"></a> <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a> <a href="pyproject.toml"><img src="https://img.shields.io/badge/PyTorch-2.5%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.5+"></a>
 
-从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐。
+从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐——在 MultiRef-Compass 上位列开放模型第一、开闭源综合第三。
 我们的目标是打造全球最强的开源多模态视频生成模型，让每个人都能创造并进入一个可以实时交互的世界。
 
 | **#1 / 4** | **#3 / 8** | **9 / 13** | **3 × #1** |
@@ -33,8 +33,9 @@
 
 - <img src="pages/assets/readme/icons/chip.svg" width="20" height="20" align="absmiddle" alt=""> **一个 33B Transformer 覆盖全部模式。** 文本、首帧、首尾帧与多模态参考都走同一个模型，无需额外 LoRA。
 - <img src="pages/assets/readme/icons/film.svg" width="20" height="20" align="absmiddle" alt=""> **画面与声音一次生成。** 24 fps 视频与 32 kHz 立体声，单次 4–15 秒，50 步 Euler 采样。
-- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **开放模型第一。** MultiRef-Compass B1–B3 开放模型 4 款中第 1、开闭源 8 款中第 3，完成 300/300 条生成。
-- <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **超越专用模型。** 300 组同题对照，13 项指标中 9 项均分高于 MiniMax-H3 Ref2VA。
+- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **开放模型第一。** MultiRef-Compass B1–B3 开放模型 4 款中第 1、开闭源 8 款中第 3，完成 300/300 条生成，并在 3 项指标（BC · SC · SCA）位列全场第一。
+- <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **超越专用模型。** 300 组同题对照，13 项指标中 9 项均分高于 MiniMax-H3 Ref2VA——画面技术质量 203 胜 97 负。
+- <img src="pages/assets/readme/icons/route.svg" width="20" height="20" align="absmiddle" alt=""> **同参数量级第一。** EverWorld 1.0（1.5B）在 WBench Navi 取得 **75.2 综合分、86.2 交互分**，六款 ≤2B 模型中两项第一。
 
 
 <a id="compare"></a>
@@ -197,11 +198,11 @@ Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoR
 
 [**EverWorld**](https://everworld.games/zh/) 的目标是构建世界领先的开源实时交互世界模型，让每个人都能创造并进入一个可以实时交互的虚拟世界。
 
-**EverWorld 1.0 在 1.5B 上验证了交互控制和空间记忆。** 我们从 Wan2.1-1.3B 出发，让玩家决定镜头往哪里走，模型结合之前看过的场景生成新视角。在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中，EverWorld 1.0 以 **75.2 综合分、86.2 交互分**，在同期对照的六款 ≤2B 模型中两项第一。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。
+**EverWorld 1.0（1.5B）在同等参数量级中排名第一。** 在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中，它以 **75.2 综合分、86.2 交互分**，在同期对照的六款 ≤2B 模型中两项第一。我们从 Wan2.1-1.3B 出发，让玩家决定镜头往哪里走，模型结合之前看过的场景生成新视角，在 1.5B 上验证了交互控制与空间记忆。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。
 
 **下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。为此，我们启动了 EverWorld-Omni，目标是打造开源 SOTA 级多模态视频生成基础模型。
 
-**EverWorld-Omni-1.0 是规模扩展的第一个里程碑，也是后续版本的底座。** 50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段，在 MultiRef-Compass 多参考生成对照中登顶开放模型榜，进入开闭源综合前三。接下来：**Omni-1.5** 提升多模态离线生成能力——更大数量、更复杂的多模态参考，更长视频（如 45 秒），以及更强的物理模拟；**Omni-2.0** 把 1.0 的交互控制与记忆架构带入 Omni，走向交互控制生成，并衡量动作生效速度、跨视角一致性以及长期交互后世界状态能否保留；**Omni-3.0** 进入实时生成。再往后是智能体视频生成时代：Compose 与 Evolve，让有记忆与目标的智能体推动场景演化。
+**EverWorld-Omni-1.0 是规模扩展的第一个里程碑，也是后续版本的底座。** 50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段，在 MultiRef-Compass 多参考生成对照中位列开放模型第一、开闭源综合第三，领先 MiniMax-H3、Kling 3.0 与 Wan 2.7。接下来：**Omni-1.5** 提升多模态离线生成能力——更大数量、更复杂的多模态参考，更长视频（如 45 秒），以及更强的物理模拟；**Omni-2.0** 把 1.0 的交互控制与记忆架构带入 Omni，走向交互控制生成，并衡量动作生效速度、跨视角一致性以及长期交互后世界状态能否保留；**Omni-3.0** 进入实时生成。再往后是智能体视频生成时代：Compose 与 Evolve，让有记忆与目标的智能体推动场景演化。
 
 [![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
 

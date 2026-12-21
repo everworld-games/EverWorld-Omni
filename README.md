@@ -9,7 +9,7 @@
 
 <a href="#scope-and-license"><img src="https://img.shields.io/badge/status-Private%20preview-92e5cf?labelColor=0a1620&style=flat-square" alt="Status: private preview"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SDK%20license-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square" alt="SDK license: Apache-2.0"></a> <a href="docs/WEIGHTS.md"><img src="https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square" alt="Transformer: 33B"></a> <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a> <a href="pyproject.toml"><img src="https://img.shields.io/badge/PyTorch-2.5%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.5+"></a>
 
-Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together.
+Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together — and ranks **#1 among open models, #3 overall** on MultiRef-Compass.
 Our goal is to build the world’s most capable open model for multimodal video generation, so anyone can create a world and interact with it in real time.
 
 | **#1 / 4** | **#3 / 8** | **9 / 13** | **3 × #1** |
@@ -33,8 +33,9 @@ Our goal is to build the world’s most capable open model for multimodal video 
 
 - <img src="pages/assets/readme/icons/chip.svg" width="20" height="20" align="absmiddle" alt=""> **One 33B transformer for every mode.** Text, first frame, first + last frames and multimodal references all route to the same model. No task-specific LoRAs.
 - <img src="pages/assets/readme/icons/film.svg" width="20" height="20" align="absmiddle" alt=""> **Picture and sound in one pass.** 24 fps video with 32 kHz stereo sound, 4–15 seconds per request, 50 Euler steps.
-- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **First among open models.** #1 of 4 open models and #3 of 8 overall on MultiRef-Compass B1–B3, with 300/300 generations completed.
-- <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **Ahead of the dedicated specialist.** Higher mean scores than MiniMax-H3 Ref2VA on 9 of 13 metrics across 300 matched pairs.
+- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **First among open models.** #1 of 4 open models and #3 of 8 overall on MultiRef-Compass B1–B3, with 300/300 generations completed and first place on 3 of 13 metrics (BC · SC · SCA).
+- <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **Ahead of the dedicated specialist.** Higher mean scores than MiniMax-H3 Ref2VA on 9 of 13 metrics across 300 matched pairs — 203 wins to 97 on video technical quality, 0 ties.
+- <img src="pages/assets/readme/icons/route.svg" width="20" height="20" align="absmiddle" alt=""> **First in its parameter class.** EverWorld 1.0 (1.5B) scored **75.2 overall and 86.2 on interaction** on WBench Navi — first among six models at or below 2B.
 
 
 <a id="compare"></a>
@@ -197,11 +198,11 @@ Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares o
 
 [**EverWorld**](https://everworld.games/en/) aims to build a world-leading open real-time world model so anyone can create a virtual world, step inside and interact with it.
 
-**EverWorld 1.0 validated interactive control and spatial memory at 1.5B.** Starting with Wan2.1-1.3B, we gave players control of the camera. The model draws on previously seen parts of the scene to generate new views. Across [158 WBench Navi tasks](https://everworld.games/en/#wbench), it placed **first overall (75.2) and first in interaction (86.2)** among six models at or below 2B in our comparison. Navigation tests control and scene consistency; long-term memory requires separate evaluation.
+**EverWorld 1.0 (1.5B) ranked first in its parameter class.** Across [158 WBench Navi tasks](https://everworld.games/en/#wbench), it placed **first overall (75.2) and first in interaction (86.2)** among six models at or below 2B in our comparison. Starting with Wan2.1-1.3B, we gave players control of the camera; the model draws on previously seen parts of the scene to generate new views, validating interactive control and spatial memory at 1.5B. Navigation tests control and scene consistency; long-term memory requires separate evaluation.
 
 **The next challenge is generation quality.** When players choose the viewpoint, the world has to hold up from every angle. Motion must feel plausible, characters have to remain recognizable across views, and sound must follow the action. We started EverWorld-Omni to build a state-of-the-art open multimodal video foundation model.
 
-**EverWorld-Omni-1.0 is our first scaling milestone — the foundation the versions ahead build on.** The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. It leads the open models and ranks third overall in our MultiRef-Compass comparison. Next, **Omni-1.5** raises offline multimodal generation: larger sets of more complex multimodal references, longer clips (e.g. 45 s) and stronger physics simulation. **Omni-2.0** brings the control and memory architecture from 1.0 to Omni for interactive controlled generation, measured on action response, consistency across viewpoints and persistence over long sessions. **Omni-3.0** takes generation into real time. Beyond that lies agentic video generation, where Compose and Evolve let agents with memory and goals shape the scene.
+**EverWorld-Omni-1.0 is our first scaling milestone — the foundation the versions ahead build on.** The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. It ranks **#1 among open models and #3 overall** in our MultiRef-Compass comparison, ahead of MiniMax-H3, Kling 3.0 and Wan 2.7. Next, **Omni-1.5** raises offline multimodal generation: larger sets of more complex multimodal references, longer clips (e.g. 45 s) and stronger physics simulation. **Omni-2.0** brings the control and memory architecture from 1.0 to Omni for interactive controlled generation, measured on action response, consistency across viewpoints and persistence over long sessions. **Omni-3.0** takes generation into real time. Beyond that lies agentic video generation, where Compose and Evolve let agents with memory and goals shape the scene.
 
 [![EverWorld roadmap for Play, Compose and Evolve](pages/assets/everworld-series.webp)](https://everworld.games/en/guide/)
 

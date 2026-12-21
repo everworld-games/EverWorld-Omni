@@ -18,14 +18,14 @@
 <text x="300" y="82" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#92e5cf">2026.12.09</text>
 <circle cx="306" cy="106" r="6.5" fill="#92e5cf"/>
 <text x="300" y="144" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">EverWorld 1.0</text>
-<text x="300" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.1" fill="#8fa9b8">1.5B · 交互控制与空间记忆</text>
+<text x="300" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.1" fill="#8fa9b8">1.5B · 同参数量级第一（≤2B）</text>
 <text x="300" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.1" fill="#8fa9b8">WBench Navi 综合 75.2 · 交互 86.2</text>
 <text x="590" y="82" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#edc38d">现在</text>
 <circle cx="596" cy="106" r="11" fill="#edc38d" opacity=".16"/>
 <circle cx="596" cy="106" r="6.5" fill="#edc38d"/>
 <text x="590" y="144" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="16.5" font-weight="600" fill="#f4efe3">EverWorld-Omni-1.0</text>
-<text x="590" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.1" fill="#8fa9b8">33B 生成底座 · 四种模式</text>
-<text x="590" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.1" fill="#8fa9b8">24 fps 视频 · 32 kHz 立体声</text>
+<text x="590" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.1" fill="#8fa9b8">33B 生成底座 · 开放模型第一 · 综合第三</text>
+<text x="590" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12.1" fill="#8fa9b8">四种模式 · 24 fps 视频 · 32 kHz 立体声</text>
 <line x1="40" y1="200" x2="860" y2="200" stroke="#17303f" stroke-width="1"/>
 <text x="40" y="228" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="12" font-weight="600" letter-spacing="1.1" fill="#92e5cf">下一步 → 更远</text>
 <line x1="46" y1="280" x2="444" y2="280" stroke="#2c5567" stroke-width="2" stroke-dasharray="3 6"/>

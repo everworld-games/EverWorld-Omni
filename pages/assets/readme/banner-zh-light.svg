@@ -23,7 +23,7 @@
 <circle cx="127.3" cy="113.4" r="4.7" fill="#edc38d"/>
 <text x="172" y="84" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="14" font-weight="600" letter-spacing="1.2" fill="#92e5cf">ALL-IN-ONE 开源多模态视频生成基础模型</text>
 <text x="168" y="154" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="60" font-weight="700" letter-spacing="-1.6" fill="#f4efe3">EverWorld-Omni-1.0</text>
-<text x="170" y="194" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="21" fill="#f4efe3" fill-opacity=".9">四种起点，一个世界。</text>
+<text x="170" y="194" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'PingFang SC','Microsoft YaHei'" font-size="21" fill="#f4efe3" fill-opacity=".9">MultiRef-Compass 开放模型第一，开闭源综合第三。</text>
 <rect x="170" y="212" width="62" height="28" rx="7" fill="#0f2635" stroke="#2a566d" stroke-width="1.2"/>
 <text x="201" y="230.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="500" letter-spacing="0.6" fill="#cfe3ea">T2VA</text>
 <rect x="240" y="212" width="62" height="28" rx="7" fill="#0f2635" stroke="#2a566d" stroke-width="1.2"/>
