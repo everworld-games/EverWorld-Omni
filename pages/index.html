@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>EverWorld-Omni 1.0 · Audio and video generation</title>
+<title>EverWorld-Omni 1.0 · 33B Multi-Reference Audio and Video Generation · Private Preview</title>
 <style>
 :root{--ink:#1b1a17;--paper:#faf9f5;--accent:#ac3d1d;--light:#f7e6d5;--rule:#d8d5cb;--soft:#625f58;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:15px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -22,7 +22,8 @@ nav a,.wordmark,.actions a,.downloads a{text-decoration:none}
 h1,h2,h3,p,figure{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.06}
 h1{font-size:clamp(58px,6.9vw,106px);font-weight:630;letter-spacing:-.072em;margin:22px 0 24px;line-height:.98}
 h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.05em;color:var(--accent);font-size:.97em}
-.lead{font-size:clamp(16px,1.35vw,20px);max-width:440px;line-height:1.65;color:#514f48}
+.lead{font-size:clamp(16px,1.28vw,19px);max-width:490px;line-height:1.6;color:#514f48}
+.lead strong{display:block;font-weight:620;color:var(--ink);letter-spacing:-.025em;font-size:clamp(21px,1.8vw,27px);line-height:1.28;margin-bottom:10px;text-wrap:balance}
 .actions{gap:12px 19px;margin-top:27px;font-size:14px;font-weight:600}.primary{background:var(--ink);color:#fff;padding:13px 21px;border-radius:7px}.primary:hover{color:white;background:var(--accent)}
 .actions a:not(.primary){border-bottom:1px solid var(--ink);padding:6px 0}
 .film{min-width:0}.player{aspect-ratio:960/548;display:block;overflow:hidden;border-radius:10px;background:#111;position:relative}
@@ -33,6 +34,15 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:9px
 .strip{border-block:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr);padding:30px 0}
 .strip div{border-left:1px solid var(--rule);padding:0 10%}.strip div:first-child{border:none;padding-left:0}
 .strip strong{font-size:clamp(29px,3.2vw,46px);font-weight:560;letter-spacing:-.05em;line-height:1.16;white-space:nowrap}.strip small{display:block;color:var(--soft);font-size:14px;margin-top:7px}
+.strip div:first-child strong,.strip div:nth-child(3) strong{color:var(--accent)}
+.standings{margin:20px 0 8px}
+.standings figcaption{flex-wrap:wrap;align-items:baseline;margin:0 0 10px}.standings h3{color:var(--ink);margin:0;line-height:1.25}
+.standings div{display:grid;grid-template-columns:2em 11em 1fr 3em;align-items:center;gap:10px;padding:5px 10px;font-size:15px;font-variant-numeric:tabular-nums}
+.standings div span:first-child{color:var(--soft)}.standings div span:last-child{text-align:right}
+.standings .highlight{background:var(--light);color:#7e2b13;font-weight:650;border-radius:5px}
+.scale{position:relative;height:1px;background:var(--rule)}.scale::before{content:"";position:absolute;width:8px;height:8px;top:50%;left:var(--position);transform:translate(-50%,-50%);background:currentColor;border-radius:50%}
+.highlight .scale{background:#d7bca5}.highlight .scale::before{width:11px;height:11px;box-shadow:0 0 0 4px #ac3d1d25}
+#scores>.note+h3{margin:32px 0 8px;line-height:1.3}#scores>.note+.frame{margin-top:12px}
 h2{font-size:clamp(32px,3.5vw,52px);font-weight:600;margin:11px 0 17px}h3{font-size:23px;font-weight:600;margin-bottom:13px}
 section.content{padding:65px 0;border-bottom:1px solid var(--rule)}
 .section-heading{align-items:flex-end;justify-content:space-between;gap:8px 26px}
@@ -51,9 +61,14 @@ pre{background:#1e1e1b;color:#fff4e4;border-radius:8px;padding:23px;overflow:aut
 footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28px 0 48px}footer p{max-width:850px}
 @media(max-width:930px){.hero,.cols{grid-template-columns:1fr;gap:30px}.lead{max-width:700px}.hero{padding:35px 0}.hero h1{font-size:clamp(46px,8.5vw,79px)}h1 br{display:none}.strip div{padding:0 7%}section.content{padding:44px 0}.section-heading{align-items:flex-start}.wordmark{font-size:18px}}
 @media(max-width:640px){body{font-size:15px}header{padding:14px 0;gap:12px}nav{font-size:13px;gap:15px}.hero h1{font-size:clamp(48px,13vw,67px);margin:15px 0 19px}h1 br{display:block}.strip{grid-template-columns:1fr 1fr;gap:22px 0;padding:22px 0}.strip div:nth-child(3){border:none;padding-left:0}.strip small{font-size:12px}figcaption{align-items:flex-start;font-size:12px}.switch button{padding:8px 10px}th,td{padding:11px 10px;font-size:12px}th:first-child,td:first-child{max-width:135px;white-space:normal;font-size:12px;min-width:105px}.tools{padding-top:20px}.actions{margin-top:19px}.overline{font-size:11px}.filelist{font-size:14px}.downloads a{font-size:12px}.cap{font-size:11px}}
+@media(max-width:640px){.standings div{grid-template-columns:1.5em 10em 1fr 2.8em;gap:6px;font-size:13px;padding-inline:4px}.strip div:nth-child(3) strong{font-size:clamp(24px,7vw,29px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
+
+
+
+
 
 
 <body>
@@ -64,15 +79,16 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 
 <a href="#series">Milestones</a><a href="#compare">Compare videos &nbsp;↓</a>
 <a href="#scores">MultiRef</a><a href="#base">Weights</a>
-<span class="tag">Base preview</span>
+<span class="tag">Private preview</span>
 </nav>
 </header>
 <main id="top">
 <section class="hero">
 <div>
-<div class="eyebrow">EverWorld &nbsp;/&nbsp; Joint audio &amp; video &nbsp;·&nbsp; 50 steps</div>
+<div class="eyebrow">33B &nbsp;/&nbsp; 50-step Base · Multi-reference generation</div>
 <h1>EverWorld<br> Omni <em>1.0</em></h1>
-<p class="lead">One 33B model. Four ways to create video with sound. First in our open-model comparison and third overall on MultiRef-Compass.</p>
+<p class="lead"><strong>State-of-the-art multi-reference video among open models on MultiRef-Compass.</strong>
+On MultiRef-Compass B1–B3, Omni ranks first among open and closed models for character binding, sound source correctness and speech content accuracy.</p>
 <div class="actions">
 <a class="primary" href="#base">Explore Base &nbsp;↓</a>
 <a href="#scores">View leaderboard &nbsp;↓</a>
@@ -94,32 +110,33 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 </figure>
 </section>
 <div class="strip">
-<div><strong>300 / 300</strong><small>MultiRef generations</small></div>
-<div><strong>#3 / 8</strong><small>Mean rank across 13 metrics · 3.69</small></div>
-<div><strong>#1 / 4</strong><small>Open models · 7 shared metrics</small></div>
-<div><strong>4</strong><small>Creative modes · Synchronized stereo</small></div>
+<div><strong>#1/4</strong><small>Open models · 7 shared video metrics</small></div>
+<div><strong>#3/8</strong><small>Open and closed models · 13 metrics</small></div>
+<div><strong>203/300</strong><small>Matched clips with higher video quality (VTQ) than original H3 Ref2VA</small></div>
+<div><strong>9/13</strong><small>Metrics with higher scores than original H3 Ref2VA</small></div>
 </div>
+<p class="note">We recalculated these ranks for multi-reference generation using published MultiRef-Compass B1–B3 scores and local evaluations.</p>
 <section class="content cols" id="series">
 <div>
 <span class="counter">EverWorld &nbsp; / &nbsp; Play · Compose · Evolve</span>
-<h2>Scaling EverWorld</h2>
-<p class="note">EverWorld aims to build an open-source world model for real-time interaction. Creators define spaces, characters and rules. Players shape what happens through action and conversation. The model renders the consequences in sound and vision and remembers how the world changed.</p>
+<h2>From 1.5B to 33B</h2>
+<p class="note">EverWorld aims to build an open world model that responds in real time. Players can explore freely, change their surroundings and see and hear the consequences long after each action. Omni 1.0 is our first step in scaling the video model behind that vision.</p>
 <a href="https://everworld.games/en/guide/"><img class="series-img" loading="lazy" src="assets/everworld-series.webp" alt="EverWorld · Play, Compose, Evolve"></a>
 </div>
 <div class="series-steps">
 <div><h3><a href="https://everworld.games/en/#wbench">EverWorld 1.0 · 1.5B ↗</a></h3>
-<p>Starting with Wan2.1-1.3B, we validated control and spatial memory at 1.5B. WBench Navi scores of 75.2 overall and 86.2 for interaction led our selection of six models at or below 2B.</p></div>
+<p>The player controls the camera. The model uses spatial memory to generate new views. EverWorld 1.0 ranked first overall (75.2) and for interaction (86.2) on WBench Navi among six models up to 2B at the time.</p></div>
 <div><h3>EverWorld-Omni 1.0 · 33B</h3>
-<p>Our first scaling milestone targets state-of-the-art open-source multimodal video generation. One 33B model supports four modes. The 50-step Base generates complete clips with stereo sound.</p></div>
+<p>Omni connects characters with actions and voices. One generator takes text, a first frame, paired keyframes or multimodal references. The 50-step Base generates full clips with stereo sound.</p></div>
 <div><h3>Next · Streaming and long-term memory</h3>
 <p>Bring control and memory from 1.0 to Omni, reduce response latency and test consistency across long interactions.</p></div>
 </div>
 </section>
 <section class="content" id="compare">
 <h2>Watch the same scenes</h2>
-<p class="note">From left to right, Omni, MiniMax-H3 Ref2VA and Seedance 2.5 Flash. The first ten seconds use the same original instructions and reference inputs. All three soundtracks are included. The benchmark below excludes 2.5 Flash.</p>
-<a href="assets/comparison/snow.mp4"><img class="series-img" src="assets/comparison/preview.webp" alt="Omni / MiniMax-H3 / Seedance 2.5 Flash"></a>
-<div class="actions"><a href="assets/comparison/snow.mp4">▶ Snowbound</a><a href="assets/comparison/lantern.mp4">▶ Bamboo forest</a><a href="assets/comparison/tea.mp4">▶ Neon tea</a></div>
+<p class="note">Omni on the left, MiniMax-H3 Ref2VA on the right. Selected clips use the same original instructions, references and random seed with model-specific prompt processing. Select a clip for the full dual-track video.</p>
+<a href="assets/comparison/flight.mp4"><img class="series-img" src="assets/comparison/preview.webp" alt="EverWorld-Omni 1.0 / MiniMax-H3 Ref2VA"></a>
+<div class="actions"><a href="assets/comparison/flight.mp4">▶ Broomstick dive</a><a href="assets/comparison/pass.mp4">▶ The pass</a><a href="assets/comparison/reef.mp4">▶ Underwater shutter</a><a href="assets/comparison/gate.mp4">▶ At the gate</a><a href="assets/comparison/shutter.mp4">▶ The photographer</a></div>
 <div class="frame" tabindex="0"><table>
 <thead>
 <tr>
@@ -171,10 +188,62 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 <section class="content" id="scores">
 <div class="section-heading">
 <div><span class="counter">01 &nbsp;/&nbsp; B1 – B3</span><h2>MultiRef-Compass</h2>
-<p>Omni scores higher than the paper’s two open-source baselines on all seven shared metrics. We rank eight published entries and two local runs. Two video-only models lack audio scores, leaving eight complete entries.</p></div>
+<p>Omni completed all 300 generations. We combined eight published entries with local Omni and original H3 results. We rank available scores for each metric and average all 13 ranks. Two video-only models lack audio scores and have no overall rank.</p></div>
 <div class="downloads"><a download href="data/multiref.csv">CSV ↓</a><a download href="data/multiref.json">JSON ↓</a></div>
 </div>
-<h3>Overall comparison · open and closed models</h3>
+<figure class="standings">
+<figcaption><h3>Overall comparison · open and closed models</h3>
+<span>Mean rank across 13 metrics · Lower is better</span></figcaption>
+
+<div>
+<span>#1</span><span>Seedance 2.0</span>
+<span class="scale" aria-hidden="true" style="--position:18.77777777777778%"></span>
+<span>2.69</span>
+</div>
+
+<div>
+<span>#2</span><span>Gemini-Omni</span>
+<span class="scale" aria-hidden="true" style="--position:29.11111111111111%"></span>
+<span>3.62</span>
+</div>
+
+<div class="highlight">
+<span>#3</span><span>EverWorld-Omni 1.0</span>
+<span class="scale" aria-hidden="true" style="--position:29.88888888888889%"></span>
+<span>3.69</span>
+</div>
+
+<div>
+<span>#4</span><span>Kling 3.0</span>
+<span class="scale" aria-hidden="true" style="--position:37.55555555555556%"></span>
+<span>4.38</span>
+</div>
+
+<div>
+<span>#5</span><span>HappyHouse 1.1</span>
+<span class="scale" aria-hidden="true" style="--position:38.44444444444444%"></span>
+<span>4.46</span>
+</div>
+
+<div>
+<span>#6</span><span>MiniMax-H3 Ref</span>
+<span class="scale" aria-hidden="true" style="--position:41.00000000000001%"></span>
+<span>4.69</span>
+</div>
+
+<div>
+<span>#7</span><span>Wan 2.7</span>
+<span class="scale" aria-hidden="true" style="--position:57.22222222222222%"></span>
+<span>6.15</span>
+</div>
+
+<div>
+<span>#8</span><span>Vidu Q3-Mix</span>
+<span class="scale" aria-hidden="true" style="--position:64.11111111111111%"></span>
+<span>6.77</span>
+</div>
+
+</figure>
 <div class="tools">
 <div class="switch" role="group" aria-label="Metrics" id="groups">
 <button type="button" aria-pressed="true" data-group="auto">Automated · 4</button>
@@ -325,7 +394,7 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 </table></div>
 <p class="note">We count distinct Transformer checkpoints. Pika H3 Flex and both HyperFlow releases appear only in the architecture comparison because we lack matching B1–B3 scores.</p>
 <h3>MultiRef-Compass · Open-model results</h3>
-<p class="note">Omni ranks #1 of the four models below on seven shared metrics with a mean rank of 1.43. Across all 13 metrics, Omni ranks third overall and H3 Ref2VA sixth.</p>
+<p class="note">We rerank four models on their seven shared video metrics. Omni leads in video technical quality, entity fidelity, character binding and detail preservation. Original H3 leads on the other three.</p>
 <div class="frame" tabindex="0"><table>
 <thead>
 <tr>
