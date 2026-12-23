@@ -47,7 +47,7 @@
 
 | 模型 | 参数 | 输入 → 输出 | 状态 |
 |:---|:---|:---|:---|
-| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已上线**<br><sub>私有预览，可直接推理</sub> |
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>同意许可条款后即可下载</sub> |
 | **EverWorld-Omni-1.0-Turbo**<br><sub>6 步少步版 · 生成主干</sub> | 33B 稠密<br><sub>与 Base 同构</sub> | 同上四种模式<br>→ 相同规格，采样步数降至 6 步 | 蒸馏训练中<br><sub>权重尚未发布</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前改写可用任意兼容 VLM 替代</sub> |
 

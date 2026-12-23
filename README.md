@@ -47,7 +47,7 @@ The Diffusers weights for the 50-step Base live on Hugging Face at [`EverWorld/E
 
 | Model | Parameters | Input → Output | Status |
 |:---|:---|:---|:---|
-| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · generation backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights live**<br><sub>Private preview, ready to run</sub> |
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · generation backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Download after accepting the licence</sub> |
 | **EverWorld-Omni-1.0-Turbo**<br><sub>6-step few-step · generation backbone</sub> | 33B dense<br><sub>same architecture as Base</sub> | The same four modes<br>→ same output, sampling cut to 6 steps | Distillation in progress<br><sub>Weights not yet released</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>Any compatible VLM can rewrite prompts today</sub> |
 
