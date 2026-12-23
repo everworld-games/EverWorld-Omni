@@ -170,7 +170,7 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 <details>
 <summary><b>排名口径</b></summary>
 
-我们合并了 [MultiRef-Compass 论文表 2、表 3](https://arxiv.org/html/2607.14189v1) 的八款模型和本地评测的 Omni、H3。总榜逐项对有成绩的模型排名，再对 13 项名次求平均。两款纯视频模型缺少音频成绩，不列综合名次。开放榜在四款模型内重新排名。两榜均纳入预览版 Omni。各来源样本量、评审流程有差异，领先结论仅限本次多参考生成对照。
+我们合并了 [MultiRef-Compass 论文表 2、表 3](https://arxiv.org/html/2607.14189v1) 的八款模型和本地评测的 Omni、H3。总榜逐项对有成绩的模型排名，再对 13 项名次求平均。两款纯视频模型缺少音频成绩，不列综合名次。开放榜在四款模型内重新排名。两榜均纳入本次发布的 Omni。各来源样本量、评审流程有差异，领先结论仅限本次多参考生成对照。
 
 </details>
 
@@ -496,7 +496,7 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> 范围与许可
 
-本次预览提供 50 步 Base 的推理代码与权重。Turbo 与 PE-1.0 仍在训练中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
+本次发布提供 50 步 Base 的推理代码与权重。Turbo 与 PE-1.0 仍在训练中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 

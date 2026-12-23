@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [SHA-256 manifest](SHA256SUMS) · [Machine-readable shard inventory](../pages/data/weights.json) · [Conversion notes](TECHNICAL_NOTES.md)
 
-**Preview status** · The Diffusers transformer is hosted in the private Hugging Face repository [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0). Sign in with `hf auth login`, then load it directly with `--model-id EverWorld/EverWorld-Omni-1.0` or download a local copy with `hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"`. Public release has not yet been announced.
+**Availability** · The Diffusers transformer is published at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0). The repository is gated: accept the MiniMax H3 Community License Agreement, then run `hf auth login` so downloads are authorised. Load it directly with `--model-id EverWorld/EverWorld-Omni-1.0`, or fetch a local copy with `hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"`.
 
 ## Contents
 

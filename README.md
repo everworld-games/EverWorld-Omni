@@ -170,7 +170,7 @@ Seedance 2.0 leads these three models in video quality and entity fidelity. Omni
 <details>
 <summary><b>How we ranked the models</b></summary>
 
-We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.org/html/2607.14189v1) with local results for Omni and H3. We ranked every available score per metric and averaged the 13 ranks for complete entries. Two video-only models lack audio scores. We reranked the four open models on their shared metrics. Both comparisons include this preview. Sample counts and review procedures vary, so the results apply only to the multi-reference comparisons shown here.
+We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.org/html/2607.14189v1) with local results for Omni and H3. We ranked every available score per metric and averaged the 13 ranks for complete entries. Two video-only models lack audio scores. We reranked the four open models on their shared metrics. Both comparisons include this release. Sample counts and review procedures vary, so the results apply only to the multi-reference comparisons shown here.
 
 </details>
 
@@ -496,7 +496,7 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> Scope and license
 
-This preview ships the inference SDK and the 50-step Base weights. Turbo and PE-1.0 are still training. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
+This release ships the inference SDK and the 50-step Base weights. Turbo and PE-1.0 are still training. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 
