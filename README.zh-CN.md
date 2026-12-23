@@ -22,7 +22,7 @@
 
 **[项目主页](https://everworld.games/zh/omni/)　·　[样片](#compare)　·　[评测榜单](#multiref)　·　[模型架构](#h3-comparison)　·　[技术路线](#roadmap)　·　[快速开始](#quickstart)　·　[权重](docs/WEIGHTS.md)　·　[English](README.md)**
 
-<sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 私有预览权重已托管于 Hugging Face（<a href="https://huggingface.co/sidao/EverWorld-Omni-1.0">sidao/EverWorld-Omni-1.0</a>）。</sub>
+<sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 私有预览权重已托管于 Hugging Face（<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">EverWorld/EverWorld-Omni-1.0</a>）。</sub>
 
 </div>
 
@@ -218,7 +218,7 @@ Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoR
 | <img src="pages/assets/readme/icons/t-clock.svg" width="22" height="22" align="absmiddle" alt=""> | **采样** | 50 步 Euler · 视频 / 音频 shift 为 12 / 3 |
 | <img src="pages/assets/readme/icons/t-file.svg" width="22" height="22" align="absmiddle" alt=""> | **格式** | Diffusers · 638 个张量，BF16 与 FP32 |
 | <img src="pages/assets/readme/icons/t-package.svg" width="22" height="22" align="absmiddle" alt=""> | **模型包** | `transformer/` 与两份调度器 · 文本编码器、分词器、处理器和两个 VAE 来自 MiniMax-H3 |
-| <img src="pages/assets/readme/icons/t-lock.svg" width="22" height="22" align="absmiddle" alt=""> | **获取状态** | 私有预览 · 包含推理代码、模型清单、校验脚本，以及私有 Hugging Face 权重 [`sidao/EverWorld-Omni-1.0`](https://huggingface.co/sidao/EverWorld-Omni-1.0)。 |
+| <img src="pages/assets/readme/icons/t-lock.svg" width="22" height="22" align="absmiddle" alt=""> | **获取状态** | 私有预览 · 包含推理代码、模型清单、校验脚本，以及私有 Hugging Face 权重 [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。 |
 | <img src="pages/assets/readme/icons/t-shield.svg" width="22" height="22" align="absmiddle" alt=""> | **许可** | 代码 · [Apache-2.0](LICENSE) · Base 权重 · MiniMax H3 Community License Agreement（[NOTICE](NOTICE)） |
 
 
@@ -226,7 +226,7 @@ Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoR
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> 快速开始
 
-准备 Python 3.10+、Git、FFmpeg 和兼容的 CUDA 版 PyTorch。执行 `hf auth login` 登录有权限的 Hugging Face 账号以访问私有仓库 [`sidao/EverWorld-Omni-1.0`](https://huggingface.co/sidao/EverWorld-Omni-1.0)，可直接远程加载或下载到本地目录后运行。
+准备 Python 3.10+、Git、FFmpeg 和兼容的 CUDA 版 PyTorch。执行 `hf auth login` 登录有权限的 Hugging Face 账号以访问私有仓库 [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)，可直接远程加载或下载到本地目录后运行。
 
 ```bash
 # 1 · 安装 SDK
@@ -236,14 +236,14 @@ python -m pip install -e ".[ui]"
 hf auth login
 
 # 3a · 直接从 Hugging Face 远程加载并生成 10 秒有声片段
-everworld-omni --model-id sidao/EverWorld-Omni-1.0 \
+everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
   --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
   --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
 
 # 3b · 或下载到本地目录、校验后离线运行
 export OMNI_BASE=/path/to/EverWorld-Omni-1.0
 export H3_COMPONENTS=/path/to/MiniMax-H3
-hf download sidao/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
+hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
 python scripts/verify_weights.py "$OMNI_BASE"
 everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
   --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
@@ -275,7 +275,7 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> 权重
 
-50 步 Base 权重已托管于私有 Hugging Face 仓库 [`sidao/EverWorld-Omni-1.0`](https://huggingface.co/sidao/EverWorld-Omni-1.0)，并附完整的 [模型包清单](docs/WEIGHTS.md)。模型包包含 `transformer/` 及两份调度器配置，文本编码器、分词器、处理器和两个 VAE 从 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 加载。登录 Hugging Face 后可直接传入 `--model-id sidao/EverWorld-Omni-1.0`，或用 `hf download sidao/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"` 下载到本地。
+50 步 Base 权重已托管于私有 Hugging Face 仓库 [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)，并附完整的 [模型包清单](docs/WEIGHTS.md)。模型包包含 `transformer/` 及两份调度器配置，文本编码器、分词器、处理器和两个 VAE 从 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 加载。登录 Hugging Face 后可直接传入 `--model-id EverWorld/EverWorld-Omni-1.0`，或用 `hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"` 下载到本地。
 
 | 校验 | 命令 | 作用 |
 |:---|:---|:---|

@@ -22,7 +22,7 @@ Our goal is to build the world’s most capable open model for multimodal video 
 
 **[Project Page](https://everworld.games/en/omni/)　·　[Samples](#compare)　·　[Benchmarks](#multiref)　·　[Architecture](#h3-comparison)　·　[Roadmap](#roadmap)　·　[Quickstart](#quickstart)　·　[Weights](docs/WEIGHTS.md)　·　[简体中文](README.zh-CN.md)**
 
-<sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base is in private preview on Hugging Face (<a href="https://huggingface.co/sidao/EverWorld-Omni-1.0">sidao/EverWorld-Omni-1.0</a>).</sub>
+<sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base is in private preview on Hugging Face (<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">EverWorld/EverWorld-Omni-1.0</a>).</sub>
 
 </div>
 
@@ -218,7 +218,7 @@ Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares o
 | <img src="pages/assets/readme/icons/t-clock.svg" width="22" height="22" align="absmiddle" alt=""> | **Sampling** | 50 Euler steps · video and audio shifts of 12 and 3 |
 | <img src="pages/assets/readme/icons/t-file.svg" width="22" height="22" align="absmiddle" alt=""> | **Format** | Diffusers · 638 tensors in BF16 and FP32 |
 | <img src="pages/assets/readme/icons/t-package.svg" width="22" height="22" align="absmiddle" alt=""> | **Base package** | `transformer/` and two schedulers · text encoder, tokenizer, processor and both VAEs from MiniMax-H3 |
-| <img src="pages/assets/readme/icons/t-lock.svg" width="22" height="22" align="absmiddle" alt=""> | **Availability** | Private preview · inference SDK, weight manifest, verifier, and private Hugging Face weights at [`sidao/EverWorld-Omni-1.0`](https://huggingface.co/sidao/EverWorld-Omni-1.0). |
+| <img src="pages/assets/readme/icons/t-lock.svg" width="22" height="22" align="absmiddle" alt=""> | **Availability** | Private preview · inference SDK, weight manifest, verifier, and private Hugging Face weights at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0). |
 | <img src="pages/assets/readme/icons/t-shield.svg" width="22" height="22" align="absmiddle" alt=""> | **License** | SDK · [Apache-2.0](LICENSE) · Base weights · MiniMax H3 Community License Agreement ([NOTICE](NOTICE)) |
 
 
@@ -226,7 +226,7 @@ Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares o
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> Quickstart
 
-Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. Sign in with `hf auth login` to access the private Hugging Face repository [`sidao/EverWorld-Omni-1.0`](https://huggingface.co/sidao/EverWorld-Omni-1.0), then load directly from Hugging Face or download a local copy.
+Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. Sign in with `hf auth login` to access the private Hugging Face repository [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0), then load directly from Hugging Face or download a local copy.
 
 ```bash
 # 1 · Install the SDK
@@ -236,14 +236,14 @@ python -m pip install -e ".[ui]"
 hf auth login
 
 # 3a · Generate directly from Hugging Face (loads MiniMax-H3 shared components + Omni transformer)
-everworld-omni --model-id sidao/EverWorld-Omni-1.0 \
+everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
   --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
   --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
 
 # 3b · Or download to a local directory, verify, and run offline
 export OMNI_BASE=/path/to/EverWorld-Omni-1.0
 export H3_COMPONENTS=/path/to/MiniMax-H3
-hf download sidao/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
+hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
 python scripts/verify_weights.py "$OMNI_BASE"
 everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
   --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
@@ -275,7 +275,7 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> Weights
 
-The 50-step Base weights are hosted in the private Hugging Face repository [`sidao/EverWorld-Omni-1.0`](https://huggingface.co/sidao/EverWorld-Omni-1.0) alongside the [weight manifest](docs/WEIGHTS.md). The Base package contains `transformer/` and two schedulers. The text encoder, tokenizer, processor and both VAEs come from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). Use `--model-id sidao/EverWorld-Omni-1.0` directly after `hf auth login`, or download a local copy with `hf download sidao/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"`.
+The 50-step Base weights are hosted in the private Hugging Face repository [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) alongside the [weight manifest](docs/WEIGHTS.md). The Base package contains `transformer/` and two schedulers. The text encoder, tokenizer, processor and both VAEs come from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). Use `--model-id EverWorld/EverWorld-Omni-1.0` directly after `hf auth login`, or download a local copy with `hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"`.
 
 | Check | Command | What it does |
 |:---|:---|:---|

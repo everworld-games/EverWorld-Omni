@@ -37,8 +37,8 @@ def test_remote_repo_default(monkeypatch):
 
     monkeypatch.setattr(diffusers.MiniMaxH3ModularPipeline, "from_pretrained", fake_from_pretrained)
     sdk = EverWorldOmniPipeline(device="cpu").load()
-    assert DEFAULT_REPOS["base"] == "sidao/EverWorld-Omni-1.0"
-    assert calls["repo"] == "sidao/EverWorld-Omni-1.0"
+    assert DEFAULT_REPOS["base"] == "EverWorld/EverWorld-Omni-1.0"
+    assert calls["repo"] == "EverWorld/EverWorld-Omni-1.0"
     assert calls["names"] == {
         "text_encoder", "processor", "tokenizer", "vae", "audio_vae",
         "scheduler", "audio_scheduler", "transformer",

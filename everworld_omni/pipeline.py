@@ -23,7 +23,7 @@ from everworld_omni.prompt_director import (
 )
 
 DEFAULT_REPOS: Dict[str, str] = {
-    "base": "sidao/EverWorld-Omni-1.0",
+    "base": "EverWorld/EverWorld-Omni-1.0",
 }
 
 DEFAULT_STEPS: Dict[str, int] = {
