@@ -51,8 +51,8 @@ from pathlib import Path
 from everworld_omni.pipeline import EverWorldOmniPipeline, save_av_mp4
 
 pipe = EverWorldOmniPipeline(
-    model_id=os.environ["OMNI_BASE"],
-    base_components_id=os.environ["H3_COMPONENTS"],
+    model_id=os.environ.get("OMNI_BASE", "sidao/EverWorld-Omni-1.0"),
+    base_components_id=os.environ.get("H3_COMPONENTS", "MiniMaxAI/MiniMax-H3"),
 )
 result = pipe.generate(
     prompt="A blue cup lands with a light clink on the workbench. Rain taps the roof.",

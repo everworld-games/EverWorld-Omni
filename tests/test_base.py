@@ -9,7 +9,41 @@ import pytest
 import torch
 
 from everworld_omni import cli
-from everworld_omni.pipeline import EverWorldOmniPipeline, ReferenceAsset
+from everworld_omni.pipeline import DEFAULT_REPOS, EverWorldOmniPipeline, ReferenceAsset
+
+
+def test_remote_repo_default(monkeypatch):
+    import diffusers
+
+    calls = {}
+
+    class FakeRemote:
+        def __init__(self):
+            self.transformer = object()
+            self.transformer_ref = None
+
+        def load_components(self, names, **kwargs):
+            calls["names"] = set(names)
+
+        def update_components(self, **updates):
+            self.__dict__.update(updates)
+
+        def to(self, device):
+            assert device == "cpu"
+
+    def fake_from_pretrained(path):
+        calls["repo"] = path
+        return FakeRemote()
+
+    monkeypatch.setattr(diffusers.MiniMaxH3ModularPipeline, "from_pretrained", fake_from_pretrained)
+    sdk = EverWorldOmniPipeline(device="cpu").load()
+    assert DEFAULT_REPOS["base"] == "sidao/EverWorld-Omni-1.0"
+    assert calls["repo"] == "sidao/EverWorld-Omni-1.0"
+    assert calls["names"] == {
+        "text_encoder", "processor", "tokenizer", "vae", "audio_vae",
+        "scheduler", "audio_scheduler", "transformer",
+    }
+    assert sdk._pipe.transformer_ref is sdk._pipe.transformer
 
 
 def test_local_package(monkeypatch, tmp_path):

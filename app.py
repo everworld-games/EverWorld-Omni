@@ -10,7 +10,7 @@ from typing import Any, List, Optional, Tuple
 
 import gradio as gr
 
-from everworld_omni.pipeline import EverWorldOmniPipeline, save_av_mp4
+from everworld_omni.pipeline import DEFAULT_REPOS, EverWorldOmniPipeline, save_av_mp4
 from everworld_omni.prompt_director import (
     LocalTransformersBackend,
     OpenAICompatibleBackend,
@@ -118,7 +118,7 @@ def build_app(
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-model", default="EverWorld/EverWorld-Omni-1.0")
+    ap.add_argument("--base-model", default=DEFAULT_REPOS["base"])
     ap.add_argument("--output-dir", type=Path, required=True, help="Directory for generated MP4 files")
     ap.add_argument("--base-components", default="MiniMaxAI/MiniMax-H3")
     ap.add_argument("--director-model", help="Optional prompt rewriting model")
