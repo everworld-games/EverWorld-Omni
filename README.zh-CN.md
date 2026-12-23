@@ -17,7 +17,7 @@
 |:---:|:---:|:---:|:---:|
 | 开放模型<br><sub>7 项共有视频指标</sub> | 开闭源综合<br><sub>13 项平均名次</sub> | 指标领先原版 H3<br><sub>均分高于 Ref2VA</sub> | 模型参数<br><sub>统一生成主干</sub> |
 
-**[项目主页](https://everworld.games/zh/omni/)　·　[模型权重](#weights)　·　[快速开始](#quickstart)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref)　·　[技术路线](#roadmap)　·　[样片](#showcase)　·　[English](README.md)**
+**[项目主页](https://everworld.games/zh/omni/)　·　[模型权重](#weights)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref)　·　[快速开始](#quickstart)　·　[技术路线](#roadmap)　·　[样片](#showcase)　·　[English](README.md)**
 
 <sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 权重已上线 Hugging Face。</sub>
 
@@ -29,10 +29,16 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/spark-dark.svg"><img src="pages/assets/readme/icons/spark.svg" width="28" height="28" align="absmiddle" alt=""></picture> 亮点
 
-- <img src="pages/assets/readme/icons/chip.svg" width="20" height="20" align="absmiddle" alt=""> **一个 33B Transformer 覆盖全部模式。** 文本、首帧、首尾帧与多模态参考都走同一个模型，无需额外 LoRA。
-- <img src="pages/assets/readme/icons/film.svg" width="20" height="20" align="absmiddle" alt=""> **画面与声音一次生成。** 24 fps 视频与 32 kHz 立体声，单次 4–15 秒，50 步 Euler 采样。
-- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **开放模型第一。** MultiRef-Compass B1–B3 开放模型 4 款中第 1、开闭源 8 款中第 3，并在 3 项指标（BC · SC · SCA）位列全场第一。
-- <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **超越专用模型。** 300 组同题对照，13 项指标中 9 项均分高于 MiniMax-H3 Ref2VA——画面技术质量 203 胜 97 负。
+<table>
+<tr>
+<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/chip.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>一个模型，四种输入</b><br><br>文本、首帧、首尾帧、多模态参考<br>全部走同一个 <b>33B</b> 主干<br><sub>无需在两个专用模型间切换，也不加载任何 LoRA</sub></td>
+<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/film.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>画面与声音，一次生成</b><br><br>24 fps 视频 + 32 kHz 立体声<br>对白、音效与配乐<b>同步产出</b><br><sub>单次 4–15 秒，50 步 Euler 采样，声画天然对齐</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/ranking.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>开放模型第一</b><br><br>MultiRef-Compass 开放榜 <b>第 1</b><br>开闭源综合 <b>第 3 / 8</b><br><sub>BC、SC、SCA 三项取得开闭源全场第一</sub></td>
+<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/layers.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>通用模型胜过专用模型</b><br><br>13 项指标 <b>9 项</b>超越 MiniMax-H3 Ref2VA<br>画面技术质量 <b>203 胜 97 负</b><br><sub>300 组同题对照，相同参考图与随机种子</sub></td>
+</tr>
+</table>
 
 
 
@@ -42,11 +48,11 @@
 
 50 步 Base 的 Diffusers 权重托管在 Hugging Face：[`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。文本编码器、分词器、处理器与两个 VAE 从 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 加载，Omni 只替换统一的生成主干。
 
-| 模型 | 参数 | 支持模式 | 状态 |
-|---|---|---|---|
-| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)** · 50 步 Base | 33B · 15 分片 · 61.73 GiB | T2VA · I2VA · FL2VA · REF2VA | 私有预览，权重已上线 |
-| EverWorld-Omni-1.0-Turbo · 6 步 | 33B | 同上 | 准备中 |
-| EverWorld-Prompt-8B · 提示词导演 | 8B | 四模式提示词扩写 | 准备中 |
+| 模型 | 参数 | 输入 → 输出 | 状态 |
+|:---|:---|:---|:---|
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已上线**<br><sub>私有预览，可直接推理</sub> |
+| **EverWorld-Omni-1.0-Turbo**<br><sub>6 步少步版 · 生成主干</sub> | 33B 稠密<br><sub>与 Base 同构</sub> | 同上四种模式<br>→ 相同规格，采样步数降至 6 步 | 蒸馏训练中<br><sub>权重尚未发布</sub> |
+| **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前改写可用任意兼容 VLM 替代</sub> |
 
 登录后可直接远程加载，也可下载到本地再离线运行。
 
@@ -60,46 +66,6 @@ python scripts/verify_weights.py "$OMNI_BASE"
 
 [SHA-256 清单](docs/SHA256SUMS)　·　[分片大小与模型包结构](docs/WEIGHTS.md)　·　[转换与推理说明](docs/TECHNICAL_NOTES.md)
 
-
-
-<a id="quickstart"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> 快速开始
-
-准备 Python 3.10+、Git、FFmpeg 和兼容的 CUDA 版 PyTorch，在 SDK 根目录执行。
-
-```bash
-# 1 · 安装 SDK
-python -m pip install -e ".[ui]"
-
-# 2 · 直接从 Hugging Face 生成 10 秒有声片段
-everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-
-# 3 · 或指向已下载的本地模型包
-export OMNI_BASE=/path/to/EverWorld-Omni-1.0
-export H3_COMPONENTS=/path/to/MiniMax-H3
-everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-```
-
-默认直接传入提示词。每次生成只选一种输入组合。输出时长按模型帧数规则对齐，10 秒请求对应 243 帧。
-
-| 模式 | 输入 | 在示例命令中添加 |
-|---|---|---|
-| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | 文本 | 无需额外参数 |
-| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | 首帧 | `--first-frame start.png` |
-| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
-| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
-
-准备参考生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写脚本。启动本地界面可使用下方命令。
-
-```bash
-python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --output-dir "$HOME/omni-outputs"
-```
 
 
 <a id="h3-comparison"></a>
@@ -168,6 +134,46 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 
 [查看 13 项分数与配对置信区间](docs/MULTIREF.md) · [下载 CSV](pages/data/multiref.csv)
 
+
+
+<a id="quickstart"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> 快速开始
+
+准备 Python 3.10+、Git、FFmpeg 和兼容的 CUDA 版 PyTorch，在 SDK 根目录执行。
+
+```bash
+# 1 · 安装 SDK
+python -m pip install -e ".[ui]"
+
+# 2 · 直接从 Hugging Face 生成 10 秒有声片段
+everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+
+# 3 · 或指向已下载的本地模型包
+export OMNI_BASE=/path/to/EverWorld-Omni-1.0
+export H3_COMPONENTS=/path/to/MiniMax-H3
+everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+```
+
+默认直接传入提示词。每次生成只选一种输入组合。输出时长按模型帧数规则对齐，10 秒请求对应 243 帧。
+
+| 模式 | 输入 | 在示例命令中添加 |
+|---|---|---|
+| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | 文本 | 无需额外参数 |
+| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | 首帧 | `--first-frame start.png` |
+| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
+| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
+
+准备参考生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写脚本。启动本地界面可使用下方命令。
+
+```bash
+python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
+  --output-dir "$HOME/omni-outputs"
+```
 
 
 <a id="roadmap"></a>
@@ -407,7 +413,7 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> 范围与许可
 
-本次预览提供 50 步 Base 的推理代码与权重。Turbo 与 Prompt-8B 仍在准备中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
+本次预览提供 50 步 Base 的推理代码与权重。Turbo 与 PE-1.0 仍在训练中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 

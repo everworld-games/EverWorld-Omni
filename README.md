@@ -17,7 +17,7 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 |:---:|:---:|:---:|:---:|
 | Open models<br><sub>7 shared video metrics</sub> | Overall<br><sub>Mean rank on 13 metrics</sub> | Metrics ahead of H3<br><sub>Higher mean than Ref2VA</sub> | Parameters<br><sub>One unified backbone</sub> |
 
-**[Project Page](https://everworld.games/en/omni/)　·　[Weights](#weights)　·　[Quickstart](#quickstart)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref)　·　[Roadmap](#roadmap)　·　[Showcase](#showcase)　·　[简体中文](README.zh-CN.md)**
+**[Project Page](https://everworld.games/en/omni/)　·　[Weights](#weights)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref)　·　[Quickstart](#quickstart)　·　[Roadmap](#roadmap)　·　[Showcase](#showcase)　·　[简体中文](README.zh-CN.md)**
 
 <sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base weights are live on Hugging Face.</sub>
 
@@ -29,10 +29,16 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/spark-dark.svg"><img src="pages/assets/readme/icons/spark.svg" width="28" height="28" align="absmiddle" alt=""></picture> Highlights
 
-- <img src="pages/assets/readme/icons/chip.svg" width="20" height="20" align="absmiddle" alt=""> **One 33B transformer for every mode.** Text, first frame, first + last frames and multimodal references all route to the same model. No task-specific LoRAs.
-- <img src="pages/assets/readme/icons/film.svg" width="20" height="20" align="absmiddle" alt=""> **Picture and sound in one pass.** 24 fps video with 32 kHz stereo sound, 4–15 seconds per request, 50 Euler steps.
-- <img src="pages/assets/readme/icons/ranking.svg" width="20" height="20" align="absmiddle" alt=""> **First among open models.** #1 of 4 open models and #3 of 8 overall on MultiRef-Compass B1–B3, and first place on 3 of 13 metrics (BC · SC · SCA).
-- <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **Ahead of the dedicated specialist.** Higher mean scores than MiniMax-H3 Ref2VA on 9 of 13 metrics across 300 matched pairs — 203 wins to 97 on video technical quality, 0 ties.
+<table>
+<tr>
+<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/chip.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>One model, four inputs</b><br><br>Text, first frame, keyframe pair, references<br>all route to one <b>33B</b> backbone<br><sub>No switching between specialist models, no task-specific LoRAs</sub></td>
+<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/film.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>Picture and sound in one pass</b><br><br>24 fps video + 32 kHz stereo<br>dialogue, effects and score <b>generated together</b><br><sub>4–15 seconds per request, 50 Euler steps, aligned by construction</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/ranking.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>First among open models</b><br><br>MultiRef-Compass open board <b>#1</b><br>overall <b>#3 of 8</b><br><sub>Best in class across open and closed models on BC, SC and SCA</sub></td>
+<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/layers.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>The generalist beats the specialist</b><br><br><b>9 of 13</b> metrics ahead of MiniMax-H3 Ref2VA<br>video quality <b>203 wins to 97</b><br><sub>300 matched pairs, same references and seed</sub></td>
+</tr>
+</table>
 
 
 
@@ -42,11 +48,11 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 
 The Diffusers weights for the 50-step Base live on Hugging Face at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0). The text encoder, tokenizer, processor and both VAEs load from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). Omni replaces only the unified generation backbone.
 
-| Model | Parameters | Modes | Status |
-|---|---|---|---|
-| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)** · 50-step Base | 33B · 15 shards · 61.73 GiB | T2VA · I2VA · FL2VA · REF2VA | Private preview, weights live |
-| EverWorld-Omni-1.0-Turbo · 6-step | 33B | Same four modes | In development |
-| EverWorld-Prompt-8B · prompt director | 8B | Prompt rewriting for all modes | In development |
+| Model | Parameters | Input → Output | Status |
+|:---|:---|:---|:---|
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · generation backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights live**<br><sub>Private preview, ready to run</sub> |
+| **EverWorld-Omni-1.0-Turbo**<br><sub>6-step few-step · generation backbone</sub> | 33B dense<br><sub>same architecture as Base</sub> | The same four modes<br>→ same output, sampling cut to 6 steps | Distillation in progress<br><sub>Weights not yet released</sub> |
+| **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>Any compatible VLM can rewrite prompts today</sub> |
 
 Sign in to load the model directly, or download it once and run offline.
 
@@ -60,46 +66,6 @@ python scripts/verify_weights.py "$OMNI_BASE"
 
 [SHA-256 manifest](docs/SHA256SUMS)　·　[Shard sizes and package layout](docs/WEIGHTS.md)　·　[Conversion and inference notes](docs/TECHNICAL_NOTES.md)
 
-
-
-<a id="quickstart"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> Quickstart
-
-Use Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. Run from the SDK root.
-
-```bash
-# 1 · Install the SDK
-python -m pip install -e ".[ui]"
-
-# 2 · Generate a 10-second clip with sound, straight from Hugging Face
-everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-
-# 3 · Or point at a local copy you already downloaded
-export OMNI_BASE=/path/to/EverWorld-Omni-1.0
-export H3_COMPONENTS=/path/to/MiniMax-H3
-everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-```
-
-The CLI uses your prompt as written. Pick one input combination per generation. A ten-second request aligns to 243 frames on the model's temporal grid.
-
-| Mode | Starting point | Add to the command |
-|---|---|---|
-| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | Text | No extra arguments |
-| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | First frame | `--first-frame start.png` |
-| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | First and last frames | `--first-frame start.png --last-frame end.png` |
-| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | Ordered references | `--ref image:cast.png --ref audio:voice.wav` |
-
-For REF2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md). To open the local interface, run the following command.
-
-```bash
-python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --output-dir "$HOME/omni-outputs"
-```
 
 
 <a id="h3-comparison"></a>
@@ -168,6 +134,46 @@ We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.o
 
 [All 13 scores and paired confidence intervals](docs/MULTIREF.md) · [Download CSV](pages/data/multiref.csv)
 
+
+
+<a id="quickstart"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> Quickstart
+
+Use Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. Run from the SDK root.
+
+```bash
+# 1 · Install the SDK
+python -m pip install -e ".[ui]"
+
+# 2 · Generate a 10-second clip with sound, straight from Hugging Face
+everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+
+# 3 · Or point at a local copy you already downloaded
+export OMNI_BASE=/path/to/EverWorld-Omni-1.0
+export H3_COMPONENTS=/path/to/MiniMax-H3
+everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+```
+
+The CLI uses your prompt as written. Pick one input combination per generation. A ten-second request aligns to 243 frames on the model's temporal grid.
+
+| Mode | Starting point | Add to the command |
+|---|---|---|
+| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | Text | No extra arguments |
+| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | First frame | `--first-frame start.png` |
+| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | First and last frames | `--first-frame start.png --last-frame end.png` |
+| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | Ordered references | `--ref image:cast.png --ref audio:voice.wav` |
+
+For REF2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md). To open the local interface, run the following command.
+
+```bash
+python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
+  --output-dir "$HOME/omni-outputs"
+```
 
 
 <a id="roadmap"></a>
@@ -407,7 +413,7 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> Scope and license
 
-This preview ships the inference SDK and the 50-step Base weights. Turbo and Prompt-8B are in development. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
+This preview ships the inference SDK and the 50-step Base weights. Turbo and PE-1.0 are still training. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 

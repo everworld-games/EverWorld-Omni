@@ -649,7 +649,7 @@ class OpenAICompatibleBackend:
 
 
 class LocalTransformersBackend:
-    """Local HuggingFace Transformers VLM backend (default: EverWorld-Prompt-8B / Qwen3-VL-8B-Instruct)."""
+    """Local HuggingFace Transformers VLM backend (EverWorld-Omni-PE-1.0 once released, or any compatible VLM)."""
 
     def __init__(
         self,
