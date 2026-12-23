@@ -17,12 +17,60 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 |:---:|:---:|:---:|:---:|
 | Open models<br><sub>7 shared video metrics</sub> | Overall<br><sub>Mean rank on 13 metrics</sub> | Metrics ahead of H3<br><sub>Higher mean than Ref2VA</sub> | Parameters<br><sub>One unified backbone</sub> |
 
-**[Project Page](https://everworld.games/en/omni/)　·　[Weights](#weights)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref)　·　[Quickstart](#quickstart)　·　[Roadmap](#roadmap)　·　[Showcase](#showcase)　·　[简体中文](README.zh-CN.md)**
+**[Project Page](https://everworld.games/en/omni/)　·　[News](#news)　·　[Weights](#weights)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref)　·　[Quickstart](#quickstart)　·　[Roadmap](#roadmap)　·　[Showcase](#showcase)　·　[简体中文](README.zh-CN.md)**
 
 <sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base weights are live on Hugging Face.</sub>
 
 
 </div>
+
+
+<a id="news"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/news-dark.svg"><img src="pages/assets/readme/icons/news.svg" width="28" height="28" align="absmiddle" alt=""></picture> News
+
+- **2026-12-23** · EverWorld-Omni-1.0 is open: the inference SDK and the 50-step Base weights are on [GitHub](https://github.com/everworld-games/EverWorld-Omni) and [Hugging Face](https://huggingface.co/EverWorld/EverWorld-Omni-1.0).
+- **2026-12-21** · The [EverWorld Omni 1.0 project page](https://everworld.games/en/omni/) goes live.
+- **2026-12-09** · EverWorld 1.0 (1.5B) is released, first overall and first in interaction among six models at or below 2B on [WBench Navi](https://everworld.games/en/#wbench).
+
+
+
+<a id="plan"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/plan-dark.svg"><img src="pages/assets/readme/icons/plan.svg" width="28" height="28" align="absmiddle" alt=""></picture> Open-source plan
+
+- EverWorld-Omni-1.0 (50-step Base)
+  - [x] Inference SDK and `everworld-omni` CLI
+  - [x] Diffusers weights on Hugging Face
+  - [x] Local Gradio interface
+  - [x] Weight verifier and native-to-Diffusers converter
+  - [x] MultiRef-Compass results with per-metric CSV
+- EverWorld-Omni-1.0-Turbo (6-step)
+  - [ ] Weights
+- EverWorld-Omni-PE-1.0 (prompt model)
+  - [ ] Weights
+
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [News](#news) · [Open-source plan](#plan) · [Abstract](#abstract) · [Highlights](#highlights)
+- [Models and weights](#weights) · [Architecture](#h3-comparison) · [Benchmarks](#multiref)
+- [Quickstart](#quickstart) · [Roadmap](#roadmap) · [Showcase](#showcase)
+- [Scope and license](#scope-and-license) · [Acknowledgements](#acknowledgements) · [Star history](#star-history)
+
+
+</details>
+
+
+<a id="abstract"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/abstract-dark.svg"><img src="pages/assets/readme/icons/abstract.svg" width="28" height="28" align="absmiddle" alt=""></picture> Abstract
+
+EverWorld-Omni-1.0 is an all-in-one open multimodal video foundation model. A single 33B transformer, fine-tuned from MiniMax-H3, covers text, first-frame, first-and-last-frame and multimodal-reference generation, producing 24 fps video with synchronized 32 kHz stereo sound in one pass. The original H3 release splits these tasks across two generators, FL2VA and Ref2VA. Omni serves all four with one set of weights.
+
+In our MultiRef-Compass B1–B3 multi-reference comparison, Omni ranks #1 among open models and #3 overall, with higher mean scores than MiniMax-H3 Ref2VA on 9 of 13 metrics across 300 matched pairs. It is the first scaling milestone of EverWorld, which aims to build an open real-time interactive world model.
+
 
 
 <a id="highlights"></a>
@@ -168,6 +216,47 @@ For REF2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md). To open the loc
 python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
   --output-dir "$HOME/omni-outputs"
 ```
+
+<details>
+<summary><b>All options</b></summary>
+
+**Command line `everworld-omni`**
+
+| Argument | Default | Description |
+|:---|:---|:---|
+| `--prompt` | required | Prompt in English or Chinese, or a prepared H3 prompt |
+| `--out` | required | Output MP4 path |
+| `--model-id` | `EverWorld/EverWorld-Omni-1.0` | Hugging Face repo id or local model directory |
+| `--base-components` | `MiniMaxAI/MiniMax-H3` | Repo or local directory for the shared encoders and VAEs |
+| `--variant` | `base` | Model variant; only the 50-step Base is published |
+| `--duration` | `10.0` | Target length in seconds, 4 to 15 |
+| `--height` · `--width` | model default | Output size in pixels |
+| `--first-frame` | — | First keyframe image for I2VA and FL2VA |
+| `--last-frame` | — | Last keyframe image for FL2VA |
+| `--ref` | — | Reference media, repeatable, in prompt order; prefix `image:` `video:` `av:` or `audio:`, otherwise the extension decides |
+| `--steps` | `50` | Sampling steps |
+| `--seed` | `42` | Random seed |
+| `--cpu-offload` | off | Diffusers model CPU offload for smaller GPUs |
+| `--save-prompt` | — | File for the prompt actually sent to the model |
+| `--director-model` | — | Opt in to prompt rewriting with a separately provided model |
+| `--director-backend` | `local` | `local` (Transformers) or `api` (OpenAI-compatible) |
+| `--director-api-base` | `$OPENAI_BASE_URL` | Endpoint for the `api` backend, `http://127.0.0.1:8000/v1` when unset |
+| `--director-api-key` | `$OPENAI_API_KEY` | Key for the `api` backend |
+| `--no-director` | off | Pass the prompt verbatim even when `--director-model` is set |
+
+**Local interface `app.py`**
+
+| Argument | Default | Description |
+|:---|:---|:---|
+| `--output-dir` | required | Directory for generated MP4 files |
+| `--base-model` | `EverWorld/EverWorld-Omni-1.0` | Model repo or local directory |
+| `--host` | `127.0.0.1` | Interface address |
+| `--port` | `7860` | Interface port |
+
+`--base-components`, `--director-model`, `--director-backend` and `--cpu-offload` behave as on the command line.
+
+
+</details>
 
 
 <a id="roadmap"></a>
@@ -409,6 +498,8 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 
 This preview ships the inference SDK and the 50-step Base weights. Turbo and PE-1.0 are still training. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
 
+> MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+
 ### Citation
 
 ```bibtex
@@ -421,6 +512,24 @@ This preview ships the inference SDK and the 50-step Base weights. Turbo and PE-
 }
 ```
 
-> MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+
+<a id="acknowledgements"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ack-dark.svg"><img src="pages/assets/readme/icons/ack.svg" width="28" height="28" align="absmiddle" alt=""></picture> Acknowledgements
+
+EverWorld-Omni-1.0 builds on these projects.
+
+- [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3): the base model, text encoder and both VAEs
+- [Diffusers](https://github.com/huggingface/diffusers): the modular inference pipeline
+- [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass): multi-reference benchmark and showcase inputs (CC BY 4.0)
+- [VABench](https://github.com/tanABCC/VABench): first-frame and text-to-video benchmark and showcase inputs (Apache 2.0)
+
+
+
+<a id="star-history"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/star-dark.svg"><img src="pages/assets/readme/icons/star.svg" width="28" height="28" align="absmiddle" alt=""></picture> Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=everworld-games/EverWorld-Omni&type=Date)](https://star-history.com/#everworld-games/EverWorld-Omni&Date)
 
 <div align="center"><sub><a href="https://everworld.games/en/omni/">everworld.games</a>　·　<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a>　·　<a href="#multiref">Benchmarks</a>　·　<a href="docs/TECHNICAL_NOTES.md">Technical notes</a>　·　<a href="docs/MULTIREF.md">Full MultiRef results</a></sub></div>

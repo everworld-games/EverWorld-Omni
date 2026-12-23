@@ -17,12 +17,60 @@
 |:---:|:---:|:---:|:---:|
 | 开放模型<br><sub>7 项共有视频指标</sub> | 开闭源综合<br><sub>13 项平均名次</sub> | 指标领先原版 H3<br><sub>均分高于 Ref2VA</sub> | 模型参数<br><sub>统一生成主干</sub> |
 
-**[项目主页](https://everworld.games/zh/omni/)　·　[模型权重](#weights)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref)　·　[快速开始](#quickstart)　·　[技术路线](#roadmap)　·　[样片](#showcase)　·　[English](README.md)**
+**[项目主页](https://everworld.games/zh/omni/)　·　[最新动态](#news)　·　[模型权重](#weights)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref)　·　[快速开始](#quickstart)　·　[技术路线](#roadmap)　·　[样片](#showcase)　·　[English](README.md)**
 
 <sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 权重已上线 Hugging Face。</sub>
 
 
 </div>
+
+
+<a id="news"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/news-dark.svg"><img src="pages/assets/readme/icons/news.svg" width="28" height="28" align="absmiddle" alt=""></picture> 最新动态
+
+- **2026-12-23** · EverWorld-Omni-1.0 开源：推理 SDK 与 50 步 Base 权重发布于 [GitHub](https://github.com/everworld-games/EverWorld-Omni) 与 [Hugging Face](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。
+- **2026-12-21** · [EverWorld Omni 1.0 项目主页](https://everworld.games/zh/omni/)上线。
+- **2026-12-09** · EverWorld 1.0（1.5B）发布，在 [WBench Navi](https://everworld.games/zh/#wbench) 六款 ≤2B 模型中综合与交互双第一。
+
+
+
+<a id="plan"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/plan-dark.svg"><img src="pages/assets/readme/icons/plan.svg" width="28" height="28" align="absmiddle" alt=""></picture> 开源计划
+
+- EverWorld-Omni-1.0（50 步 Base）
+  - [x] 推理 SDK 与 `everworld-omni` 命令行
+  - [x] Hugging Face 上的 Diffusers 权重
+  - [x] 本地 Gradio 界面
+  - [x] 权重校验与原生权重转换脚本
+  - [x] MultiRef-Compass 评测结果与逐项 CSV
+- EverWorld-Omni-1.0-Turbo（6 步）
+  - [ ] 权重
+- EverWorld-Omni-PE-1.0（提示词模型）
+  - [ ] 权重
+
+
+<details>
+<summary><b>目录</b></summary>
+
+- [最新动态](#news) · [开源计划](#plan) · [摘要](#abstract) · [亮点](#highlights)
+- [模型与权重](#weights) · [模型架构](#h3-comparison) · [评测榜单](#multiref)
+- [快速开始](#quickstart) · [技术路线](#roadmap) · [样片](#showcase)
+- [范围与许可](#scope-and-license) · [致谢](#acknowledgements) · [Star 趋势](#star-history)
+
+
+</details>
+
+
+<a id="abstract"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/abstract-dark.svg"><img src="pages/assets/readme/icons/abstract.svg" width="28" height="28" align="absmiddle" alt=""></picture> 摘要
+
+EverWorld-Omni-1.0 是 All-in-One 开源多模态视频生成基础模型。一个基于 MiniMax-H3 微调的 33B Transformer 覆盖文本、首帧、首尾帧与多模态参考四种生成方式，一次生成 24 fps 视频与同步的 32 kHz 立体声。原版 H3 把这些任务分给 FL2VA 与 Ref2VA 两个生成主干，Omni 用一套权重完成全部四种。
+
+在 MultiRef-Compass B1–B3 多参考生成对照中，Omni 位列开放模型第 1、开闭源综合第 3，并在 300 组同题对照中有 9 项指标均分高于 MiniMax-H3 Ref2VA。它是 EverWorld 规模扩展的第一个里程碑，EverWorld 的目标是打造开源的实时交互世界模型。
+
 
 
 <a id="highlights"></a>
@@ -168,6 +216,47 @@ everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
   --output-dir "$HOME/omni-outputs"
 ```
+
+<details>
+<summary><b>全部参数</b></summary>
+
+**命令行 `everworld-omni`**
+
+| 参数 | 默认值 | 说明 |
+|:---|:---|:---|
+| `--prompt` | 必填 | 中英文提示词，或已写好的 H3 提示词 |
+| `--out` | 必填 | 输出 MP4 路径 |
+| `--model-id` | `EverWorld/EverWorld-Omni-1.0` | Hugging Face 仓库名或本地模型目录 |
+| `--base-components` | `MiniMaxAI/MiniMax-H3` | 共享编码器与 VAE 的仓库或本地目录 |
+| `--variant` | `base` | 模型版本，目前只发布 50 步 Base |
+| `--duration` | `10.0` | 目标时长（秒），4 到 15 |
+| `--height` · `--width` | 模型默认 | 输出尺寸（像素） |
+| `--first-frame` | — | 首帧图片，用于 I2VA 与 FL2VA |
+| `--last-frame` | — | 尾帧图片，用于 FL2VA |
+| `--ref` | — | 参考素材，可重复，按提示词中的顺序传入；加前缀 `image:` `video:` `av:` 或 `audio:`，否则按扩展名判断 |
+| `--steps` | `50` | 采样步数 |
+| `--seed` | `42` | 随机种子 |
+| `--cpu-offload` | 关闭 | 启用 Diffusers 模型 CPU offload，适合显存较小的显卡 |
+| `--save-prompt` | — | 保存实际送入模型的提示词 |
+| `--director-model` | — | 启用提示词改写，需另行提供改写模型 |
+| `--director-backend` | `local` | `local`（Transformers）或 `api`（OpenAI 兼容接口） |
+| `--director-api-base` | `$OPENAI_BASE_URL` | `api` 后端的地址，未设置时为 `http://127.0.0.1:8000/v1` |
+| `--director-api-key` | `$OPENAI_API_KEY` | `api` 后端的密钥 |
+| `--no-director` | 关闭 | 即使设置了 `--director-model` 也原样传入提示词 |
+
+**本地界面 `app.py`**
+
+| 参数 | 默认值 | 说明 |
+|:---|:---|:---|
+| `--output-dir` | 必填 | 生成视频的保存目录 |
+| `--base-model` | `EverWorld/EverWorld-Omni-1.0` | 模型仓库或本地目录 |
+| `--host` | `127.0.0.1` | 界面监听地址 |
+| `--port` | `7860` | 界面端口 |
+
+`--base-components`、`--director-model`、`--director-backend` 与 `--cpu-offload` 的含义与命令行相同。
+
+
+</details>
 
 
 <a id="roadmap"></a>
@@ -409,6 +498,8 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 本次预览提供 50 步 Base 的推理代码与权重。Turbo 与 PE-1.0 仍在训练中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
 
+> MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+
 ### 引用
 
 ```bibtex
@@ -421,6 +512,24 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 }
 ```
 
-> MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+
+<a id="acknowledgements"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ack-dark.svg"><img src="pages/assets/readme/icons/ack.svg" width="28" height="28" align="absmiddle" alt=""></picture> 致谢
+
+EverWorld-Omni-1.0 建立在以下项目之上。
+
+- [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)：基座模型、文本编码器与两个 VAE
+- [Diffusers](https://github.com/huggingface/diffusers)：模块化推理管线
+- [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass)：多参考生成评测与样片输入（CC BY 4.0）
+- [VABench](https://github.com/tanABCC/VABench)：首帧与文生视频评测及样片输入（Apache 2.0）
+
+
+
+<a id="star-history"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/star-dark.svg"><img src="pages/assets/readme/icons/star.svg" width="28" height="28" align="absmiddle" alt=""></picture> Star 趋势
+
+[![Star History Chart](https://api.star-history.com/svg?repos=everworld-games/EverWorld-Omni&type=Date)](https://star-history.com/#everworld-games/EverWorld-Omni&Date)
 
 <div align="center"><sub><a href="https://everworld.games/zh/omni/">everworld.games</a>　·　<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a>　·　<a href="#multiref">评测榜单</a>　·　<a href="docs/TECHNICAL_NOTES.md">技术说明</a>　·　<a href="docs/MULTIREF.md">完整 MultiRef 结果</a></sub></div>
