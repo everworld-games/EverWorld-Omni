@@ -7,22 +7,20 @@
 
 <br>
 
-<a href="#scope-and-license"><img src="https://img.shields.io/badge/status-Private%20preview-92e5cf?labelColor=0a1620&style=flat-square" alt="Status: private preview"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SDK%20license-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square" alt="SDK license: Apache-2.0"></a> <a href="docs/WEIGHTS.md"><img src="https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square" alt="Transformer: 33B"></a> <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a> <a href="pyproject.toml"><img src="https://img.shields.io/badge/PyTorch-2.5%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.5+"></a>
+**Advancing open video generation. Building towards real-time interactive worlds.**
 
-Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together — and ranks **#1 among open models, #3 overall** on MultiRef-Compass.
-Our goal is to build the world’s most capable open model for multimodal video generation, so anyone can create a world and interact with it in real time.
+Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together. Our goal is to build the world’s most capable open model for multimodal video generation, so anyone can create a world and interact with it in real time.
 
-| **#1 / 4** | **#3 / 8** | **9 / 13** | **3 × #1** |
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-EverWorld--Omni--1.0-ffd21e?labelColor=0a1620&style=flat-square)](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) [![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20license-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square)](LICENSE) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square)](docs/WEIGHTS.md) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white)](#quickstart) [![PyTorch 2.5+](https://img.shields.io/badge/PyTorch-2.5%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
+
+| **#1** | **#3** | **9 / 13** | **33B** |
 |:---:|:---:|:---:|:---:|
-| Open models<br><sub>7 shared video metrics</sub> | Overall<br><sub>Mean rank on 13 metrics</sub> | Ahead of MiniMax-H3<br><sub>Higher mean scores than Ref2VA</sub> | First across the field<br><sub>BC · SC · SCA</sub> |
+| Open models<br><sub>7 shared video metrics</sub> | Overall<br><sub>Mean rank on 13 metrics</sub> | Metrics ahead of H3<br><sub>Higher mean than Ref2VA</sub> | Parameters<br><sub>One unified backbone</sub> |
 
-</div>
+**[Project Page](https://everworld.games/en/omni/)　·　[Weights](#weights)　·　[Quickstart](#quickstart)　·　[Showcase](#showcase)　·　[Benchmarks](#multiref)　·　[Architecture](#h3-comparison)　·　[Roadmap](#roadmap)　·　[简体中文](README.zh-CN.md)**
 
-<div align="center">
+<sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base weights are live on Hugging Face.</sub>
 
-**[Project Page](https://everworld.games/en/omni/)　·　[Samples](#compare)　·　[Benchmarks](#multiref)　·　[Architecture](#h3-comparison)　·　[Roadmap](#roadmap)　·　[Quickstart](#quickstart)　·　[Weights](docs/WEIGHTS.md)　·　[简体中文](README.zh-CN.md)**
-
-<sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base is in private preview on Hugging Face (<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">EverWorld/EverWorld-Omni-1.0</a>).</sub>
 
 </div>
 
@@ -37,28 +35,107 @@ Our goal is to build the world’s most capable open model for multimodal video 
 - <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **Ahead of the dedicated specialist.** Higher mean scores than MiniMax-H3 Ref2VA on 9 of 13 metrics across 300 matched pairs — 203 wins to 97 on video technical quality, 0 ties.
 
 
-<a id="compare"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> Samples
+<a id="weights"></a>
 
-Each pair starts with the same three images, original prompt and seed. Each model uses its own prompt rewrite, so these examples compare the full pipelines. Omni is on the left and original H3 Ref2VA on the right. Select a preview to open the full comparison. The MP4 plays Omni’s audio by default. Select the second track in a compatible player to hear H3.
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> Models and weights
 
-**Jump to**　[01 Velvet on stage](#clip-01)　·　[02 Lacing up for rehearsal](#clip-02)　·　[03 Underwater shutter](#clip-03)
+The Diffusers weights for the 50-step Base live on Hugging Face at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0). The text encoder, tokenizer, processor and both VAEs load from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). Omni replaces only the unified generation backbone.
+
+| Model | Parameters | Modes | Status |
+|---|---|---|---|
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)** · 50-step Base | 33B · 15 shards · 61.73 GiB | T2VA · I2VA · FL2VA · REF2VA | Private preview, weights live |
+| EverWorld-Omni-1.0-Turbo · 6-step | 33B | Same four modes | In development |
+| EverWorld-Prompt-8B · prompt director | 8B | Prompt rewriting for all modes | In development |
+
+Sign in to load the model directly, or download it once and run offline.
+
+```bash
+hf auth login
+hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
+python scripts/verify_weights.py "$OMNI_BASE"
+```
+
+| Check | Command | What it does |
+|---|---|---|
+| Quick | `python scripts/verify_weights.py "$OMNI_BASE"` | Configuration, routing, names, headers, precision, byte counts and manifest coverage |
+| Full | `python scripts/verify_weights.py "$OMNI_BASE" --sha256` | Reads all 66,280,504,248 bytes and compares every shard against its checksum |
+
+[SHA-256 manifest](docs/SHA256SUMS)　·　[Shard sizes and package layout](docs/WEIGHTS.md)　·　[Conversion and inference notes](docs/TECHNICAL_NOTES.md)
 
 
-<a id="clip-01"></a>
 
-### 01　Velvet on stage
+<a id="quickstart"></a>
 
-> Prompt excerpt · @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> Quickstart
 
-[![Velvet on stage · Omni / H3 · @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
+Use Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. Run from the SDK root.
+
+```bash
+# 1 · Install the SDK
+python -m pip install -e ".[ui]"
+
+# 2 · Generate a 10-second clip with sound, straight from Hugging Face
+everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+
+# 3 · Or point at a local copy you already downloaded
+export OMNI_BASE=/path/to/EverWorld-Omni-1.0
+export H3_COMPONENTS=/path/to/MiniMax-H3
+everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+```
+
+The CLI uses your prompt as written. Pick one input combination per generation. A ten-second request aligns to 243 frames on the model's temporal grid.
+
+| Mode | Starting point | Add to the command |
+|---|---|---|
+| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | Text | No extra arguments |
+| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | First frame | `--first-frame start.png` |
+| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | First and last frames | `--first-frame start.png --last-frame end.png` |
+| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | Ordered references | `--ref image:cast.png --ref audio:voice.wav` |
+
+For REF2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md). To open the local interface, run the following command.
+
+```bash
+python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
+  --output-dir "$HOME/omni-outputs"
+```
+
+
+<a id="showcase"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> Showcase
+
+Eight matched comparisons across multi-reference, first-frame and text-only inputs. Each pair starts from the same inputs, original prompt and seed, then each model rewrites the prompt, so the comparison covers both full pipelines. **EverWorld-Omni-1.0** is on the left and original **MiniMax-H3** on the right. Clip scores are out of 5. [Play all 14 full comparisons on the project page](https://everworld.games/en/omni/#showcase)
+
+
+
+### Ref2VA　Multi-reference
+
+MultiRef-Compass · Four of 300 cases. Omni leads H3 Ref2VA on 9 of 13 metrics.
+
+
+#### Velvet on stage　·　Character identity
+
+**A new costume for the same character**
+
+[![Velvet on stage · Omni / MiniMax-H3 · A new costume for the same character](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
 
 **[▶ Watch the full comparison · 10s](pages/assets/comparison/velvet.mp4)**　·　[View matched stills](pages/assets/comparison/velvet.jpg)
 
-Compare the costumes. The cat wears dark velvet in Omni. In H3 it keeps the mushroom hat and green cape.
 
-The prompt requests a new outfit. Omni’s rewrite keeps the cat’s face and changes the clothes. H3’s rewrite calls for the original mushroom hat and green cape.
+Omni swaps the mushroom hat and green cape for dark velvet. The kitten keeps its orange and white markings as it turns from profile to close-up.
+
+> Prompt summary · @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat
+
+Pause at the scroll reveal. Omni matches the hat to the velvet coat, while H3 keeps the mushroom hat from the references.
+
+Watch　`4.00 s` Profile　·　`9.08 s` Scroll reveal
+
+This clip　**Visual instruction following**　Omni **5.00**　·　MiniMax-H3 2.67
 
 <details>
 <summary>Full original prompt</summary>
@@ -68,19 +145,24 @@ The prompt requests a new outfit. Omni’s rewrite keeps the cat’s face and ch
 </details>
 
 
-<a id="clip-02"></a>
+#### Rehearsal　·　Instruction following
 
-### 02　Lacing up for rehearsal
+**Precise direction for each character**
 
-> Prompt excerpt · @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.
-
-[![Lacing up for rehearsal · Omni / H3 · @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
+[![Rehearsal · Omni / MiniMax-H3 · Precise direction for each character](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
 
 **[▶ Watch the full comparison · 10s](pages/assets/comparison/laces.mp4)**　·　[View matched stills](pages/assets/comparison/laces.jpg)
 
-Look at the woman kneeling by the shoe. She wears the requested mint jacket and white pants in Omni. In H3 she keeps the black outfit from the reference.
 
-Both rewrites assign the adjustment to the woman in image 2. Omni changes her clothes and keeps her patterned scarf. H3 explicitly retains her original black outfit.
+Omni gives the woman in image 2 the requested mint jacket and white pants, keeps her patterned scarf and has her kneel to tie the other dancer’s shoe.
+
+> Prompt summary · @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.
+
+At four seconds, the woman in H3 still wears black. In Omni, the close-up then follows her hands as she adjusts the heel and tightens the yellow laces.
+
+Watch　`4.04 s` Outfit　·　`4.68 s` Heel　·　`8.88 s` Laces
+
+This clip　**Visual instruction following**　Omni **4.10**　·　MiniMax-H3 2.60
 
 <details>
 <summary>Full original prompt</summary>
@@ -90,19 +172,24 @@ Both rewrites assign the adjustment to the woman in image 2. Omni changes her cl
 </details>
 
 
-<a id="clip-03"></a>
+#### Underwater shutter　·　Reference fidelity
 
-### 03　Underwater shutter
+**Fine details survive the close-up**
 
-> Prompt excerpt · @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2
-
-[![Underwater shutter · Omni / H3 · @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+[![Underwater shutter · Omni / MiniMax-H3 · Fine details survive the close-up](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
 
 **[▶ Watch the full comparison · 10s](pages/assets/comparison/reef.mp4)**　·　[View matched stills](pages/assets/comparison/reef.jpg)
 
-Compare the camera operator’s outfit. Omni keeps both from image 1. H3 shows round ears and omits both accessories.
 
-The prompt calls for a purple vest and rounded boots. Omni’s rewrite also names the hat and scarf. H3’s rewrite emphasizes cheeks and round ears.
+Omni brings the character, camera and reef together from three images. Even as the camera covers the character’s face, the ear flaps and green scarf remain visible.
+
+> Prompt summary · @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2
+
+Compare the close-up with image 1. Omni retains the hat and scarf. H3 reveals round ears and drops both accessories.
+
+Watch　`2.50 s` Wide shot　·　`7.33 s` Close-up
+
+This clip　**Detail preservation**　Omni **5.00**　·　MiniMax-H3 4.00
 
 <details>
 <summary>Full original prompt</summary>
@@ -112,61 +199,198 @@ The prompt calls for a purple vest and rounded boots. Omni’s rewrite also name
 </details>
 
 
-Images and prompts from [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef-Compass) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Images are scaled to fit. The comparisons show excerpts with Chinese translations.
+#### Hologram　·　Gesture response
+
+**A gesture brings the display to life**
+
+![Hologram · Omni / MiniMax-H3 · A gesture brings the display to life](pages/assets/comparison/orbit.webp)
+
+**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
+
+
+Both astronauts raise a hand. Eight seconds in, a cyan hologram lights up beside the fingertips in Omni. In H3, the hand moves through empty air.
+
+> Prompt summary · The astronaut reacts to new data, pauses, makes a small hand gesture to adjust a holographic interface, then turns and holds still.
+
+Compare the two moments. None of the three references shows a display. The instruction to adjust it comes in the final sentence.
+
+Watch　`7.62 s` The gesture　·　`8.75 s` Display on
+
+This clip　**Visual instruction following**　Omni **5.00**　·　MiniMax-H3 2.67
+
+<details>
+<summary>Full original prompt</summary>
+
+<p lang="en">@Image1, @Image2, and @Image3 show the same person. In a polished sci-fi animation style, @Image1&#39;s @Image1 begins with a neutral gaze. A pulsing sci-fi synth music track supports the setting. @Image2&#39;s @Image1 slowly tilts the head, scanning the horizon with focused intensity. Upon checking a display, @Image3&#39;s @Image1 shows a warm, wide smile. Suddenly, the expression shifts to surprise as if reacting to a new data readout. @Image1&#39;s @Image1 maintains an alert posture while glancing across the space ahead. During the remaining seconds, @Image2&#39;s @Image1 adds a measured pause, a small hand gesture to adjust a holographic interface, a controlled body turn, and a final steady pose, letting the action unfold clearly across the full ten-second duration.</p>
+
+</details>
+
+
+
+### I2VA　Image to video
+
+VABench · One starting image. Compare motion, camera and sound.
+
+
+#### Kiln fire　·　Camera and sound
+
+**A slow pullback reveals the potter’s workshop**
+
+![Kiln fire · Omni / MiniMax-H3 · A slow pullback reveals the potter’s workshop](pages/assets/comparison/kiln.webp)
+
+**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
+
+
+Omni pulls back from the fire to reveal the pots on the shelf, then the window mentioned in the prompt. The crackle softens as the camera retreats. H3 pushes in until the flames and brickwork fill the frame.
+
+> Prompt summary · A fire crackles in an old pottery workshop. Ceramics occasionally clink and a breeze comes in through the window.
+
+Look to the right as the window comes into view. Compare the crackle with the first two seconds, when the camera is closest to the fire.
+
+Watch　`0.35 s` Near the fire　·　`7.65 s` By the window
+
+This clip　**Visual QA score**　Omni **1.00**　·　MiniMax-H3 0.80
+
+<details>
+<summary>Full original prompt</summary>
+
+<p lang="en">In an ancient pottery workshop, the furnace fire crackles softly, occasionally punctuated by the clear clink of ceramics touching. The indoor soundscape is filled with warm reverberations, as the sound of flames bounces off the brick walls, creating a calm and focused atmosphere. Faintly audible in the background, the whisper of wind comes through the window, enhancing the sense of quiet within.</p>
+
+</details>
+
+
+#### Empty court　·　Sound layering
+
+**The bounce recedes with the ball**
+
+![Empty court · Omni / MiniMax-H3 · The bounce recedes with the ball](pages/assets/comparison/court.webp)
+
+**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
+
+
+The first impact sounds close. As the ball crosses the court, the last two bounces fade into the room in Omni. In H3, the final impact still rings out.
+
+> Prompt summary · A basketball bounces on a hardwood floor. Short, crisp impacts echo across the empty gym and gradually fade.
+
+Listen from the first bounce to the last. We compared RMS levels within each track using 0.49-second windows centered at 2.60 and 8.92 seconds. A larger drop means a quieter final bounce.
+
+Listen　`2.05 s` play each original track
+
+This clip　**First-to-last level drop · dB**　Omni **27.9**　·　MiniMax-H3 4.8
+
+<details>
+<summary>Full original prompt</summary>
+
+<p lang="en">In an indoor basketball court with a wooden floor, a basketball bounces lightly, producing crisp impact sounds. The rubber surface of the basketball collides with the hard wooden floor, creating short and powerful sounds accompanied by slight echoes. The rhythm of the bouncing ball is strong, and the sound spreads across the empty space, gradually fading away. Pay attention to the positioning of the sound source and the details of the reflected sound, ensuring that the sound propagation matches the spatial characteristics of the court.</p>
+
+</details>
+
+
+
+### T2VA　Text to video
+
+VABench · Text only, with a shared seed and 50 sampling steps.
+
+
+#### Storm front　·　Sense of scale
+
+**A lone figure gives the storm its scale**
+
+![Storm front · Omni / MiniMax-H3 · A lone figure gives the storm its scale](pages/assets/comparison/storm.webp)
+
+**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
+
+
+Omni keeps the figure low on the left and reveals two funnels at different depths across the plain. At the same moment, the forest below fills most of the H3 frame. Only the base of the storm is visible.
+
+> Prompt summary · A person on a cliff watches in awe as a massive tornado rips across the distant plains.
+
+Compare the sky above the horizon at 2.6 seconds. By 9.3 seconds both shots are wide. Notice how the tree on the right frames the storm in Omni.
+
+Watch　`2.62 s` The reveal　·　`9.30 s` Wide view
+
+<details>
+<summary>Full original prompt</summary>
+
+<p lang="en">A person stands at the edge of a cliff, watching a massive and powerful tornado tearing across the plains in the distance. His/her expression is not one of fear, but of profound and chilling awe.</p>
+
+</details>
+
+
+#### Whales overhead　·　Sound design
+
+**A whale call rises above the score**
+
+![Whales overhead · Omni / MiniMax-H3 · A whale call rises above the score](pages/assets/comparison/whales.webp)
+
+**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
+
+
+As one whale passes overhead, a second emerges between the towers. In Omni, a distinct call climbs above the rumble and falls away. In H3, the low call blends into the strings.
+
+> Prompt summary · Whales weave through clouds over a city. Their low songs echo between towers, punctuated by the scrape of fins against antennas.
+
+Play from 4.50 seconds on each track. Listen for the rising and falling pitch just as the whale crosses the skyline.
+
+Listen　`4.50 s` play each original track
+
+<details>
+<summary>Full original prompt</summary>
+
+<p lang="en">Gigantic whales weave through the clouds above the city, their deep, melodious songs echoing through the urban canyons. Occasionally, their fins graze the antennas of skyscrapers, producing a loud metallic scraping sound.</p>
+
+</details>
+
+
+
+References and prompts from [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [VABench](https://github.com/tanABCC/VABench) under Apache 2.0. Images and first frames are scaled to fit. Prompts are excerpted, summarized and translated. Kiln fire and Empty court come from a 20-case evaluation with different encoding pipelines. The text-only pairs share the English prompt, text embeddings and seed. The observations apply to the clips shown here.
+
+
 
 
 <a id="multiref"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> Benchmarks
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> Competing with the world's leading video models
 
-**MultiRef-Compass B1–B3 · multi-reference generation.** Ranks are recomputed from the published scores and our local runs.
-
-### Overall leaderboard
-
-**First among open models, third overall.** Only Seedance 2.0 and Gemini-Omni rank higher. Across 13 metrics, Omni ranks ahead of Kling 3.0, HappyHouse 1.1, MiniMax-H3, Wan 2.7 and Vidu Q3-Mix.
+**First among open models and third overall in our MultiRef-Compass comparison.** Only Seedance 2.0 and Gemini-Omni rank higher. Across 13 metrics, Omni ranks ahead of Kling 3.0, HappyHouse 1.1, MiniMax-H3, Wan 2.7 and Vidu Q3-Mix.
 
 ![Overall · Mean rank across 13 metrics, lower is better](pages/assets/feature/overall-en.png)
 
-Using the two-decimal values above, the gap between Omni (3.69) and second-place Gemini-Omni (3.62) is **0.07** in mean rank. That difference alone tells us neither the size of a quality gap nor its statistical significance.
+Omni completed **300/300** generations. Using the two-decimal values above, the gap between Omni (3.69) and second-place Gemini-Omni (3.62) is **0.07** in mean rank. That difference alone tells us neither the size of a quality gap nor its statistical significance.
 
-### Open models
+### First among open models
 
 Across the seven video metrics shared by all four open models, **Omni leads with a mean rank of 1.43**, followed by MiniMax-H3 Ref2VA, SkyReels-V3 and Wan2.1-VACE.
 
 ![Open models · Mean rank across 7 shared video metrics, lower is better](pages/assets/feature/open-en.png)
 
-### Omni vs MiniMax-H3 Ref2VA
+### Beyond MiniMax-H3 · Ahead on 9 of 13 metrics
 
-**Ahead on 9 of 13 metrics across 300 matched pairs.** Omni scores higher on video technical quality (VTQ) in **203** pairs, H3 Ref2VA in 97, with 0 ties. The two models rank #3 and #6 overall. Paired 95% confidence intervals for the gains in video technical quality and sound source correctness were above zero.
+Across 300 matched pairs, **Omni scored higher on video technical quality (VTQ) in 203 cases**. Original H3 Ref2VA scored higher in 97, with 0 ties. The two models ranked #3 and #6 overall, respectively. The paired 95% confidence intervals for gains in video technical quality and sound source correctness were above zero.
 
-**Best in class on 3 of 13 metrics:** character binding (BC) **4.9300**, sound source correctness (SC) **4.9798** and speech content accuracy (SCA) **4.8861**.
+| Character binding (BC) | Sound source correctness (SC) | Speech content accuracy (SCA) |
+|---|---|---|
+| **4.9300** · Does the right character perform the action? | **4.9798** · Does the sound come from the right source? | **4.8861** · Do the spoken words match the script? |
 
-| Model | Overall | Video quality | Entity fidelity | Binding (BC) | Sound source (SC) | Speech accuracy (SCA) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Seedance 2.0 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
-| **EverWorld-Omni-1.0** | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
-| MiniMax-H3 Ref | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
-
-*Bold marks the highest score in each column.*
+| Model | Cases | Overall | Video quality | Entity fidelity | Binding | Sound source | Speech accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
+| **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
 Seedance 2.0 leads these three models in video quality and entity fidelity. Omni scores higher on 5 metrics than the published Seedance 2.0 results.
 
-<details>
-<summary><b>How we ranked the models</b></summary>
-<br>
-
-We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.org/html/2607.14189v1) with local results for Omni and H3. We ranked every available score per metric and averaged the 13 ranks for complete entries. Two video-only models lack audio scores. We reranked the four open models on their shared metrics. Both comparisons include this preview. Sample counts and review procedures vary, so the results apply only to the multi-reference comparisons shown here.
-
-</details>
+**How we ranked the models**　We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.org/html/2607.14189v1) with local results for Omni and H3. We ranked every available score per metric and averaged the 13 ranks for complete entries. Two video-only models lack audio scores. We reranked the four open models on their shared metrics. Both comparisons include this preview. Sample counts and review procedures vary, so the results apply only to the multi-reference comparisons shown here.
 
 [All 13 scores and paired confidence intervals](docs/MULTIREF.md) · [Download CSV](pages/data/multiref.csv)
 
 
+
 <a id="h3-comparison"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> Architecture
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> True Omni architecture · One generalist, four modes
 
-**One generalist, four modes — and it outperforms the specialist.** Original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) uses FL2VA for text, first-frame and first-to-last-frame generation, then switches to Ref2VA for multimodal references. Omni covers all four modes with one model and ranks ahead of the dedicated Ref2VA model on multi-reference generation.
+**A single 33B generator can outperform a specialist.** Original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) uses FL2VA for text, first-frame and first-to-last-frame generation, then switches to Ref2VA for multimodal references. Omni covers all four modes with one model and ranks ahead of the dedicated Ref2VA model on multi-reference generation.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/arch-en.svg">
@@ -183,114 +407,46 @@ We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.o
 
 *Generator counts cover the distinct Transformer checkpoints needed for all four modes. We count LoRAs separately and exclude text encoders and VAEs.*
 
-Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares one eight-step LoRA across both generators. HyperFlow H3 Flash is a separate compressed release. We show its INT8 version, which supports image, video and audio references. Pika and HyperFlow appear in the architecture comparison only; comparable B1–B3 results were unavailable. [VA20 I2VA evaluation](docs/REGRESSION.md)
+Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares one eight-step LoRA across both generators. HyperFlow H3 Flash is a separate compressed release. We show its INT8 version, which supports image, video and audio references. We include Pika and HyperFlow in the architecture comparison only. Comparable B1–B3 results were unavailable. [VA20 I2VA evaluation](docs/REGRESSION.md)
+
 
 
 <a id="roadmap"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/route-dark.svg"><img src="pages/assets/readme/icons/route.svg" width="28" height="28" align="absmiddle" alt=""></picture> Roadmap
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/route-dark.svg"><img src="pages/assets/readme/icons/route.svg" width="28" height="28" align="absmiddle" alt=""></picture> From 1.5B to 33B · The road to real-time interaction
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/roadmap-en.svg">
-  <img src="pages/assets/readme/roadmap-en.svg" alt="EverWorld roadmap: Prototype (Oct–Nov 2026), EverWorld 1.0 (Dec 9, 2026), EverWorld-Omni-1.0 (now); next Omni-1.5 offline multimodal generation, Omni-2.0 control and memory, Omni-3.0 real-time generation; beyond: agentic video generation (Compose, Evolve)" width="900">
+  <img src="pages/assets/readme/roadmap-en.svg" alt="EverWorld roadmap: Prototype, EverWorld 1.0 and EverWorld-Omni-1.0, then Omni-1.5 offline generation, Omni-2.0 control and memory, Omni-3.0 real-time generation and agentic video generation" width="900">
 </picture>
 
 [**EverWorld**](https://everworld.games/en/) aims to build a world-leading open real-time world model so anyone can create a virtual world, step inside and interact with it.
 
-**EverWorld 1.0 (1.5B) ranked first in its parameter class.** Across [158 WBench Navi tasks](https://everworld.games/en/#wbench), it placed **first overall (75.2) and first in interaction (86.2)** among six models at or below 2B in our comparison. Starting with Wan2.1-1.3B, we gave players control of the camera; the model draws on previously seen parts of the scene to generate new views, validating interactive control and spatial memory at 1.5B. Navigation tests control and scene consistency; long-term memory requires separate evaluation.
+| Stage | Progress |
+|---|---|
+| **Oct–Nov 2026 · Prototype** | Starting with Wan2.1-1.3B, we added camera control, geometry and spatial memory so the model can draw on earlier views as it explores. |
+| **Dec 9, 2026 · EverWorld 1.0** | Across [158 WBench Navi tasks](https://everworld.games/en/#wbench), the 1.5B model placed **first overall (75.2) and first in interaction (86.2)** among six models at or below 2B. Navigation tests control and scene consistency. Long-term memory requires separate evaluation. |
+| **Now · EverWorld-Omni-1.0** | From 1.5B to 33B, our first scaling milestone. The 50-step Base generates 24 fps video with 32 kHz stereo sound. |
 
-**The next challenge is generation quality.** When players choose the viewpoint, the world has to hold up from every angle. Motion must feel plausible, characters have to remain recognizable across views, and sound must follow the action. We started EverWorld-Omni to build a state-of-the-art open multimodal video foundation model.
+**The next challenge is generation quality.** When players choose the viewpoint, the world has to hold up from every angle. Motion must feel plausible, characters have to remain recognizable across views, and sound must follow the action.
 
-**EverWorld-Omni-1.0 is our first scaling milestone — the foundation the versions ahead build on.** The 50-step Base generates complete clips with 24 fps video and 32 kHz stereo sound. It ranks **#1 among open models and #3 overall** in our MultiRef-Compass comparison, ahead of MiniMax-H3, Kling 3.0 and Wan 2.7. Next, **Omni-1.5** raises offline multimodal generation: larger sets of more complex multimodal references, longer clips (e.g. 45 s) and stronger physics simulation. **Omni-2.0** brings the control and memory architecture from 1.0 to Omni for interactive controlled generation, measured on action response, consistency across viewpoints and persistence over long sessions. **Omni-3.0** takes generation into real time. Beyond that lies agentic video generation, where Compose and Evolve let agents with memory and goals shape the scene.
+| What comes next | Goal |
+|---|---|
+| **Omni-1.5** · Offline multimodal generation | Larger sets of more complex multimodal references, stronger physics simulation and longer clips, for example 45 seconds. |
+| **Omni-2.0** · Control and memory | Bring the control and memory architecture from EverWorld 1.0 to Omni. Measure action response, consistency across viewpoints and whether world state persists over long sessions. |
+| **Omni-3.0** · Real-time generation | Combine streaming generation with few-step inference to shorten the time between a player's action and the response on screen. |
+| **Beyond** · Agentic video generation | Compose orchestrates space and scene rules. In Evolve, agents with memory and goals act on their own and keep the world changing. |
 
 [![EverWorld roadmap for Play, Compose and Evolve](pages/assets/everworld-series.webp)](https://everworld.games/en/guide/)
 
 
-<a id="overview"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/chip-dark.svg"><img src="pages/assets/readme/icons/chip.svg" width="28" height="28" align="absmiddle" alt=""></picture> Specifications
-
-| | Component | Specification |
-|:---:|:---|:---|
-| <img src="pages/assets/readme/icons/t-chip.svg" width="22" height="22" align="absmiddle" alt=""> | **Transformer** | One unified model · 33,122,992,896 parameters in 15 shards (61.73 GiB) |
-| <img src="pages/assets/readme/icons/t-layers.svg" width="22" height="22" align="absmiddle" alt=""> | **Modes** | T2VA · I2VA · FL2VA · REF2VA |
-| <img src="pages/assets/readme/icons/t-play.svg" width="22" height="22" align="absmiddle" alt=""> | **Output** | 24 fps video · 32 kHz stereo sound · 4–15 s per request |
-| <img src="pages/assets/readme/icons/t-clock.svg" width="22" height="22" align="absmiddle" alt=""> | **Sampling** | 50 Euler steps · video and audio shifts of 12 and 3 |
-| <img src="pages/assets/readme/icons/t-file.svg" width="22" height="22" align="absmiddle" alt=""> | **Format** | Diffusers · 638 tensors in BF16 and FP32 |
-| <img src="pages/assets/readme/icons/t-package.svg" width="22" height="22" align="absmiddle" alt=""> | **Base package** | `transformer/` and two schedulers · text encoder, tokenizer, processor and both VAEs from MiniMax-H3 |
-| <img src="pages/assets/readme/icons/t-lock.svg" width="22" height="22" align="absmiddle" alt=""> | **Availability** | Private preview · inference SDK, weight manifest, verifier, and private Hugging Face weights at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0). |
-| <img src="pages/assets/readme/icons/t-shield.svg" width="22" height="22" align="absmiddle" alt=""> | **License** | SDK · [Apache-2.0](LICENSE) · Base weights · MiniMax H3 Community License Agreement ([NOTICE](NOTICE)) |
-
-
-<a id="quickstart"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> Quickstart
-
-Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. Sign in with `hf auth login` to access the private Hugging Face repository [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0), then load directly from Hugging Face or download a local copy.
-
-```bash
-# 1 · Install the SDK
-python -m pip install -e ".[ui]"
-
-# 2 · Authenticate with Hugging Face (required while the model repo is private)
-hf auth login
-
-# 3a · Generate directly from Hugging Face (loads MiniMax-H3 shared components + Omni transformer)
-everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-
-# 3b · Or download to a local directory, verify, and run offline
-export OMNI_BASE=/path/to/EverWorld-Omni-1.0
-export H3_COMPONENTS=/path/to/MiniMax-H3
-hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
-python scripts/verify_weights.py "$OMNI_BASE"
-everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-```
-
-The CLI uses your prompt as written. Pick one input combination per generation. A ten-second request aligns to 243 frames on the model’s temporal grid.
-
-| Mode | Starting point | Add to the command |
-|:---|:---|:---|
-| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | Text | No extra arguments |
-| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | First frame | `--first-frame start.png` |
-| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | First and last frames | `--first-frame start.png --last-frame end.png` |
-| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | Ordered references | `--ref image:cast.png --ref audio:voice.wav` |
-
-For REF2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md).
-
-<details>
-<summary><b>Local interface</b> · <code>app.py</code></summary>
-<br>
-
-```bash
-python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --output-dir "$HOME/omni-outputs"
-```
-
-</details>
-
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> Weights
-
-The 50-step Base weights are hosted in the private Hugging Face repository [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) alongside the [weight manifest](docs/WEIGHTS.md). The Base package contains `transformer/` and two schedulers. The text encoder, tokenizer, processor and both VAEs come from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). Use `--model-id EverWorld/EverWorld-Omni-1.0` directly after `hf auth login`, or download a local copy with `hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"`.
-
-| Check | Command | What it does |
-|:---|:---|:---|
-| Quick | `python scripts/verify_weights.py "$OMNI_BASE"` | Configuration, routing, names, headers, precision, byte counts and manifest coverage |
-| Full | `python scripts/verify_weights.py "$OMNI_BASE" --sha256` | Reads all 66.28 GB and compares every shard against its checksum |
-
-[SHA-256 manifest](docs/SHA256SUMS) · [Shard sizes and package layout](docs/WEIGHTS.md)
-
 
 <a id="scope-and-license"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> License
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> Scope and license
 
-This preview covers 50-step Base. Turbo and Prompt-8B are in development. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
+This preview ships the inference SDK and the 50-step Base weights. Turbo and Prompt-8B are in development. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 
-<div align="center"><sub><a href="https://everworld.games/en/">everworld.games</a>　·　<a href="#multiref">Benchmarks</a>　·　<a href="#quickstart">Quickstart</a>　·　<a href="docs/TECHNICAL_NOTES.md">Technical notes</a>　·　<a href="docs/MULTIREF.md">Full MultiRef results</a></sub></div>
+<div align="center"><sub><a href="https://everworld.games/en/omni/">everworld.games</a>　·　<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a>　·　<a href="#multiref">Benchmarks</a>　·　<a href="docs/TECHNICAL_NOTES.md">Technical notes</a>　·　<a href="docs/MULTIREF.md">Full MultiRef results</a></sub></div>

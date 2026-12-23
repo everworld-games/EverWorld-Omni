@@ -7,22 +7,20 @@
 
 <br>
 
-<a href="#scope-and-license"><img src="https://img.shields.io/badge/status-%E7%A7%81%E6%9C%89%E9%A2%84%E8%A7%88-92e5cf?labelColor=0a1620&style=flat-square" alt="状态：私有预览"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/SDK%20%E8%AE%B8%E5%8F%AF-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square" alt="SDK 许可：Apache-2.0"></a> <a href="docs/WEIGHTS.md"><img src="https://img.shields.io/badge/Transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square" alt="Transformer：33B"></a> <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a> <a href="pyproject.toml"><img src="https://img.shields.io/badge/PyTorch-2.5%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.5+"></a>
+**探索开源视频生成的能力上限，迈向实时交互世界。**
 
-从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐——在 MultiRef-Compass 上位列开放模型第一、开闭源综合第三。
-我们的目标是打造全球最强的开源多模态视频生成模型，让每个人都能创造并进入一个可以实时交互的世界。
+从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐。我们的目标是打造全球最强的开源多模态视频生成模型，让每个人都能创造并进入一个可以实时交互的世界。
 
-| **#1 / 4** | **#3 / 8** | **9 / 13** | **3 × #1** |
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-EverWorld--Omni--1.0-ffd21e?labelColor=0a1620&style=flat-square)](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) [![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20%E8%AE%B8%E5%8F%AF-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square)](LICENSE) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square)](docs/WEIGHTS.md) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white)](#quickstart) [![PyTorch 2.5+](https://img.shields.io/badge/PyTorch-2.5%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
+
+| **#1** | **#3** | **9 / 13** | **33B** |
 |:---:|:---:|:---:|:---:|
-| 开放模型<br><sub>7 项共有视频指标</sub> | 开闭源综合<br><sub>13 项平均名次</sub> | 超越 MiniMax-H3<br><sub>均分更高的指标数</sub> | 单项全场第一<br><sub>BC · SC · SCA</sub> |
+| 开放模型<br><sub>7 项共有视频指标</sub> | 开闭源综合<br><sub>13 项平均名次</sub> | 指标领先原版 H3<br><sub>均分高于 Ref2VA</sub> | 模型参数<br><sub>统一生成主干</sub> |
 
-</div>
+**[项目主页](https://everworld.games/zh/omni/)　·　[模型权重](#weights)　·　[快速开始](#quickstart)　·　[样片](#showcase)　·　[评测榜单](#multiref)　·　[模型架构](#h3-comparison)　·　[技术路线](#roadmap)　·　[English](README.md)**
 
-<div align="center">
+<sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 权重已上线 Hugging Face。</sub>
 
-**[项目主页](https://everworld.games/zh/omni/)　·　[样片](#compare)　·　[评测榜单](#multiref)　·　[模型架构](#h3-comparison)　·　[技术路线](#roadmap)　·　[快速开始](#quickstart)　·　[权重](docs/WEIGHTS.md)　·　[English](README.md)**
-
-<sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 私有预览权重已托管于 Hugging Face（<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">EverWorld/EverWorld-Omni-1.0</a>）。</sub>
 
 </div>
 
@@ -37,28 +35,107 @@
 - <img src="pages/assets/readme/icons/layers.svg" width="20" height="20" align="absmiddle" alt=""> **超越专用模型。** 300 组同题对照，13 项指标中 9 项均分高于 MiniMax-H3 Ref2VA——画面技术质量 203 胜 97 负。
 
 
-<a id="compare"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> 样片
+<a id="weights"></a>
 
-每组使用相同的三张参考图、原始英文提示词和随机种子。两边各自扩写。左侧为 Omni，右侧为原版 H3 Ref2VA。点击动图可打开完整同步视频。MP4 默认播放 Omni 原声，在支持多音轨的播放器中可切换到 H3。
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> 模型与权重
 
-**快速跳转**　[01 丝绒戏服](#clip-01)　·　[02 排练室系鞋带](#clip-02)　·　[03 海底快门](#clip-03)
+50 步 Base 的 Diffusers 权重托管在 Hugging Face：[`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。文本编码器、分词器、处理器与两个 VAE 从 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 加载，Omni 只替换统一的生成主干。
+
+| 模型 | 参数 | 支持模式 | 状态 |
+|---|---|---|---|
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)** · 50 步 Base | 33B · 15 分片 · 61.73 GiB | T2VA · I2VA · FL2VA · REF2VA | 私有预览，权重已上线 |
+| EverWorld-Omni-1.0-Turbo · 6 步 | 33B | 同上 | 准备中 |
+| EverWorld-Prompt-8B · 提示词导演 | 8B | 四模式提示词扩写 | 准备中 |
+
+登录后可直接远程加载，也可下载到本地再离线运行。
+
+```bash
+hf auth login
+hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
+python scripts/verify_weights.py "$OMNI_BASE"
+```
+
+| 校验 | 命令 | 作用 |
+|---|---|---|
+| 快速 | `python scripts/verify_weights.py "$OMNI_BASE"` | 检查配置、路由、名称、文件头、精度、字节数与清单覆盖 |
+| 完整 | `python scripts/verify_weights.py "$OMNI_BASE" --sha256` | 读取全部 66,280,504,248 字节，逐分片比对校验和 |
+
+[SHA-256 清单](docs/SHA256SUMS)　·　[分片大小与模型包结构](docs/WEIGHTS.md)　·　[转换与推理说明](docs/TECHNICAL_NOTES.md)
 
 
-<a id="clip-01"></a>
 
-### 01　丝绒戏服
+<a id="quickstart"></a>
 
-> 提示词节选（中译） · 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> 快速开始
 
-[![丝绒戏服 · Omni / H3 · 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
+准备 Python 3.10+、Git、FFmpeg 和兼容的 CUDA 版 PyTorch，在 SDK 根目录执行。
+
+```bash
+# 1 · 安装 SDK
+python -m pip install -e ".[ui]"
+
+# 2 · 直接从 Hugging Face 生成 10 秒有声片段
+everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+
+# 3 · 或指向已下载的本地模型包
+export OMNI_BASE=/path/to/EverWorld-Omni-1.0
+export H3_COMPONENTS=/path/to/MiniMax-H3
+everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+```
+
+默认直接传入提示词。每次生成只选一种输入组合。输出时长按模型帧数规则对齐，10 秒请求对应 243 帧。
+
+| 模式 | 输入 | 在示例命令中添加 |
+|---|---|---|
+| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | 文本 | 无需额外参数 |
+| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | 首帧 | `--first-frame start.png` |
+| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
+| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
+
+准备参考生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写脚本。启动本地界面可使用下方命令。
+
+```bash
+python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
+  --output-dir "$HOME/omni-outputs"
+```
+
+
+<a id="showcase"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> Showcase
+
+八组同题对照，覆盖多模态参考、首帧和纯文本三种输入。每组两边使用相同的输入、原始提示词和随机种子，各自扩写后生成，比较的是完整流程。左侧为 **EverWorld-Omni-1.0**，右侧为原版 **MiniMax-H3**。单例得分采用 5 分制。[在项目主页播放全部 14 组完整视频](https://everworld.games/zh/omni/#showcase)
+
+
+
+### Ref2VA　多参考生成
+
+MultiRef-Compass · 300 题中选出 4 组，Omni 在 13 项指标中 9 项领先 H3 Ref2VA。
+
+
+#### 丝绒戏服　·　角色一致性
+
+**换上指定戏服，保留角色特征**
+
+[![丝绒戏服 · Omni / MiniMax-H3 · 换上指定戏服，保留角色特征](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
 
 **[▶ 播放完整双屏视频 · 10 秒](pages/assets/comparison/velvet.mp4)**　·　[查看同一时刻的静帧](pages/assets/comparison/velvet.jpg)
 
-看小猫的衣帽。Omni 的小猫穿上深色丝绒戏服，H3 的小猫仍戴着蘑菇帽、披着绿斗篷。
 
-原文明确要求换装。Omni 扩写保留猫的脸，替换衣帽。H3 扩写要求保留原来的蘑菇帽和绿斗篷。
+Omni 把蘑菇帽和绿斗篷换成了黑色丝绒戏服。从侧脸到正面特写，小猫的橘白花纹依然清晰。
+
+> 提示词摘要 · 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。
+
+在小猫亮出卷轴时对比两顶帽子。Omni 的帽子与丝绒外套配套，H3 保留了参考图里的蘑菇帽。
+
+观察　`4.00 s` 侧身　·　`9.08 s` 亮出卷轴
+
+本例　**视觉指令遵循**　Omni **5.00**　·　MiniMax-H3 2.67
 
 <details>
 <summary>展开完整英文提示词</summary>
@@ -68,19 +145,24 @@
 </details>
 
 
-<a id="clip-02"></a>
+#### 排练室　·　多角色指令遵循
 
-### 02　排练室系鞋带
+**更精准地遵循多角色指令**
 
-> 提示词节选（中译） · 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。
-
-[![排练室系鞋带 · Omni / H3 · 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
+[![排练室 · Omni / MiniMax-H3 · 更精准地遵循多角色指令](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
 
 **[▶ 播放完整双屏视频 · 10 秒](pages/assets/comparison/laces.mp4)**　·　[查看同一时刻的静帧](pages/assets/comparison/laces.jpg)
 
-看蹲下系鞋带的人。Omni 画面里她穿薄荷绿夹克和白裤，H3 画面里她仍穿着参考图中的黑衣黑裤。
 
-两边都指定图 2 的人调整鞋子。Omni 扩写按提示词改了衣裤，保留花纹围巾。H3 扩写要求保留参考图中的整套黑色服装。
+Omni 让图 2 的人换上指定的薄荷绿夹克和白裤，保留花纹围巾，再蹲下帮图 1 的人系鞋带。
+
+> 提示词摘要 · 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。
+
+第 4 秒，H3 中蹲下的人仍穿着参考图中的黑衣黑裤。继续看 Omni 的手部特写，她先提好鞋跟，再拉紧黄色鞋带。
+
+观察　`4.04 s` 人物与服装　·　`4.68 s` 提鞋跟　·　`8.88 s` 拉紧鞋带
+
+本例　**视觉指令遵循**　Omni **4.10**　·　MiniMax-H3 2.60
 
 <details>
 <summary>展开完整英文提示词</summary>
@@ -90,19 +172,24 @@
 </details>
 
 
-<a id="clip-03"></a>
+#### 海底快门　·　参考细节保留
 
-### 03　海底快门
+**镜头推近，角色配饰依然完整**
 
-> 提示词节选（中译） · 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。
-
-[![海底快门 · Omni / H3 · 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+[![海底快门 · Omni / MiniMax-H3 · 镜头推近，角色配饰依然完整](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
 
 **[▶ 播放完整双屏视频 · 10 秒](pages/assets/comparison/reef.mp4)**　·　[查看同一时刻的静帧](pages/assets/comparison/reef.jpg)
 
-看拿相机的角色。Omni 保留了图 1 的护耳帽和绿围巾，H3 露出圆耳朵，省去了帽子和围巾。
 
-原文指定换上紫色背心和圆头靴。Omni 扩写还点名保留帽子和围巾，H3 扩写强调脸颊与圆耳朵。
+Omni 把三张图里的角色、相机和珊瑚礁放进同一个镜头。角色举起相机遮住半张脸，护耳帽和绿围巾仍能一眼认出。
+
+> 提示词摘要 · 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。
+
+对照图 1 和举起相机的特写。Omni 保留了帽子与围巾，H3 露出圆耳朵，两件配饰都消失了。
+
+观察　`2.50 s` 海底全景　·　`7.33 s` 举起相机
+
+本例　**细节保留**　Omni **5.00**　·　MiniMax-H3 4.00
 
 <details>
 <summary>展开完整英文提示词</summary>
@@ -112,61 +199,198 @@
 </details>
 
 
-参考图与英文提示词来自 [MultiRef-Compass](https://github.com/zxhhh0201/MultiRef-Compass)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。参考图已等比缩放，对照图展示原文节选与中文翻译。
+#### 全息控制台　·　手势与反馈
+
+**指尖抬起，全息屏点亮**
+
+![全息控制台 · Omni / MiniMax-H3 · 指尖抬起，全息屏点亮](pages/assets/comparison/orbit.webp)
+
+**[▶ 在项目主页播放完整视频](https://everworld.games/zh/omni/#showcase)**
+
+
+两段里，宇航员都抬了手。第 8 秒，Omni 在指尖前点亮一块青色全息屏，H3 的手势停在半空。
+
+> 提示词摘要 · 宇航员看到新数据，神情从微笑转为惊讶。她稍作停顿，抬手调整全息界面，然后转身站定。
+
+对照两个时间点。三张参考图里都没有屏幕，界面来自提示词最后一句。
+
+观察　`7.62 s` 手势　·　`8.75 s` 界面亮起
+
+本例　**视觉指令遵循**　Omni **5.00**　·　MiniMax-H3 2.67
+
+<details>
+<summary>展开完整英文提示词</summary>
+
+<p lang="en">@Image1, @Image2, and @Image3 show the same person. In a polished sci-fi animation style, @Image1&#39;s @Image1 begins with a neutral gaze. A pulsing sci-fi synth music track supports the setting. @Image2&#39;s @Image1 slowly tilts the head, scanning the horizon with focused intensity. Upon checking a display, @Image3&#39;s @Image1 shows a warm, wide smile. Suddenly, the expression shifts to surprise as if reacting to a new data readout. @Image1&#39;s @Image1 maintains an alert posture while glancing across the space ahead. During the remaining seconds, @Image2&#39;s @Image1 adds a measured pause, a small hand gesture to adjust a holographic interface, a controlled body turn, and a final steady pose, letting the action unfold clearly across the full ten-second duration.</p>
+
+</details>
+
+
+
+### I2VA　首帧生成
+
+VABench · 从同一张首帧出发，比较运动、运镜和声音。
+
+
+#### 窑火　·　运镜与环境声
+
+**镜头离开炉火，窗边的陶罐才露出来**
+
+![窑火 · Omni / MiniMax-H3 · 镜头离开炉火，窗边的陶罐才露出来](pages/assets/comparison/kiln.webp)
+
+**[▶ 在项目主页播放完整视频](https://everworld.games/zh/omni/#showcase)**
+
+
+Omni 从窑口缓缓后退，先带出木架上的陶罐，再露出提示词里的窗。火苗的噼啪声也随之变轻。H3 推向窑口，画面最后只剩下火焰和砖墙。
+
+> 提示词摘要 · 古老的制陶作坊里，炉火轻响，偶尔有陶器相碰的声音。风从窗外吹来。
+
+从窑口看向画面右侧。窗格出现时，回听开头两秒的火声，留意镜头和声源之间的距离。
+
+观察　`0.35 s` 听近处的炉火　·　`7.65 s` 窗边陶罐
+
+本例　**画面问答得分**　Omni **1.00**　·　MiniMax-H3 0.80
+
+<details>
+<summary>展开完整英文提示词</summary>
+
+<p lang="en">In an ancient pottery workshop, the furnace fire crackles softly, occasionally punctuated by the clear clink of ceramics touching. The indoor soundscape is filled with warm reverberations, as the sound of flames bounces off the brick walls, creating a calm and focused atmosphere. Faintly audible in the background, the whisper of wind comes through the window, enhancing the sense of quiet within.</p>
+
+</details>
+
+
+#### 空球馆　·　声场层次
+
+**球弹到远端，落地声也跟着远去**
+
+![空球馆 · Omni / MiniMax-H3 · 球弹到远端，落地声也跟着远去](pages/assets/comparison/court.webp)
+
+**[▶ 在项目主页播放完整视频](https://everworld.games/zh/omni/#showcase)**
+
+
+第一下落地声就在耳边。球弹向球馆另一端，Omni 的最后两声渐渐隐进回响里，H3 的最后一下依然很响。
+
+> 提示词摘要 · 篮球在空球馆的木地板上弹跳。每一下都短促、清脆，带一点回声。声音在场馆里散开，逐渐消退。
+
+从第一次落地听到最后一次。取 2.60 秒和 8.92 秒前后各 0.245 秒，比较同一音轨两个片段的均方根电平。数值越大，球声变轻的幅度越大。
+
+试听　`2.05 s` 分别播放两路原声
+
+本例　**首末两次落地的电平降幅 · dB**　Omni **27.9**　·　MiniMax-H3 4.8
+
+<details>
+<summary>展开完整英文提示词</summary>
+
+<p lang="en">In an indoor basketball court with a wooden floor, a basketball bounces lightly, producing crisp impact sounds. The rubber surface of the basketball collides with the hard wooden floor, creating short and powerful sounds accompanied by slight echoes. The rhythm of the bouncing ball is strong, and the sound spreads across the empty space, gradually fading away. Pay attention to the positioning of the sound source and the details of the reflected sound, ensuring that the sound propagation matches the spatial characteristics of the court.</p>
+
+</details>
+
+
+
+### T2VA　文本生成
+
+VABench · 仅输入文字，两边使用相同的种子和 50 步采样。
+
+
+#### 风暴前沿　·　空间构图
+
+**悬崖上的人，平原上的风暴**
+
+![风暴前沿 · Omni / MiniMax-H3 · 悬崖上的人，平原上的风暴](pages/assets/comparison/storm.webp)
+
+**[▶ 在项目主页播放完整视频](https://everworld.games/zh/omni/#showcase)**
+
+
+Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平原显出远近。此时 H3 的画面大半还是脚下的林地，风柱只露出底部。
+
+> 提示词摘要 · 一个人站在悬崖边，敬畏地望着巨大的龙卷风横扫远方的平原。
+
+2.6 秒看地平线以上露出了多少天空。到 9.3 秒，两边都已拉开全景，再看人物、风柱和右侧树梢的比例。
+
+观察　`2.62 s` 风暴入画　·　`9.30 s` 悬崖全景
+
+<details>
+<summary>展开完整英文提示词</summary>
+
+<p lang="en">A person stands at the edge of a cliff, watching a massive and powerful tornado tearing across the plains in the distance. His/her expression is not one of fear, but of profound and chilling awe.</p>
+
+</details>
+
+
+#### 云端鲸歌　·　声音设计
+
+**巨鲸掠过楼顶，一声长鸣穿过配乐**
+
+![云端鲸歌 · Omni / MiniMax-H3 · 巨鲸掠过楼顶，一声长鸣穿过配乐](pages/assets/comparison/whales.webp)
+
+**[▶ 在项目主页播放完整视频](https://everworld.games/zh/omni/#showcase)**
+
+
+第一头鲸掠过天线，第二头从楼间浮现。Omni 的鲸鸣在低频轰响中升高，又缓缓回落。H3 的低鸣更多地融进了管弦乐。
+
+> 提示词摘要 · 巨鲸在城市上空的云层中穿行，歌声低沉悠扬，在高楼之间回荡。鱼鳍偶尔擦过天线，发出金属刮擦声。
+
+从 4.50 秒开始播放，分别听两路原声。留意鲸腹划过天际线时，旋律上方那条先升后降的声音。
+
+试听　`4.50 s` 分别播放两路原声
+
+<details>
+<summary>展开完整英文提示词</summary>
+
+<p lang="en">Gigantic whales weave through the clouds above the city, their deep, melodious songs echoing through the urban canyons. Occasionally, their fins graze the antennas of skyscrapers, producing a loud metallic scraping sound.</p>
+
+</details>
+
+
+
+参考图与英文提示词来自 [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）与 [VABench](https://github.com/tanABCC/VABench)（Apache 2.0）。参考图与首帧已等比缩放，提示词含节选、摘要与中译。《窑火》和《空球馆》来自两边分别编码的 20 题评测。文生视频的三组共用英文提示词、文本编码与随机种子。观察只针对所示片段。
+
+
 
 
 <a id="multiref"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> 评测榜单
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> 与全球领先的视频模型同场竞技
 
-**MultiRef-Compass B1–B3 · 多模态参考生成。** 排名由论文成绩与本地评测重算。
-
-### 开闭源总榜
-
-**开放模型第一，开闭源综合第三。** 总榜仅次于 Seedance 2.0 和 Gemini-Omni。在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
+**MultiRef-Compass 开放模型第一，开闭源综合第三。** 总榜仅次于 Seedance 2.0 和 Gemini-Omni。在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
 
 ![开闭源总榜 · 13 项平均名次，越低越好](pages/assets/feature/overall-zh.png)
 
-按图中保留两位小数的平均名次计算，Omni（3.69）与第二名 Gemini-Omni（3.62）相差 **0.07**。这是名次差，不能据此判断质量差距或统计显著性。
+Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次计算，Omni（3.69）与第二名 Gemini-Omni（3.62）相差 **0.07**。这是名次差，不能据此判断质量差距或统计显著性。
 
-### 开放模型
+### 开放模型榜第一
 
 只看四款开放模型共有的七项视频指标，**Omni 以 1.43 的平均名次领先**，其后依次是 MiniMax-H3 Ref2VA、SkyReels-V3 和 Wan2.1-VACE。
 
 ![开放模型榜 · 7 项共有视频指标平均名次，越低越好](pages/assets/feature/open-zh.png)
 
-### Omni 对比 MiniMax-H3 Ref2VA
+### 超越原版 MiniMax-H3 · 13 项中 9 项领先
 
-**300 组同题对照，13 项中 9 项领先。** Omni 有 **203** 组画面技术质量（VTQ）得分更高，原版 H3 Ref2VA 有 97 组更高，0 组持平。两者在 13 项总榜中分别排名第 3 和第 6。画面技术质量和声源正确性两项的配对差值 95% 置信区间均高于零。
+在 300 组同题对照中，**Omni 有 203 组画面技术质量（VTQ）得分更高**，原版 H3 Ref2VA 有 97 组更高，0 组持平。两者在 13 项总榜中分别排名第 3 和第 6。其中画面技术质量和声源正确性两项的配对差值 95% 置信区间均高于零。
 
-**三项全场第一：** 角色绑定（BC）**4.9300**、声源正确性（SC）**4.9798**、语音内容准确性（SCA）**4.8861**。
+| 角色绑定（BC） | 声源正确性（SC） | 语音内容准确性（SCA） |
+|---|---|---|
+| **4.9300** · 动作是否由指定角色完成 | **4.9798** · 声音是否来自正确的对象 | **4.8861** · 台词是否说对 |
 
-| 模型 | 综合名次 | 画质 | 实体保真 | 绑定正确性 (BC) | 声源正确性 (SC) | 语音准确性 (SCA) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Seedance 2.0 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
-| **EverWorld-Omni-1.0** | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
-| MiniMax-H3 Ref | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
-
-*加粗为该列最高分。*
+| 模型 | 完成数 | 综合名次 | 画质 | 实体保真 | 绑定正确性 | 声源正确性 | 语音准确性 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
+| **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
 Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项上高于 Seedance 2.0 的论文分数。
 
-<details>
-<summary><b>排名口径</b></summary>
-<br>
-
-我们合并了 [MultiRef-Compass 论文表 2、表 3](https://arxiv.org/html/2607.14189v1) 的八款模型和本地评测的 Omni、H3。总榜逐项对有成绩的模型排名，再对 13 项名次求平均。两款纯视频模型缺少音频成绩，不列综合名次。开放榜在四款模型内重新排名。两榜均纳入预览版 Omni。各来源样本量、评审流程有差异，领先结论仅限本次多参考生成对照。
-
-</details>
+**排名口径**　我们合并了 [MultiRef-Compass 论文表 2、表 3](https://arxiv.org/html/2607.14189v1) 的八款模型和本地评测的 Omni、H3。总榜逐项对有成绩的模型排名，再对 13 项名次求平均。两款纯视频模型缺少音频成绩，不列综合名次。开放榜在四款模型内重新排名。两榜均纳入预览版 Omni。各来源样本量、评审流程有差异，领先结论仅限本次多参考生成对照。
 
 [查看 13 项分数与配对置信区间](docs/MULTIREF.md) · [下载 CSV](pages/data/multiref.csv)
 
 
+
 <a id="h3-comparison"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> 模型架构
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> 通用模型也能超越专用模型
 
-**通用模型也能超越专用模型。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用 FL2VA 处理文字、首帧和首尾帧，另用 Ref2VA 处理多模态参考。Omni 把四种任务统一在一个模型中，在多模态参考生成上取得了比专用 Ref2VA 更高的综合排名。
+**同一个 33B 生成主干覆盖四种模式。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用 FL2VA 处理文字、首帧和首尾帧，另用 Ref2VA 处理多模态参考。Omni 把四种任务统一在一个模型中，在多模态参考生成上取得了比专用 Ref2VA 更高的综合排名。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/arch-zh.svg">
@@ -186,111 +410,43 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoRA 可在两个主干间共用。HyperFlow H3 Flash 是独立的压缩版，表中选用支持图像、视频和音频参考的 INT8 版本。Pika 和 HyperFlow 仅参与架构对照，尚无可纳入本次榜单的同口径成绩。[VA20 首帧评测](docs/REGRESSION.md)
 
 
+
 <a id="roadmap"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/route-dark.svg"><img src="pages/assets/readme/icons/route.svg" width="28" height="28" align="absmiddle" alt=""></picture> 技术路线
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/route-dark.svg"><img src="pages/assets/readme/icons/route.svg" width="28" height="28" align="absmiddle" alt=""></picture> 从 1.5B 到 33B，走向实时交互世界
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/roadmap-zh.svg">
-  <img src="pages/assets/readme/roadmap-zh.svg" alt="EverWorld 技术路线：架构原型（2026 年 10–11 月）、EverWorld 1.0（12 月 9 日）、EverWorld-Omni-1.0（当前）；接下来 Omni-1.5 多模态离线生成、Omni-2.0 控制与记忆、Omni-3.0 实时生成；更远：智能体视频生成时代（Compose、Evolve）" width="900">
+  <img src="pages/assets/readme/roadmap-zh.svg" alt="EverWorld 技术路线：架构原型、EverWorld 1.0、EverWorld-Omni-1.0，以及 Omni-1.5 多模态离线生成、Omni-2.0 控制与记忆、Omni-3.0 实时生成和智能体视频生成" width="900">
 </picture>
 
 [**EverWorld**](https://everworld.games/zh/) 的目标是构建世界领先的开源实时交互世界模型，让每个人都能创造并进入一个可以实时交互的虚拟世界。
 
-**EverWorld 1.0（1.5B）在同等参数量级中排名第一。** 在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中，它以 **75.2 综合分、86.2 交互分**，在同期对照的六款 ≤2B 模型中两项第一。我们从 Wan2.1-1.3B 出发，让玩家决定镜头往哪里走，模型结合之前看过的场景生成新视角，在 1.5B 上验证了交互控制与空间记忆。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。
+| 阶段 | 进展 |
+|---|---|
+| **2026 年 10–11 月 · 架构原型** | 以 Wan2.1-1.3B 为底模，加入相机控制、几何与空间记忆模块，让模型在探索中利用历史视角。 |
+| **2026 年 12 月 9 日 · EverWorld 1.0** | 1.5B 模型在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中以 **75.2 综合分、86.2 交互分**，在六款 ≤2B 模型中两项第一。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。 |
+| **当前 · EverWorld-Omni-1.0** | 从 1.5B 到 33B，首次把 EverWorld 的生成能力扩展到 33B。50 步 Base 同步生成 24 fps 视频与 32 kHz 立体声。 |
 
-**下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。为此，我们启动了 EverWorld-Omni，目标是打造开源 SOTA 级多模态视频生成基础模型。
+**下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。
 
-**EverWorld-Omni-1.0 是规模扩展的第一个里程碑，也是后续版本的底座。** 50 步 Base 生成完整的 24 fps 视频与 32 kHz 立体声片段，在 MultiRef-Compass 多参考生成对照中位列开放模型第一、开闭源综合第三，领先 MiniMax-H3、Kling 3.0 与 Wan 2.7。接下来：**Omni-1.5** 提升多模态离线生成能力——更大数量、更复杂的多模态参考，更长视频（如 45 秒），以及更强的物理模拟；**Omni-2.0** 把 1.0 的交互控制与记忆架构带入 Omni，走向交互控制生成，并衡量动作生效速度、跨视角一致性以及长期交互后世界状态能否保留；**Omni-3.0** 进入实时生成。再往后是智能体视频生成时代：Compose 与 Evolve，让有记忆与目标的智能体推动场景演化。
+| 后续规划 | 目标 |
+|---|---|
+| **Omni-1.5** · 多模态离线生成 | 支持更多、更复杂的多模态参考，改善物理模拟，并探索生成更长的视频，例如 45 秒的片段。 |
+| **Omni-2.0** · 交互控制与记忆 | 将 EverWorld 1.0 的控制与记忆架构引入 Omni，评测动作响应、跨视角一致性，并单独验证长时间交互后世界状态能否保留。 |
+| **Omni-3.0** · 实时生成 | 结合流式生成与少步推理，缩短从玩家发出指令到画面作出响应的时间，让交互可以连续进行。 |
+| **更远的目标** · 智能体视频生成 | 通过 Compose 编排空间与场景规则。在 Evolve 中，拥有记忆和目标的智能体自主行动，让世界持续演化。 |
 
 [![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
 
 
-<a id="overview"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/chip-dark.svg"><img src="pages/assets/readme/icons/chip.svg" width="28" height="28" align="absmiddle" alt=""></picture> 规格参数
-
-| | 组件 | 规格 |
-|:---:|:---|:---|
-| <img src="pages/assets/readme/icons/t-chip.svg" width="22" height="22" align="absmiddle" alt=""> | **Transformer** | 统一模型 · 33,122,992,896 个参数，15 个分片（61.73 GiB） |
-| <img src="pages/assets/readme/icons/t-layers.svg" width="22" height="22" align="absmiddle" alt=""> | **模式** | T2VA · I2VA · FL2VA · REF2VA |
-| <img src="pages/assets/readme/icons/t-play.svg" width="22" height="22" align="absmiddle" alt=""> | **输出** | 24 fps 视频 · 32 kHz 立体声 · 单次 4–15 秒 |
-| <img src="pages/assets/readme/icons/t-clock.svg" width="22" height="22" align="absmiddle" alt=""> | **采样** | 50 步 Euler · 视频 / 音频 shift 为 12 / 3 |
-| <img src="pages/assets/readme/icons/t-file.svg" width="22" height="22" align="absmiddle" alt=""> | **格式** | Diffusers · 638 个张量，BF16 与 FP32 |
-| <img src="pages/assets/readme/icons/t-package.svg" width="22" height="22" align="absmiddle" alt=""> | **模型包** | `transformer/` 与两份调度器 · 文本编码器、分词器、处理器和两个 VAE 来自 MiniMax-H3 |
-| <img src="pages/assets/readme/icons/t-lock.svg" width="22" height="22" align="absmiddle" alt=""> | **获取状态** | 私有预览 · 包含推理代码、模型清单、校验脚本，以及私有 Hugging Face 权重 [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。 |
-| <img src="pages/assets/readme/icons/t-shield.svg" width="22" height="22" align="absmiddle" alt=""> | **许可** | 代码 · [Apache-2.0](LICENSE) · Base 权重 · MiniMax H3 Community License Agreement（[NOTICE](NOTICE)） |
-
-
-<a id="quickstart"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> 快速开始
-
-准备 Python 3.10+、Git、FFmpeg 和兼容的 CUDA 版 PyTorch。执行 `hf auth login` 登录有权限的 Hugging Face 账号以访问私有仓库 [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)，可直接远程加载或下载到本地目录后运行。
-
-```bash
-# 1 · 安装 SDK
-python -m pip install -e ".[ui]"
-
-# 2 · 登录 Hugging Face（私有仓库阶段必需）
-hf auth login
-
-# 3a · 直接从 Hugging Face 远程加载并生成 10 秒有声片段
-everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-
-# 3b · 或下载到本地目录、校验后离线运行
-export OMNI_BASE=/path/to/EverWorld-Omni-1.0
-export H3_COMPONENTS=/path/to/MiniMax-H3
-hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
-python scripts/verify_weights.py "$OMNI_BASE"
-everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-```
-
-默认直接传入提示词。每次生成只选一种输入组合。输出时长按模型帧数规则对齐，10 秒请求对应 243 帧。
-
-| 模式 | 输入 | 在示例命令中添加 |
-|:---|:---|:---|
-| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | 文本 | 无需额外参数 |
-| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | 首帧 | `--first-frame start.png` |
-| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
-| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
-
-准备参考生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写。
-
-<details>
-<summary><b>本地界面</b> · <code>app.py</code></summary>
-<br>
-
-```bash
-python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --output-dir "$HOME/omni-outputs"
-```
-
-</details>
-
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> 权重
-
-50 步 Base 权重已托管于私有 Hugging Face 仓库 [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)，并附完整的 [模型包清单](docs/WEIGHTS.md)。模型包包含 `transformer/` 及两份调度器配置，文本编码器、分词器、处理器和两个 VAE 从 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 加载。登录 Hugging Face 后可直接传入 `--model-id EverWorld/EverWorld-Omni-1.0`，或用 `hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"` 下载到本地。
-
-| 校验 | 命令 | 作用 |
-|:---|:---|:---|
-| 快速 | `python scripts/verify_weights.py "$OMNI_BASE"` | 检查配置、路由、名称、文件头、精度、字节数与清单覆盖 |
-| 完整 | `python scripts/verify_weights.py "$OMNI_BASE" --sha256` | 读取全部 66.28 GB，逐分片比对校验和 |
-
-[SHA-256 清单](docs/SHA256SUMS) · [分片大小与模型包结构](docs/WEIGHTS.md)
-
 
 <a id="scope-and-license"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> 许可
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> 范围与许可
 
-本次预览仅提供 50 步 Base。Turbo 与 Prompt-8B 仍在准备中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
+本次预览提供 50 步 Base 的推理代码与权重。Turbo 与 Prompt-8B 仍在准备中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 
-<div align="center"><sub><a href="https://everworld.games/zh/">everworld.games</a>　·　<a href="#multiref">评测榜单</a>　·　<a href="#quickstart">快速开始</a>　·　<a href="docs/TECHNICAL_NOTES.md">技术说明</a>　·　<a href="docs/MULTIREF.md">完整 MultiRef 结果</a></sub></div>
+<div align="center"><sub><a href="https://everworld.games/zh/omni/">everworld.games</a>　·　<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a>　·　<a href="#multiref">评测榜单</a>　·　<a href="docs/TECHNICAL_NOTES.md">技术说明</a>　·　<a href="docs/MULTIREF.md">完整 MultiRef 结果</a></sub></div>
