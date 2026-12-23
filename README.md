@@ -17,7 +17,7 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 |:---:|:---:|:---:|:---:|
 | Open models<br><sub>7 shared video metrics</sub> | Overall<br><sub>Mean rank on 13 metrics</sub> | Metrics ahead of H3<br><sub>Higher mean than Ref2VA</sub> | Parameters<br><sub>One unified backbone</sub> |
 
-**[Project Page](https://everworld.games/en/omni/)　·　[Weights](#weights)　·　[Quickstart](#quickstart)　·　[Showcase](#showcase)　·　[Benchmarks](#multiref)　·　[Architecture](#h3-comparison)　·　[Roadmap](#roadmap)　·　[简体中文](README.zh-CN.md)**
+**[Project Page](https://everworld.games/en/omni/)　·　[Weights](#weights)　·　[Quickstart](#quickstart)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref)　·　[Roadmap](#roadmap)　·　[Showcase](#showcase)　·　[简体中文](README.zh-CN.md)**
 
 <sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base weights are live on Hugging Face.</sub>
 
@@ -56,10 +56,7 @@ hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
 python scripts/verify_weights.py "$OMNI_BASE"
 ```
 
-| Check | Command | What it does |
-|---|---|---|
-| Quick | `python scripts/verify_weights.py "$OMNI_BASE"` | Configuration, routing, names, headers, precision, byte counts and manifest coverage |
-| Full | `python scripts/verify_weights.py "$OMNI_BASE" --sha256` | Reads all 66,280,504,248 bytes and compares every shard against its checksum |
+`verify_weights.py` checks configuration, routing, names, headers, precision and manifest coverage. Add `--sha256` to read all 66,280,504,248 bytes and compare every shard against its checksum.
 
 [SHA-256 manifest](docs/SHA256SUMS)　·　[Shard sizes and package layout](docs/WEIGHTS.md)　·　[Conversion and inference notes](docs/TECHNICAL_NOTES.md)
 
@@ -105,246 +102,28 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 ```
 
 
-<a id="showcase"></a>
+<a id="h3-comparison"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> Showcase
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> True Omni architecture · One generalist, four modes
 
-Eight matched comparisons across multi-reference, first-frame and text-only inputs. Each pair starts from the same inputs, original prompt and seed, then each model rewrites the prompt, so the comparison covers both full pipelines. **EverWorld-Omni-1.0** is on the left and original **MiniMax-H3** on the right. Clip scores are out of 5. [Play all 14 full comparisons on the project page](https://everworld.games/en/omni/#showcase)
+**A single 33B generator can outperform a specialist.** Original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) uses FL2VA for text, first-frame and first-to-last-frame generation, then switches to Ref2VA for multimodal references. Omni covers all four modes with one model and ranks ahead of the dedicated Ref2VA model on multi-reference generation.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/arch-en.svg">
+  <img src="pages/assets/readme/arch-en.svg" alt="Architecture comparison: EverWorld-Omni-1.0 routes text, first frame, first + last frames and references to one 33B transformer; MiniMax-H3 uses FL2VA for the first three and Ref2VA for references" width="900">
+</picture>
 
+| Model | Generators | Text | First frame | First + last | References | Extra LoRAs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | None |
+| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
+| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 task-specific |
+| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 shared |
+| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
 
-### Ref2VA　Multi-reference
+*Generator counts cover the distinct Transformer checkpoints needed for all four modes. We count LoRAs separately and exclude text encoders and VAEs.*
 
-MultiRef-Compass · Four of 300 cases. Omni leads H3 Ref2VA on 9 of 13 metrics.
-
-
-#### Velvet on stage　·　Character identity
-
-**A new costume for the same character**
-
-[![Velvet on stage · Omni / MiniMax-H3 · A new costume for the same character](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
-
-**[▶ Watch the full comparison · 10s](pages/assets/comparison/velvet.mp4)**　·　[View matched stills](pages/assets/comparison/velvet.jpg)
-
-
-Omni swaps the mushroom hat and green cape for dark velvet. The kitten keeps its orange and white markings as it turns from profile to close-up.
-
-> Prompt summary · @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat
-
-Pause at the scroll reveal. Omni matches the hat to the velvet coat, while H3 keeps the mushroom hat from the references.
-
-Watch　`4.00 s` Profile　·　`9.08 s` Scroll reveal
-
-This clip　**Visual instruction following**　Omni **5.00**　·　MiniMax-H3 2.67
-
-<details>
-<summary>Full original prompt</summary>
-
-<p lang="en">@Image1, @Image2, and @Image3 show the same person. @Image1; Scene 1: A wide establishing shot in a toy animation style. A fairy-tale strings track supports the setting. @Image1 stands in the backstage of a small theater, framed by heavy, draped velvet curtains. @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat, maintaining a forward-facing posture with a neutral, curious expression. Scene 2: A medium shot. @Image2 slowly rotates to the left, peering into the dim theater wings with a side-facing posture. The dark metal buttons and a pendant catch the faint stage light. Scene 3: A close-up shot. @Image3 briskly turns back to face forward, shifting to an expression of calm determination. Detailed dark metal earrings and a brooch are visible on the velvet attire. Scene 4: A final holding shot. @Image1 reveals a small ornate scroll, holding it firmly. @Image1 maintains a stable, poised stance against the velvet backdrop, looking directly ahead with a subtle, confident smile.</p>
-
-</details>
-
-
-#### Rehearsal　·　Instruction following
-
-**Precise direction for each character**
-
-[![Rehearsal · Omni / MiniMax-H3 · Precise direction for each character](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
-
-**[▶ Watch the full comparison · 10s](pages/assets/comparison/laces.mp4)**　·　[View matched stills](pages/assets/comparison/laces.jpg)
-
-
-Omni gives the woman in image 2 the requested mint jacket and white pants, keeps her patterned scarf and has her kneel to tie the other dancer’s shoe.
-
-> Prompt summary · @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.
-
-At four seconds, the woman in H3 still wears black. In Omni, the close-up then follows her hands as she adjusts the heel and tightens the yellow laces.
-
-Watch　`4.04 s` Outfit　·　`4.68 s` Heel　·　`8.88 s` Laces
-
-This clip　**Visual instruction following**　Omni **4.10**　·　MiniMax-H3 2.60
-
-<details>
-<summary>Full original prompt</summary>
-
-<p lang="en">@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a large industrial rehearsal room with raw architectural details and work lights, @Image1 slides one foot into @Image3. An ambient music track supports the setting. @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3. The sound of footsteps accompanies the action. @Image2 pulls the back of @Image3 into place and then tightens @Image3 firmly, with the focused lighting of the rehearsal space highlighting the action throughout the sequence.</p>
-
-</details>
-
-
-#### Underwater shutter　·　Reference fidelity
-
-**Fine details survive the close-up**
-
-[![Underwater shutter · Omni / MiniMax-H3 · Fine details survive the close-up](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
-
-**[▶ Watch the full comparison · 10s](pages/assets/comparison/reef.mp4)**　·　[View matched stills](pages/assets/comparison/reef.jpg)
-
-
-Omni brings the character, camera and reef together from three images. Even as the camera covers the character’s face, the ear flaps and green scarf remain visible.
-
-> Prompt summary · @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2
-
-Compare the close-up with image 1. Omni retains the hat and scarf. H3 reveals round ears and drops both accessories.
-
-Watch　`2.50 s` Wide shot　·　`7.33 s` Close-up
-
-This clip　**Detail preservation**　Omni **5.00**　·　MiniMax-H3 4.00
-
-<details>
-<summary>Full original prompt</summary>
-
-<p lang="en">@Image1 is the person, @Image2 is the object, and @Image3 is the background. In a cartoon style, @Image1, who is @Image1, is exploring @Image3&#39;s underwater coral reef. @Image1 wears a purple adventure vest with orange trim and rounded boots. As the sequence continues, @Image1 says, &#34;This place makes the moment feel real&#34;. @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2, and presses the button on @Image2 to capture the surroundings.</p>
-
-</details>
-
-
-#### Hologram　·　Gesture response
-
-**A gesture brings the display to life**
-
-![Hologram · Omni / MiniMax-H3 · A gesture brings the display to life](pages/assets/comparison/orbit.webp)
-
-**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
-
-
-Both astronauts raise a hand. Eight seconds in, a cyan hologram lights up beside the fingertips in Omni. In H3, the hand moves through empty air.
-
-> Prompt summary · The astronaut reacts to new data, pauses, makes a small hand gesture to adjust a holographic interface, then turns and holds still.
-
-Compare the two moments. None of the three references shows a display. The instruction to adjust it comes in the final sentence.
-
-Watch　`7.62 s` The gesture　·　`8.75 s` Display on
-
-This clip　**Visual instruction following**　Omni **5.00**　·　MiniMax-H3 2.67
-
-<details>
-<summary>Full original prompt</summary>
-
-<p lang="en">@Image1, @Image2, and @Image3 show the same person. In a polished sci-fi animation style, @Image1&#39;s @Image1 begins with a neutral gaze. A pulsing sci-fi synth music track supports the setting. @Image2&#39;s @Image1 slowly tilts the head, scanning the horizon with focused intensity. Upon checking a display, @Image3&#39;s @Image1 shows a warm, wide smile. Suddenly, the expression shifts to surprise as if reacting to a new data readout. @Image1&#39;s @Image1 maintains an alert posture while glancing across the space ahead. During the remaining seconds, @Image2&#39;s @Image1 adds a measured pause, a small hand gesture to adjust a holographic interface, a controlled body turn, and a final steady pose, letting the action unfold clearly across the full ten-second duration.</p>
-
-</details>
-
-
-
-### I2VA　Image to video
-
-VABench · One starting image. Compare motion, camera and sound.
-
-
-#### Kiln fire　·　Camera and sound
-
-**A slow pullback reveals the potter’s workshop**
-
-![Kiln fire · Omni / MiniMax-H3 · A slow pullback reveals the potter’s workshop](pages/assets/comparison/kiln.webp)
-
-**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
-
-
-Omni pulls back from the fire to reveal the pots on the shelf, then the window mentioned in the prompt. The crackle softens as the camera retreats. H3 pushes in until the flames and brickwork fill the frame.
-
-> Prompt summary · A fire crackles in an old pottery workshop. Ceramics occasionally clink and a breeze comes in through the window.
-
-Look to the right as the window comes into view. Compare the crackle with the first two seconds, when the camera is closest to the fire.
-
-Watch　`0.35 s` Near the fire　·　`7.65 s` By the window
-
-This clip　**Visual QA score**　Omni **1.00**　·　MiniMax-H3 0.80
-
-<details>
-<summary>Full original prompt</summary>
-
-<p lang="en">In an ancient pottery workshop, the furnace fire crackles softly, occasionally punctuated by the clear clink of ceramics touching. The indoor soundscape is filled with warm reverberations, as the sound of flames bounces off the brick walls, creating a calm and focused atmosphere. Faintly audible in the background, the whisper of wind comes through the window, enhancing the sense of quiet within.</p>
-
-</details>
-
-
-#### Empty court　·　Sound layering
-
-**The bounce recedes with the ball**
-
-![Empty court · Omni / MiniMax-H3 · The bounce recedes with the ball](pages/assets/comparison/court.webp)
-
-**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
-
-
-The first impact sounds close. As the ball crosses the court, the last two bounces fade into the room in Omni. In H3, the final impact still rings out.
-
-> Prompt summary · A basketball bounces on a hardwood floor. Short, crisp impacts echo across the empty gym and gradually fade.
-
-Listen from the first bounce to the last. We compared RMS levels within each track using 0.49-second windows centered at 2.60 and 8.92 seconds. A larger drop means a quieter final bounce.
-
-Listen　`2.05 s` play each original track
-
-This clip　**First-to-last level drop · dB**　Omni **27.9**　·　MiniMax-H3 4.8
-
-<details>
-<summary>Full original prompt</summary>
-
-<p lang="en">In an indoor basketball court with a wooden floor, a basketball bounces lightly, producing crisp impact sounds. The rubber surface of the basketball collides with the hard wooden floor, creating short and powerful sounds accompanied by slight echoes. The rhythm of the bouncing ball is strong, and the sound spreads across the empty space, gradually fading away. Pay attention to the positioning of the sound source and the details of the reflected sound, ensuring that the sound propagation matches the spatial characteristics of the court.</p>
-
-</details>
-
-
-
-### T2VA　Text to video
-
-VABench · Text only, with a shared seed and 50 sampling steps.
-
-
-#### Storm front　·　Sense of scale
-
-**A lone figure gives the storm its scale**
-
-![Storm front · Omni / MiniMax-H3 · A lone figure gives the storm its scale](pages/assets/comparison/storm.webp)
-
-**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
-
-
-Omni keeps the figure low on the left and reveals two funnels at different depths across the plain. At the same moment, the forest below fills most of the H3 frame. Only the base of the storm is visible.
-
-> Prompt summary · A person on a cliff watches in awe as a massive tornado rips across the distant plains.
-
-Compare the sky above the horizon at 2.6 seconds. By 9.3 seconds both shots are wide. Notice how the tree on the right frames the storm in Omni.
-
-Watch　`2.62 s` The reveal　·　`9.30 s` Wide view
-
-<details>
-<summary>Full original prompt</summary>
-
-<p lang="en">A person stands at the edge of a cliff, watching a massive and powerful tornado tearing across the plains in the distance. His/her expression is not one of fear, but of profound and chilling awe.</p>
-
-</details>
-
-
-#### Whales overhead　·　Sound design
-
-**A whale call rises above the score**
-
-![Whales overhead · Omni / MiniMax-H3 · A whale call rises above the score](pages/assets/comparison/whales.webp)
-
-**[▶ Play the full comparison on the project page](https://everworld.games/en/omni/#showcase)**
-
-
-As one whale passes overhead, a second emerges between the towers. In Omni, a distinct call climbs above the rumble and falls away. In H3, the low call blends into the strings.
-
-> Prompt summary · Whales weave through clouds over a city. Their low songs echo between towers, punctuated by the scrape of fins against antennas.
-
-Play from 4.50 seconds on each track. Listen for the rising and falling pitch just as the whale crosses the skyline.
-
-Listen　`4.50 s` play each original track
-
-<details>
-<summary>Full original prompt</summary>
-
-<p lang="en">Gigantic whales weave through the clouds above the city, their deep, melodious songs echoing through the urban canyons. Occasionally, their fins graze the antennas of skyscrapers, producing a loud metallic scraping sound.</p>
-
-</details>
-
-
-
-References and prompts from [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [VABench](https://github.com/tanABCC/VABench) under Apache 2.0. Images and first frames are scaled to fit. Prompts are excerpted, summarized and translated. Kiln fire and Empty court come from a 20-case evaluation with different encoding pipelines. The text-only pairs share the English prompt, text embeddings and seed. The observations apply to the clips shown here.
-
+Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares one eight-step LoRA across both generators. HyperFlow H3 Flash is a separate compressed release. We show its INT8 version, which supports image, video and audio references. We include Pika and HyperFlow in the architecture comparison only. Comparable B1–B3 results were unavailable. [VA20 I2VA evaluation](docs/REGRESSION.md)
 
 
 
@@ -380,34 +159,14 @@ Across 300 matched pairs, **Omni scored higher on video technical quality (VTQ) 
 
 Seedance 2.0 leads these three models in video quality and entity fidelity. Omni scores higher on 5 metrics than the published Seedance 2.0 results.
 
-**How we ranked the models**　We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.org/html/2607.14189v1) with local results for Omni and H3. We ranked every available score per metric and averaged the 13 ranks for complete entries. Two video-only models lack audio scores. We reranked the four open models on their shared metrics. Both comparisons include this preview. Sample counts and review procedures vary, so the results apply only to the multi-reference comparisons shown here.
+<details>
+<summary><b>How we ranked the models</b></summary>
+
+We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.org/html/2607.14189v1) with local results for Omni and H3. We ranked every available score per metric and averaged the 13 ranks for complete entries. Two video-only models lack audio scores. We reranked the four open models on their shared metrics. Both comparisons include this preview. Sample counts and review procedures vary, so the results apply only to the multi-reference comparisons shown here.
+
+</details>
 
 [All 13 scores and paired confidence intervals](docs/MULTIREF.md) · [Download CSV](pages/data/multiref.csv)
-
-
-
-<a id="h3-comparison"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> True Omni architecture · One generalist, four modes
-
-**A single 33B generator can outperform a specialist.** Original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) uses FL2VA for text, first-frame and first-to-last-frame generation, then switches to Ref2VA for multimodal references. Omni covers all four modes with one model and ranks ahead of the dedicated Ref2VA model on multi-reference generation.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/arch-en.svg">
-  <img src="pages/assets/readme/arch-en.svg" alt="Architecture comparison: EverWorld-Omni-1.0 routes text, first frame, first + last frames and references to one 33B transformer; MiniMax-H3 uses FL2VA for the first three and Ref2VA for references" width="900">
-</picture>
-
-| Model | Generators | Text | First frame | First + last | References | Extra LoRAs |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | None |
-| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
-| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 task-specific |
-| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 shared |
-| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
-
-*Generator counts cover the distinct Transformer checkpoints needed for all four modes. We count LoRAs separately and exclude text encoders and VAEs.*
-
-Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares one eight-step LoRA across both generators. HyperFlow H3 Flash is a separate compressed release. We show its INT8 version, which supports image, video and audio references. We include Pika and HyperFlow in the architecture comparison only. Comparable B1–B3 results were unavailable. [VA20 I2VA evaluation](docs/REGRESSION.md)
 
 
 
@@ -438,6 +197,209 @@ Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares o
 | **Beyond** · Agentic video generation | Compose orchestrates space and scene rules. In Evolve, agents with memory and goals act on their own and keep the world changing. |
 
 [![EverWorld roadmap for Play, Compose and Evolve](pages/assets/everworld-series.webp)](https://everworld.games/en/guide/)
+
+
+
+<a id="showcase"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> Showcase
+
+Eight matched comparisons across three input modes. Both models start from the same inputs, original prompt and seed, then rewrite it separately. **Omni** on the left, original **MiniMax-H3** on the right. Clip scores are out of 5. [Play all 14 full comparisons on the project page](https://everworld.games/en/omni/#showcase)
+
+| Mode | Case | What to look for | Clip score · Omni / H3 |
+|:---|:---|:---|:---|
+| Ref2VA | [Velvet on stage](#velvet) | A new costume for the same character | Visual instruction following **5.00** / 2.67 |
+| Ref2VA | [Rehearsal](#laces) | Precise direction for each character | Visual instruction following **4.10** / 2.60 |
+| Ref2VA | [Underwater shutter](#reef) | Fine details survive the close-up | Detail preservation **5.00** / 4.00 |
+| Ref2VA | [Hologram](#orbit) | A gesture brings the display to life | Visual instruction following **5.00** / 2.67 |
+| I2VA | [Kiln fire](#kiln) | A slow pullback reveals the potter’s workshop | Visual QA score **1.00** / 0.80 |
+| I2VA | [Empty court](#court) | The bounce recedes with the ball | First-to-last level drop · dB **27.9** / 4.8 |
+| T2VA | [Storm front](#storm) | A lone figure gives the storm its scale | — |
+| T2VA | [Whales overhead](#whales) | A whale call rises above the score | — |
+
+
+### Ref2VA　Multi-reference
+
+One set of references fixes the characters, objects and setting.
+
+<a id="velvet"></a>
+
+**Velvet on stage　·　A new costume for the same character**
+
+[![Velvet on stage · Omni / MiniMax-H3 · A new costume for the same character](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
+
+Omni swaps the mushroom hat and green cape for dark velvet. The kitten keeps its orange and white markings as it turns from profile to close-up.
+
+<sub>`4.00 s` Profile　`9.08 s` Scroll reveal　·　[Play the dual-view clip](pages/assets/comparison/velvet.mp4)　·　[Stills](pages/assets/comparison/velvet.jpg)</sub>
+
+<details>
+<summary>Prompt and what to compare</summary>
+
+Pause at the scroll reveal. Omni matches the hat to the velvet coat, while H3 keeps the mushroom hat from the references.
+
+> @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat
+
+<p lang="en">@Image1, @Image2, and @Image3 show the same person. @Image1; Scene 1: A wide establishing shot in a toy animation style. A fairy-tale strings track supports the setting. @Image1 stands in the backstage of a small theater, framed by heavy, draped velvet curtains. @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat, maintaining a forward-facing posture with a neutral, curious expression. Scene 2: A medium shot. @Image2 slowly rotates to the left, peering into the dim theater wings with a side-facing posture. The dark metal buttons and a pendant catch the faint stage light. Scene 3: A close-up shot. @Image3 briskly turns back to face forward, shifting to an expression of calm determination. Detailed dark metal earrings and a brooch are visible on the velvet attire. Scene 4: A final holding shot. @Image1 reveals a small ornate scroll, holding it firmly. @Image1 maintains a stable, poised stance against the velvet backdrop, looking directly ahead with a subtle, confident smile.</p>
+
+</details>
+
+<a id="laces"></a>
+
+**Rehearsal　·　Precise direction for each character**
+
+[![Rehearsal · Omni / MiniMax-H3 · Precise direction for each character](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
+
+Omni gives the woman in image 2 the requested mint jacket and white pants, keeps her patterned scarf and has her kneel to tie the other dancer’s shoe.
+
+<sub>`4.04 s` Outfit　`4.68 s` Heel　`8.88 s` Laces　·　[Play the dual-view clip](pages/assets/comparison/laces.mp4)　·　[Stills](pages/assets/comparison/laces.jpg)</sub>
+
+<details>
+<summary>Prompt and what to compare</summary>
+
+At four seconds, the woman in H3 still wears black. In Omni, the close-up then follows her hands as she adjusts the heel and tightens the yellow laces.
+
+> @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.
+
+<p lang="en">@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a large industrial rehearsal room with raw architectural details and work lights, @Image1 slides one foot into @Image3. An ambient music track supports the setting. @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3. The sound of footsteps accompanies the action. @Image2 pulls the back of @Image3 into place and then tightens @Image3 firmly, with the focused lighting of the rehearsal space highlighting the action throughout the sequence.</p>
+
+</details>
+
+<a id="reef"></a>
+
+**Underwater shutter　·　Fine details survive the close-up**
+
+[![Underwater shutter · Omni / MiniMax-H3 · Fine details survive the close-up](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+
+Omni brings the character, camera and reef together from three images. Even as the camera covers the character’s face, the ear flaps and green scarf remain visible.
+
+<sub>`2.50 s` Wide shot　`7.33 s` Close-up　·　[Play the dual-view clip](pages/assets/comparison/reef.mp4)　·　[Stills](pages/assets/comparison/reef.jpg)</sub>
+
+<details>
+<summary>Prompt and what to compare</summary>
+
+Compare the close-up with image 1. Omni retains the hat and scarf. H3 reveals round ears and drops both accessories.
+
+> @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2
+
+<p lang="en">@Image1 is the person, @Image2 is the object, and @Image3 is the background. In a cartoon style, @Image1, who is @Image1, is exploring @Image3&#39;s underwater coral reef. @Image1 wears a purple adventure vest with orange trim and rounded boots. As the sequence continues, @Image1 says, &#34;This place makes the moment feel real&#34;. @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2, and presses the button on @Image2 to capture the surroundings.</p>
+
+</details>
+
+<a id="orbit"></a>
+
+**Hologram　·　A gesture brings the display to life**
+
+![Hologram · Omni / MiniMax-H3 · A gesture brings the display to life](pages/assets/comparison/orbit.webp)
+
+Both astronauts raise a hand. Eight seconds in, a cyan hologram lights up beside the fingertips in Omni. In H3, the hand moves through empty air.
+
+<sub>`7.62 s` The gesture　`8.75 s` Display on　·　[Play on the project page](https://everworld.games/en/omni/#showcase)</sub>
+
+<details>
+<summary>Prompt and what to compare</summary>
+
+Compare the two moments. None of the three references shows a display. The instruction to adjust it comes in the final sentence.
+
+> The astronaut reacts to new data, pauses, makes a small hand gesture to adjust a holographic interface, then turns and holds still.
+
+<p lang="en">@Image1, @Image2, and @Image3 show the same person. In a polished sci-fi animation style, @Image1&#39;s @Image1 begins with a neutral gaze. A pulsing sci-fi synth music track supports the setting. @Image2&#39;s @Image1 slowly tilts the head, scanning the horizon with focused intensity. Upon checking a display, @Image3&#39;s @Image1 shows a warm, wide smile. Suddenly, the expression shifts to surprise as if reacting to a new data readout. @Image1&#39;s @Image1 maintains an alert posture while glancing across the space ahead. During the remaining seconds, @Image2&#39;s @Image1 adds a measured pause, a small hand gesture to adjust a holographic interface, a controlled body turn, and a final steady pose, letting the action unfold clearly across the full ten-second duration.</p>
+
+</details>
+
+### I2VA　Image to video
+
+From one starting image. Compare motion, camera and sound.
+
+<a id="kiln"></a>
+
+**Kiln fire　·　A slow pullback reveals the potter’s workshop**
+
+![Kiln fire · Omni / MiniMax-H3 · A slow pullback reveals the potter’s workshop](pages/assets/comparison/kiln.webp)
+
+Omni pulls back from the fire to reveal the pots on the shelf, then the window mentioned in the prompt. The crackle softens as the camera retreats. H3 pushes in until the flames and brickwork fill the frame.
+
+<sub>`0.35 s` Near the fire　`7.65 s` By the window　·　[Play on the project page](https://everworld.games/en/omni/#showcase)</sub>
+
+<details>
+<summary>Prompt and what to compare</summary>
+
+Look to the right as the window comes into view. Compare the crackle with the first two seconds, when the camera is closest to the fire.
+
+> A fire crackles in an old pottery workshop. Ceramics occasionally clink and a breeze comes in through the window.
+
+<p lang="en">In an ancient pottery workshop, the furnace fire crackles softly, occasionally punctuated by the clear clink of ceramics touching. The indoor soundscape is filled with warm reverberations, as the sound of flames bounces off the brick walls, creating a calm and focused atmosphere. Faintly audible in the background, the whisper of wind comes through the window, enhancing the sense of quiet within.</p>
+
+</details>
+
+<a id="court"></a>
+
+**Empty court　·　The bounce recedes with the ball**
+
+![Empty court · Omni / MiniMax-H3 · The bounce recedes with the ball](pages/assets/comparison/court.webp)
+
+The first impact sounds close. As the ball crosses the court, the last two bounces fade into the room in Omni. In H3, the final impact still rings out.
+
+<sub>`2.05 s` listen to each original track　·　[Play on the project page](https://everworld.games/en/omni/#showcase)</sub>
+
+<details>
+<summary>Prompt and what to compare</summary>
+
+Listen from the first bounce to the last. We compared RMS levels within each track using 0.49-second windows centered at 2.60 and 8.92 seconds. A larger drop means a quieter final bounce.
+
+> A basketball bounces on a hardwood floor. Short, crisp impacts echo across the empty gym and gradually fade.
+
+<p lang="en">In an indoor basketball court with a wooden floor, a basketball bounces lightly, producing crisp impact sounds. The rubber surface of the basketball collides with the hard wooden floor, creating short and powerful sounds accompanied by slight echoes. The rhythm of the bouncing ball is strong, and the sound spreads across the empty space, gradually fading away. Pay attention to the positioning of the sound source and the details of the reflected sound, ensuring that the sound propagation matches the spatial characteristics of the court.</p>
+
+</details>
+
+### T2VA　Text to video
+
+Text only, with a shared seed and 50 sampling steps.
+
+<a id="storm"></a>
+
+**Storm front　·　A lone figure gives the storm its scale**
+
+![Storm front · Omni / MiniMax-H3 · A lone figure gives the storm its scale](pages/assets/comparison/storm.webp)
+
+Omni keeps the figure low on the left and reveals two funnels at different depths across the plain. At the same moment, the forest below fills most of the H3 frame. Only the base of the storm is visible.
+
+<sub>`2.62 s` The reveal　`9.30 s` Wide view　·　[Play on the project page](https://everworld.games/en/omni/#showcase)</sub>
+
+<details>
+<summary>Prompt and what to compare</summary>
+
+Compare the sky above the horizon at 2.6 seconds. By 9.3 seconds both shots are wide. Notice how the tree on the right frames the storm in Omni.
+
+> A person on a cliff watches in awe as a massive tornado rips across the distant plains.
+
+<p lang="en">A person stands at the edge of a cliff, watching a massive and powerful tornado tearing across the plains in the distance. His/her expression is not one of fear, but of profound and chilling awe.</p>
+
+</details>
+
+<a id="whales"></a>
+
+**Whales overhead　·　A whale call rises above the score**
+
+![Whales overhead · Omni / MiniMax-H3 · A whale call rises above the score](pages/assets/comparison/whales.webp)
+
+As one whale passes overhead, a second emerges between the towers. In Omni, a distinct call climbs above the rumble and falls away. In H3, the low call blends into the strings.
+
+<sub>`4.50 s` listen to each original track　·　[Play on the project page](https://everworld.games/en/omni/#showcase)</sub>
+
+<details>
+<summary>Prompt and what to compare</summary>
+
+Play from 4.50 seconds on each track. Listen for the rising and falling pitch just as the whale crosses the skyline.
+
+> Whales weave through clouds over a city. Their low songs echo between towers, punctuated by the scrape of fins against antennas.
+
+<p lang="en">Gigantic whales weave through the clouds above the city, their deep, melodious songs echoing through the urban canyons. Occasionally, their fins graze the antennas of skyscrapers, producing a loud metallic scraping sound.</p>
+
+</details>
+
+
+<sub>References and prompts from [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [VABench](https://github.com/tanABCC/VABench) under Apache 2.0, scaled to fit and excerpted. Kiln fire and Empty court come from a 20-case evaluation with different encoding pipelines.</sub>
 
 
 
