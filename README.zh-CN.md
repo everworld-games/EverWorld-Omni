@@ -409,6 +409,18 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 本次预览提供 50 步 Base 的推理代码与权重。Turbo 与 PE-1.0 仍在训练中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
 
+### 引用
+
+```bibtex
+@misc{everworldomni2026,
+  title        = {EverWorld-Omni-1.0: An All-in-One Open Multimodal Video Foundation Model},
+  author       = {EverWorld Team},
+  year         = {2026},
+  howpublished = {\url{https://github.com/everworld-games/EverWorld-Omni}},
+  note         = {33B unified backbone for text, first-frame, keyframe and multimodal-reference audio-video generation}
+}
+```
+
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 
 <div align="center"><sub><a href="https://everworld.games/zh/omni/">everworld.games</a>　·　<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a>　·　<a href="#multiref">评测榜单</a>　·　<a href="docs/TECHNICAL_NOTES.md">技术说明</a>　·　<a href="docs/MULTIREF.md">完整 MultiRef 结果</a></sub></div>

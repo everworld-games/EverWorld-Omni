@@ -409,6 +409,18 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 
 This preview ships the inference SDK and the 50-step Base weights. Turbo and PE-1.0 are still training. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
 
+### Citation
+
+```bibtex
+@misc{everworldomni2026,
+  title        = {EverWorld-Omni-1.0: An All-in-One Open Multimodal Video Foundation Model},
+  author       = {EverWorld Team},
+  year         = {2026},
+  howpublished = {\url{https://github.com/everworld-games/EverWorld-Omni}},
+  note         = {33B unified backbone for text, first-frame, keyframe and multimodal-reference audio-video generation}
+}
+```
+
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 
 <div align="center"><sub><a href="https://everworld.games/en/omni/">everworld.games</a>　·　<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a>　·　<a href="#multiref">Benchmarks</a>　·　<a href="docs/TECHNICAL_NOTES.md">Technical notes</a>　·　<a href="docs/MULTIREF.md">Full MultiRef results</a></sub></div>
