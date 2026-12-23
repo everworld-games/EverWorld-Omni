@@ -31,12 +31,9 @@
 
 <table>
 <tr>
-<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/chip.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>一个模型，四种输入</b><br><br>文本、首帧、首尾帧、多模态参考<br>全部走同一个 <b>33B</b> 主干<br><sub>无需在两个专用模型间切换，也不加载任何 LoRA</sub></td>
-<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/film.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>画面与声音，一次生成</b><br><br>24 fps 视频 + 32 kHz 立体声<br>对白、音效与配乐<b>同步产出</b><br><sub>单次 4–15 秒，50 步 Euler 采样，声画天然对齐</sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/ranking.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>开放模型第一</b><br><br>MultiRef-Compass 开放榜 <b>第 1</b><br>开闭源综合 <b>第 3 / 8</b><br><sub>BC、SC、SCA 三项取得开闭源全场第一</sub></td>
-<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/layers.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>通用模型胜过专用模型</b><br><br>13 项指标 <b>9 项</b>超越 MiniMax-H3 Ref2VA<br>画面技术质量 <b>203 胜 97 负</b><br><sub>300 组同题对照，相同参考图与随机种子</sub></td>
+<td align="center" width="33%"><img src="pages/assets/readme/icons/chip.svg" width="19" height="19" align="absmiddle" alt=""> <b>一个模型，四种输入</b><br>文本 · 首帧 · 首尾帧 · 多模态参考<br><sub>共用 <b>33B</b> 主干，无需切换或加 LoRA</sub></td>
+<td align="center" width="33%"><img src="pages/assets/readme/icons/film.svg" width="19" height="19" align="absmiddle" alt=""> <b>画面与声音同出</b><br><b>24 fps</b> 视频 + <b>32 kHz</b> 立体声<br><sub>对白、音效与配乐同步产出，声画天然对齐</sub></td>
+<td align="center" width="34%"><img src="pages/assets/readme/icons/layers.svg" width="19" height="19" align="absmiddle" alt=""> <b>通用模型胜过专用</b><br>13 项中 <b>9 项</b>超越 H3 Ref2VA<br><sub>300 组同题对照，画质 <b>203 胜 97 负</b></sub></td>
 </tr>
 </table>
 

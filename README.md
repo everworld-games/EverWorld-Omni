@@ -31,12 +31,9 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 
 <table>
 <tr>
-<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/chip.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>One model, four inputs</b><br><br>Text, first frame, keyframe pair, references<br>all route to one <b>33B</b> backbone<br><sub>No switching between specialist models, no task-specific LoRAs</sub></td>
-<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/film.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>Picture and sound in one pass</b><br><br>24 fps video + 32 kHz stereo<br>dialogue, effects and score <b>generated together</b><br><sub>4–15 seconds per request, 50 Euler steps, aligned by construction</sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/ranking.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>First among open models</b><br><br>MultiRef-Compass open board <b>#1</b><br>overall <b>#3 of 8</b><br><sub>Best in class across open and closed models on BC, SC and SCA</sub></td>
-<td width="50%" valign="top" align="center"><img src="pages/assets/readme/icons/layers.svg" width="34" height="34" align="absmiddle" alt=""><br><br><b>The generalist beats the specialist</b><br><br><b>9 of 13</b> metrics ahead of MiniMax-H3 Ref2VA<br>video quality <b>203 wins to 97</b><br><sub>300 matched pairs, same references and seed</sub></td>
+<td align="center" width="33%"><img src="pages/assets/readme/icons/chip.svg" width="19" height="19" align="absmiddle" alt=""> <b>One model, four inputs</b><br>Text · First frame · Keyframes · Refs<br><sub>One <b>33B</b> backbone, no switching, no LoRAs</sub></td>
+<td align="center" width="33%"><img src="pages/assets/readme/icons/film.svg" width="19" height="19" align="absmiddle" alt=""> <b>Picture and sound together</b><br><b>24 fps</b> video + <b>32 kHz</b> stereo<br><sub>Dialogue, effects and score, aligned by design</sub></td>
+<td align="center" width="34%"><img src="pages/assets/readme/icons/layers.svg" width="19" height="19" align="absmiddle" alt=""> <b>Beats the specialist</b><br><b>9 of 13</b> metrics ahead of H3 Ref2VA<br><sub>300 matched pairs, video quality <b>203–97</b></sub></td>
 </tr>
 </table>
 
