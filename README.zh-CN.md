@@ -29,13 +29,10 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/spark-dark.svg"><img src="pages/assets/readme/icons/spark.svg" width="28" height="28" align="absmiddle" alt=""></picture> 亮点
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="pages/assets/readme/icons/chip.svg" width="19" height="19" align="absmiddle" alt=""> <b>一个模型，四种输入</b><br>文本 · 首帧 · 首尾帧 · 多模态参考<br><sub>共用 <b>33B</b> 主干，无需切换或加 LoRA</sub></td>
-<td align="center" width="33%"><img src="pages/assets/readme/icons/film.svg" width="19" height="19" align="absmiddle" alt=""> <b>画面与声音同出</b><br><b>24 fps</b> 视频 + <b>32 kHz</b> 立体声<br><sub>对白、音效与配乐同步产出，声画天然对齐</sub></td>
-<td align="center" width="34%"><img src="pages/assets/readme/icons/layers.svg" width="19" height="19" align="absmiddle" alt=""> <b>通用模型胜过专用</b><br>13 项中 <b>9 项</b>超越 H3 Ref2VA<br><sub>300 组同题对照，画质 <b>203 胜 97 负</b></sub></td>
-</tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/highlights-zh-dark.svg">
+  <img src="pages/assets/readme/highlights-zh.svg" alt="四种输入一个模型：T2VA、I2VA、FL2VA、REF2VA 共用一个 33B 生成主干；画面与声音一次生成：24 fps 视频加 32 kHz 立体声；通用模型胜过专用模型：13 项指标中 9 项领先 H3 Ref2VA，300 组同题对照画质 203 胜 97 负" width="900">
+</picture>
 
 
 

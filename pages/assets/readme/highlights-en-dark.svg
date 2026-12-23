@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="212" viewBox="0 0 900 212" role="img" aria-label="EverWorld-Omni-1.0 highlights">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071119"/><stop offset="1" stop-color="#0e2535"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0" r="0.9"><stop offset="0" stop-color="#1d4a5c" stop-opacity=".42"/><stop offset="1" stop-color="#1d4a5c" stop-opacity="0"/></radialGradient>
+<clipPath id="clip"><rect x="0.75" y="0.75" width="898.5" height="210.5" rx="20"/></clipPath>
+</defs>
+<rect x="0.75" y="0.75" width="898.5" height="210.5" rx="20" fill="url(#bg)"/>
+<g clip-path="url(#clip)"><rect width="900" height="212" fill="url(#glow)"/></g>
+<rect x="0.75" y="0.75" width="898.5" height="210.5" rx="20" fill="none" stroke="#16303f" stroke-width="1.5"/>
+<g transform="translate(160.7,40)" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.6" stroke="#89a0a8" stroke-width="1.8"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1.1" stroke="#a5ebd2" stroke-width="1.8"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3" stroke="#89a0a8" stroke-width="1.8"/></g>
+<text x="172.7" y="95" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="16.5" font-weight="650" fill="#eff5ee">Four inputs, one model</text>
+<text x="172.7" y="124" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#a5ebd2">T2VA · I2VA · FL2VA · REF2VA</text>
+<text x="172.7" y="152" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12.5" fill="#89a0a8">A single 33B generation backbone</text>
+<text x="172.7" y="173" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12.5" fill="#89a0a8">No switching, no extra LoRAs</text>
+<line x1="311.3" y1="38" x2="311.3" y2="174" stroke="#16303f" stroke-width="1"/>
+<g transform="translate(438.0,40)" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.8" width="18" height="14.4" rx="3.2" stroke="#89a0a8" stroke-width="1.8"/><path d="M10.1 9.5v5l4.6-2.5Z" fill="#a5ebd2" stroke="#a5ebd2" stroke-width="1.2"/></g>
+<text x="450.0" y="95" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="16.5" font-weight="650" fill="#eff5ee">Picture and sound together</text>
+<text x="450.0" y="124" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#a5ebd2">24 fps video + 32 kHz stereo</text>
+<text x="450.0" y="152" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12.5" fill="#89a0a8">Dialogue, effects and score at once</text>
+<text x="450.0" y="173" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12.5" fill="#89a0a8">Aligned by construction</text>
+<line x1="588.7" y1="38" x2="588.7" y2="174" stroke="#16303f" stroke-width="1"/>
+<g transform="translate(715.3,40)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3 20.8 7.9 12 12.5 3.2 7.9Z" stroke="#a5ebd2" stroke-width="1.8"/><path d="M3.2 12 12 16.6 20.8 12" stroke="#89a0a8" stroke-width="1.8"/><path d="M3.2 16.2 12 20.8 20.8 16.2" stroke="#89a0a8" stroke-width="1.8"/></g>
+<text x="727.3" y="95" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="16.5" font-weight="650" fill="#eff5ee">Beats the specialist</text>
+<text x="727.3" y="124" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#a5ebd2">Ahead on 9 of 13 metrics</text>
+<text x="727.3" y="152" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12.5" fill="#89a0a8">Against H3's dedicated Ref2VA model</text>
+<text x="727.3" y="173" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12.5" fill="#89a0a8">300 pairs, video quality 203–97</text>
+</svg>
