@@ -1,0 +1,16 @@
+# Starter LoRA Recipe 3: Camera Choreography & Spatial Motion (I2VA / FL2VA / T2VA)
+# Lightweight rank-16 adapter tuned on Turbo 6-step or Base 50-step trajectories.
+name: omni_camera_choreography
+model_id: EverWorld/EverWorld-Omni-1.0-Turbo
+latent_dataset_dir: ./data/latents_camera
+output_dir: ./outputs/lora_camera_choreography
+rank: 16
+alpha: 16
+learning_rate: 5.0e-5
+max_steps: 400
+grad_accum: 4
+video_shift: 12.0
+audio_shift: 3.0
+gradient_checkpointing: true
+log_every: 20
+target_modules: [attn.to_q, attn.to_k, attn.to_v, attn.to_out.0, ff.net.2]

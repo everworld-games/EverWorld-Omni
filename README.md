@@ -17,9 +17,11 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 |:---:|:---:|:---:|:---:|
 | Open models<br><sub>7 shared video metrics</sub> | Overall<br><sub>Mean rank on 13 metrics</sub> | Metrics ahead of H3<br><sub>Higher mean than Ref2VA</sub> | Parameters<br><sub>One unified backbone</sub> |
 
-**[Project Page](https://everworld.games/en/omni/)　·　[News](#news)　·　[Weights](#weights)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref)　·　[Quickstart](#quickstart)　·　[Roadmap](#roadmap)　·　[Showcase](#showcase)　·　[简体中文](README.zh-CN.md)**
+**[Project Page](https://everworld.games/en/omni/)　·　[News](#news)　·　[Weights](#weights)　·　[ComfyUI](docs/COMFYUI.md)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref)　·　[Quickstart](#quickstart)　·　[VRAM & Speed](docs/VRAM_BENCHMARK.md)　·　[Community & FAQ](docs/FAQ.md)　·　[简体中文](README.zh-CN.md)**
 
-<sub>MultiRef-Compass B1–B3 · Our multi-reference comparison covers four open models and 8 complete entries overall. The 50-step Base weights are live on Hugging Face.</sub>
+<sub>First among open models and #3 overall in MultiRef-Compass B1–B3 multi-reference evaluation (4 open models, 8 complete entries). 50-step Base, 6-step Turbo, and ComfyUI single-file packaging & workflows are ready.</sub>
+
+<sub>**Territory & Licence Notice**: Fine-tuned from MiniMax-H3. Model weights are governed by the MiniMax H3 Community License Agreement and are available only in the Applicable Territory (**excluding the EU, UK, Republic of Korea, and USA**). The SDK and scripts are Apache-2.0.</sub>
 
 
 </div>
@@ -29,6 +31,7 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/news-dark.svg"><img src="pages/assets/readme/icons/news.svg" width="28" height="28" align="absmiddle" alt=""></picture> News
 
+- **2026-12-24** · **6-step Turbo** ([EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)) completed full 300-case MultiRef-Compass evaluation and Diffusers packaging; **ComfyUI single-file weights (`bf16` / `fp8_scaled` / `int8_convrot`) + four verified workflows**, L20Z VRAM & latency benchmarks, and LoRA training recipes are now live.
 - **2026-12-23** · EverWorld-Omni-1.0 is open: the inference SDK and the 50-step Base weights are on [GitHub](https://github.com/everworld-games/EverWorld-Omni) and [Hugging Face](https://huggingface.co/EverWorld/EverWorld-Omni-1.0).
 - **2026-12-21** · The [EverWorld Omni 1.0 project page](https://everworld.games/en/omni/) goes live.
 - **2026-12-09** · EverWorld 1.0 (1.5B) is released, first overall and first in interaction among six models at or below 2B on [WBench Navi](https://everworld.games/en/#wbench).
@@ -43,10 +46,13 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
   - [x] Inference SDK and `everworld-omni` CLI
   - [x] Diffusers weights on Hugging Face
   - [x] Local Gradio interface
-  - [x] Weight verifier and native-to-Diffusers converter
-  - [x] MultiRef-Compass results with per-metric CSV
+  - [x] Weight verifier, native-to-Diffusers and ComfyUI single-file converters
+  - [x] MultiRef-Compass 300-case results with per-metric CSV
 - EverWorld-Omni-1.0-Turbo (6-step)
-  - [ ] Weights
+  - [x] Weights, 6-step renoise SDK support and 300-case MultiRef-Compass report
+- ComfyUI & ecosystem
+  - [x] ComfyUI single-file packaging (`bf16` / `fp8_scaled` / `int8_convrot`) and four workflow JSONs
+  - [x] LoRA training script and three starter recipes
 - EverWorld-Omni-PE-1.0 (prompt model)
   - [ ] Weights
 
@@ -88,25 +94,30 @@ In our MultiRef-Compass B1–B3 multi-reference comparison, Omni ranks #1 among 
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> Models and weights
 
-The Diffusers weights for the 50-step Base live on Hugging Face at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0). The text encoder, tokenizer, processor and both VAEs load from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). Omni replaces only the unified generation backbone.
+Both the 50-step Base and the 6-step Turbo ship as a single unified 33B generation backbone. The text encoder, tokenizer, processor and both VAEs load directly from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). ComfyUI users keep their existing H3 encoders and VAEs and drop in one Omni file to replace both FL2VA and Ref2VA.
 
 | Model | Parameters | Input → Output | Status |
 |:---|:---|:---|:---|
-| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · generation backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Download after accepting the licence</sub> |
-| **EverWorld-Omni-1.0-Turbo**<br><sub>6-step few-step · generation backbone</sub> | 33B dense<br><sub>same architecture as Base</sub> | The same four modes<br>→ same output, sampling cut to 6 steps | Distillation in progress<br><sub>Weights not yet released</sub> |
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Download after accepting the licence</sub> |
+| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6-step few-step · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | The same four modes<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>Full 300-case MultiRef-Compass report</sub> |
+| **ComfyUI Single-File Weights**<br><sub>`bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>~33.6 GB / 61.73 GiB</sub> | Load the same file in both FL2VA & Ref2VA slots<br>→ 4 verified workflow JSONs included | **Ready**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>Any compatible VLM can rewrite prompts today</sub> |
 
 Sign in to load the model directly, or download it once and run offline.
 
 ```bash
 hf auth login
+# 50-step Base
 hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
 python scripts/verify_weights.py "$OMNI_BASE"
+# 6-step Turbo
+hf download EverWorld/EverWorld-Omni-1.0-Turbo --local-dir "$OMNI_TURBO"
+python scripts/verify_weights.py "$OMNI_TURBO"
 ```
 
 `verify_weights.py` checks configuration, routing, names, headers, precision and manifest coverage. Add `--sha256` to read all 66,280,504,248 bytes and compare every shard against its checksum.
 
-[SHA-256 manifest](docs/SHA256SUMS)　·　[Shard sizes and package layout](docs/WEIGHTS.md)　·　[Conversion and inference notes](docs/TECHNICAL_NOTES.md)
+[ComfyUI single-file & 4 workflows](docs/COMFYUI.md)　·　[VRAM & speed table](docs/VRAM_BENCHMARK.md)　·　[SHA-256 manifest](docs/SHA256SUMS)　·　[Shard layout](docs/WEIGHTS.md)　·　[Conversion notes](docs/TECHNICAL_NOTES.md)
 
 
 
@@ -139,13 +150,13 @@ Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares o
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> Competing with the world's leading video models
 
-**First among open models and third overall in our MultiRef-Compass comparison.** Only Seedance 2.0 and Gemini-Omni rank higher. Across 13 metrics, Omni ranks ahead of Kling 3.0, HappyHouse 1.1, MiniMax-H3, Wan 2.7 and Vidu Q3-Mix.
+**First among open models and third overall in our MultiRef-Compass multi-reference comparison.** Only Seedance 2.0 and Gemini-Omni rank higher. Across 13 metrics, Omni ranks ahead of Kling 3.0, HappyHouse 1.1, MiniMax-H3, Wan 2.7 and Vidu Q3-Mix.
 
 ![Overall · Mean rank across 13 metrics, lower is better](pages/assets/feature/overall-en.png)
 
 Omni completed **300/300** generations. Using the two-decimal values above, the gap between Omni (3.69) and second-place Gemini-Omni (3.62) is **0.07** in mean rank. That difference alone tells us neither the size of a quality gap nor its statistical significance.
 
-### First among open models
+### First among open models in MultiRef-Compass multi-reference comparison
 
 Across the seven video metrics shared by all four open models, **Omni leads with a mean rank of 1.43**, followed by MiniMax-H3 Ref2VA, SkyReels-V3 and Wan2.1-VACE.
 
@@ -174,7 +185,25 @@ We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.o
 
 </details>
 
-[All 13 scores and paired confidence intervals](docs/MULTIREF.md) · [Download CSV](pages/data/multiref.csv)
+[All 13 scores and paired confidence intervals](docs/MULTIREF.md) · [Download Base CSV](pages/data/multiref.csv)
+
+### 6-Step Turbo: 300-case matched comparison (honest tradeoffs)
+
+**EverWorld-Omni-1.0-Turbo** (6 shifted stochastic renoise steps) completed all **300/300** MultiRef-Compass B1–B3 cases with zero permanent failures, achieving a 9-metric judge mean of **4.5272** (close to 50-step Base at 4.5414 and ahead of MiniMax-H3 Ref at 4.4941). Against 50-step Base on matched pairs, 6-step Turbo significantly leads on video quality (`VTQ`), audio quality (`ATQ`), and lip sync (`SLS`) with perfect `SC = 5.0000`, while 50-step Base remains stronger on entity fidelity (`EF`), binding (`BC`), detail preservation (`DP`), anatomy/physics (`AQ`), and temporal ordering (`TO`).
+
+| Metric | 6-step Turbo | 50-step Base | vs Base Δ (95% CI) | MiniMax-H3 Ref | Takeaway |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `VTQ` | **0.2173** | 0.2141 | **+0.0032** [+0.0013, +0.0051] | 0.2027 | Video quality · 6-step significantly ahead of Base & H3 |
+| `ATQ` | **7.4695** | 7.4222 | **+0.0472** [+0.0037, +0.0910] | 7.4254 | Audio quality · 6-step significantly ahead of Base |
+| `SLS` | **4.2628** | 4.1659 | **+0.2068** [+0.0703, +0.3422] | 4.0723 | Lip sync · 6-step significantly ahead of Base & H3 |
+| `SC` | **5.0000** | 4.9798 | +0.0204 [+0.0000, +0.0612] | 4.7055 | Sound source · perfect 5.0000, ahead of H3 |
+| `EF` | **0.5874** | 0.6024 | **-0.0164** [-0.0247, -0.0081] | 0.5997 | Entity fidelity · 50-step Base stronger |
+| `BC` | **4.8533** | 4.9300 | **-0.0767** [-0.1233, -0.0333] | 4.9044 | Binding · 50-step Base stronger |
+| `DP` | **4.1872** | 4.3196 | **-0.1324** [-0.2565, -0.0100] | 4.2324 | Detail preservation · 50-step Base stronger |
+| `AQ` | **3.6267** | 3.7333 | -0.1067 [-0.2200, +0.0083] | 3.7500 | Anatomy & physics · 50-step Base slightly stronger |
+| `TO` | **4.6771** | 4.7511 | -0.0419 [-0.1488, +0.0651] | 4.8097 | Temporal ordering · 50-step Base stronger |
+
+[All 13 Turbo paired metrics & 95% CIs](docs/MULTIREF_TURBO.md) · [Download Turbo CSV](pages/data/multiref_turbo.csv)
 
 
 
@@ -188,7 +217,11 @@ Use Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. Run from t
 # 1 · Install the SDK
 python -m pip install -e ".[ui]"
 
-# 2 · Generate a 10-second clip with sound, straight from Hugging Face
+# 2 · Generate a 10-second clip with 6-step Turbo (fast) or 50-step Base
+everworld-omni --variant turbo --model-id EverWorld/EverWorld-Omni-1.0-Turbo \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 6 --seed 42 --out "$HOME/omni-outputs/rain_turbo.mp4"
+
 everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
   --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
   --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
@@ -228,13 +261,13 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 | `--out` | required | Output MP4 path |
 | `--model-id` | `EverWorld/EverWorld-Omni-1.0` | Hugging Face repo id or local model directory |
 | `--base-components` | `MiniMaxAI/MiniMax-H3` | Repo or local directory for the shared encoders and VAEs |
-| `--variant` | `base` | Model variant; only the 50-step Base is published |
+| `--variant` | `base` | Model variant: `base` (50-step) or `turbo` (6-step) |
 | `--duration` | `10.0` | Target length in seconds, 4 to 15 |
 | `--height` · `--width` | model default | Output size in pixels |
 | `--first-frame` | — | First keyframe image for I2VA and FL2VA |
 | `--last-frame` | — | Last keyframe image for FL2VA |
 | `--ref` | — | Reference media, repeatable, in prompt order; prefix `image:` `video:` `av:` or `audio:`, otherwise the extension decides |
-| `--steps` | `50` | Sampling steps |
+| `--steps` | `50` / `6` | Sampling steps (defaults to 50 for `base`, 6 for `turbo`) |
 | `--seed` | `42` | Random seed |
 | `--cpu-offload` | off | Diffusers model CPU offload for smaller GPUs |
 | `--save-prompt` | — | File for the prompt actually sent to the model |
@@ -249,7 +282,9 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 | Argument | Default | Description |
 |:---|:---|:---|
 | `--output-dir` | required | Directory for generated MP4 files |
-| `--base-model` | `EverWorld/EverWorld-Omni-1.0` | Model repo or local directory |
+| `--base-model` | `EverWorld/EverWorld-Omni-1.0` | 50-step Base repo or local directory |
+| `--turbo-model` | `EverWorld/EverWorld-Omni-1.0-Turbo` | 6-step Turbo repo or local directory |
+| `--variant` | `base` | Initial UI variant (`base` or `turbo`) |
 | `--host` | `127.0.0.1` | Interface address |
 | `--port` | `7860` | Interface port |
 
@@ -492,11 +527,22 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 
 
 
+<a id="community"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/spark-dark.svg"><img src="pages/assets/readme/icons/spark.svg" width="28" height="28" align="absmiddle" alt=""></picture> Community & Ecosystem
+
+- **ComfyUI single-file & workflows**: [ComfyUI Guide](docs/COMFYUI.md) · [`comfyui/workflows/`](comfyui/workflows/) (T2VA / I2VA / FL2VA / REF2VA templates loading one unified Omni file in both FL2VA and Ref2VA slots)
+- **LoRA training & starter recipes**: Because Omni matches the MiniMax-H3 transformer geometry, one LoRA applies across all four modes. Use `scripts/train_lora.py` (dual PEFT + ComfyUI LoRA export) and three starter configs in [`configs/lora_examples/`](configs/lora_examples/); see [LoRA Training Guide](docs/LORA_TRAINING.md)
+- **FAQ & commercial eligibility**: [FAQ](docs/FAQ.md) (MiniMax H3 Community License commercial terms, territory scope, RTX 4090/5090 VRAM setup)
+- **Community works & discussion**: Share quantizations, LoRAs, workflows and clips in [GitHub Discussions](https://github.com/everworld-games/EverWorld-Omni/discussions) to be featured in [Community Works](docs/COMMUNITY.md)
+
+
+
 <a id="scope-and-license"></a>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> Scope and license
 
-This release ships the inference SDK and the 50-step Base weights. Turbo and PE-1.0 are still training. The examples run independently of both. The SDK uses [Apache-2.0](LICENSE). The MiniMax H3 Community License Agreement in the model package governs the Base weights. See [NOTICE](NOTICE).
+This release ships the inference SDK, 50-step Base weights, 6-step Turbo weights, ComfyUI single-file converters & four workflows, and LoRA training scripts. EverWorld-Omni-PE-1.0 is still training. The SDK uses [Apache-2.0](LICENSE). Both Base and Turbo weights are fine-tuned from `MiniMaxAI/MiniMax-H3` and are governed by the MiniMax H3 Community License Agreement (**excluding the EU, UK, Republic of Korea, and USA**). See [NOTICE](NOTICE) and [FAQ](docs/FAQ.md).
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 

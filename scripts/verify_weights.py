@@ -1,4 +1,4 @@
-"""Validate a local EverWorld-Omni-1.0 Base package with the Python standard library."""
+"""Validate a local EverWorld-Omni-1.0 (Base or Turbo) package with the Python standard library."""
 
 import argparse
 from collections import Counter
@@ -69,10 +69,14 @@ def inspect_package(root, full=False):
         component = graph[key][2]
         check(component["pretrained_model_name_or_path"] == "MiniMaxAI/MiniMax-H3"
               and component["subfolder"] == key, f"Unexpected shared component {key}")
+    stochastic_flags = []
     for name, shift in (("scheduler", 12), ("audio_scheduler", 3)):
         scheduler = read_json(root / name / "scheduler_config.json")
         check(scheduler["_class_name"] == "MiniMaxH3Scheduler" and scheduler["shift"] == shift
               and graph[name][2]["subfolder"] == name, f"Unexpected {name} configuration")
+        stochastic_flags.append(bool(scheduler.get("stochastic_sampling", False)))
+    check(len(set(stochastic_flags)) == 1, "Video and audio schedulers disagree on stochastic_sampling")
+    variant = "turbo" if stochastic_flags[0] else "base"
     check(digest(root / "LICENSE") == LICENSE_HASH, "Unexpected H3 license")
     check("MiniMax H3 Community License Agreement" in (root / "NOTICE").read_text(), "Missing notice")
     hashes = {}
@@ -97,14 +101,15 @@ def inspect_package(root, full=False):
     check(data_bytes == index["metadata"]["total_size"] == 66_280_430_080, "Tensor byte count differs")
     check(params == 33_122_992_896 and types == {"F32": 12, "BF16": 626}, "Precision or parameter count differs")
     return dict(shards=shards, total_bytes=sum(s["bytes"] for s in shards), parameters=params,
-                tensor_bytes=data_bytes, keys=len(mapping), dtypes=dict(types))
+                tensor_bytes=data_bytes, keys=len(mapping), dtypes=dict(types), variant=variant)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path, help="Base package containing transformer/ and both schedulers")
+    parser.add_argument("root", type=Path, help="Model package containing transformer/ and both schedulers")
     parser.add_argument("--sha256", action="store_true", help="Read all 66.28 GB to compare shard hashes")
     args = parser.parse_args()
     result = inspect_package(args.root, full=args.sha256)
-    print(f"Base · {len(result['shards'])} shards · {result['keys']} keys · {result['total_bytes']:,} bytes")
+    label = "Turbo (6-step)" if result["variant"] == "turbo" else "Base (50-step)"
+    print(f"{label} · {len(result['shards'])} shards · {result['keys']} keys · {result['total_bytes']:,} bytes")
     print("Shard hashes verified." if args.sha256 else "Headers and manifest verified. Shard hashes not recomputed.")

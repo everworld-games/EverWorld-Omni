@@ -1,8 +1,11 @@
-# EverWorld-Omni-1.0 · 50-step Base weights
+# EverWorld-Omni-1.0 · Base & 6-Step Turbo Weights
 
-[Overview](../README.md) · [SHA-256 manifest](SHA256SUMS) · [Machine-readable shard inventory](../pages/data/weights.json) · [Conversion notes](TECHNICAL_NOTES.md)
+[Overview](../README.md) · [ComfyUI Single-File Guide](COMFYUI.md) · [VRAM & Speed](VRAM_BENCHMARK.md) · [SHA-256 manifest](SHA256SUMS) · [Machine-readable shard inventory](../pages/data/weights.json) · [Conversion notes](TECHNICAL_NOTES.md)
 
-**Availability** · The Diffusers transformer is published at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0). The repository is gated: accept the MiniMax H3 Community License Agreement, then run `hf auth login` so downloads are authorised. Load it directly with `--model-id EverWorld/EverWorld-Omni-1.0`, or fetch a local copy with `hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"`.
+**Availability** · Diffusers transformer packages live on Hugging Face at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) (50-step Base) and [`EverWorld/EverWorld-Omni-1.0-Turbo`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo) (6-step Turbo). Both repositories are gated under the MiniMax H3 Community License Agreement (**excluding the EU, UK, Republic of Korea, and USA**). Accept the licence, run `hf auth login`, and load directly or download locally.
+
+- **ComfyUI single-file weights** (`bf16`, `fp8_scaled`, `int8_convrot`) and four workflow JSONs: see [ComfyUI Guide](COMFYUI.md).
+- **ModelScope mirror** (for fast downloads in China): upload/mirror tooling is included in `scripts/upload_modelscope.py`.
 
 ## Contents
 

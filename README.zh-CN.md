@@ -17,9 +17,11 @@
 |:---:|:---:|:---:|:---:|
 | 开放模型<br><sub>7 项共有视频指标</sub> | 开闭源综合<br><sub>13 项平均名次</sub> | 指标领先原版 H3<br><sub>均分高于 Ref2VA</sub> | 模型参数<br><sub>统一生成主干</sub> |
 
-**[项目主页](https://everworld.games/zh/omni/)　·　[最新动态](#news)　·　[模型权重](#weights)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref)　·　[快速开始](#quickstart)　·　[技术路线](#roadmap)　·　[样片](#showcase)　·　[English](README.md)**
+**[项目主页](https://everworld.games/zh/omni/)　·　[最新动态](#news)　·　[模型权重](#weights)　·　[ComfyUI](docs/COMFYUI.md)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref)　·　[快速开始](#quickstart)　·　[显存与速度](docs/VRAM_BENCHMARK.md)　·　[社区与 FAQ](docs/FAQ.md)　·　[English](README.md)**
 
-<sub>MultiRef-Compass B1–B3 多参考生成 · 本项目重算，开放榜 4 款、总榜 8 款。50 步 Base 权重已上线 Hugging Face。</sub>
+<sub>在 MultiRef-Compass B1–B3 多参考对比中开放模型第一、总榜第三（开放榜 4 款、总榜 8 款）。50 步 Base、6 步 Turbo 与 ComfyUI 单文件/工作流现已就绪。</sub>
+
+<sub>**地区与许可提示**：本模型基于 MiniMax-H3 微调，权重遵循 MiniMax H3 Community License Agreement，仅限协议允许地区下载与使用（**不含欧盟、英国、韩国与美国**）；推理代码与工具采用 Apache-2.0 协议。</sub>
 
 
 </div>
@@ -29,6 +31,7 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/news-dark.svg"><img src="pages/assets/readme/icons/news.svg" width="28" height="28" align="absmiddle" alt=""></picture> 最新动态
 
+- **2026-12-24** · **6 步 Turbo**（[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)）完成 300 题 MultiRef-Compass 全量评测与权重打包；同步上线 **ComfyUI 单文件转换（bf16 / fp8_scaled / int8_convrot）与四模式工作流**、L20Z 显存/速度实测表及 LoRA 训练配方。
 - **2026-12-23** · EverWorld-Omni-1.0 开源：推理 SDK 与 50 步 Base 权重发布于 [GitHub](https://github.com/everworld-games/EverWorld-Omni) 与 [Hugging Face](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。
 - **2026-12-21** · [EverWorld Omni 1.0 项目主页](https://everworld.games/zh/omni/)上线。
 - **2026-12-09** · EverWorld 1.0（1.5B）发布，在 [WBench Navi](https://everworld.games/zh/#wbench) 六款 ≤2B 模型中综合与交互双第一。
@@ -43,10 +46,13 @@
   - [x] 推理 SDK 与 `everworld-omni` 命令行
   - [x] Hugging Face 上的 Diffusers 权重
   - [x] 本地 Gradio 界面
-  - [x] 权重校验与原生权重转换脚本
-  - [x] MultiRef-Compass 评测结果与逐项 CSV
+  - [x] 权重校验、原生转 Diffusers 与 ComfyUI 单文件转换脚本
+  - [x] MultiRef-Compass 300 题评测结果与逐项 CSV
 - EverWorld-Omni-1.0-Turbo（6 步）
-  - [ ] 权重
+  - [x] 权重、6 步 `renoise` SDK 支持与 MultiRef-Compass 300 题评测报告
+- ComfyUI 与社区生态
+  - [x] ComfyUI 单文件格式（`bf16` / `fp8_scaled` / `int8_convrot`）与四模式官方工作流 JSON
+  - [x] LoRA 训练脚本与三套入门配置
 - EverWorld-Omni-PE-1.0（提示词模型）
   - [ ] 权重
 
@@ -88,25 +94,30 @@ EverWorld-Omni-1.0 是 All-in-One 开源多模态视频生成基础模型。一�
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> 模型与权重
 
-50 步 Base 的 Diffusers 权重托管在 Hugging Face：[`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。文本编码器、分词器、处理器与两个 VAE 从 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 加载，Omni 只替换统一的生成主干。
+50 步 Base 与 6 步 Turbo 的 Diffusers 权重均以统一 33B 生成主干发布，文本编码器、分词器、处理器与两个 VAE 直接复用 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)。ComfyUI 用户无需重新下载编码器和 VAE，放入单个 Omni 权重文件即可替代原有的 FL2VA 与 Ref2VA 两个模型。
 
 | 模型 | 参数 | 输入 → 输出 | 状态 |
 |:---|:---|:---|:---|
-| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>同意许可条款后即可下载</sub> |
-| **EverWorld-Omni-1.0-Turbo**<br><sub>6 步少步版 · 生成主干</sub> | 33B 稠密<br><sub>与 Base 同构</sub> | 同上四种模式<br>→ 相同规格，采样步数降至 6 步 | 蒸馏训练中<br><sub>权重尚未发布</sub> |
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>同意许可条款后即可下载</sub> |
+| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步少步版 · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同上四种模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>300 题 MultiRef 终评完备</sub> |
+| **ComfyUI 单文件权重**<br><sub>`bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>单文件 ~33.6 GB / 61.73 GiB</sub> | 同一文件加载至 FL2VA 与 Ref2VA 槽位<br>→ 附 4 套已验证工作流 JSON | **已就绪**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前改写可用任意兼容 VLM 替代</sub> |
 
-登录后可直接远程加载，也可下载到本地再离线运行。
+登录后可直接远程加载，也可下载到本地再离线运行（国内用户可使用魔搭镜像脚本，见 `scripts/upload_modelscope.py` 与 [权重说明](docs/WEIGHTS.md)）。
 
 ```bash
 hf auth login
+# 50 步 Base
 hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
 python scripts/verify_weights.py "$OMNI_BASE"
+# 6 步 Turbo
+hf download EverWorld/EverWorld-Omni-1.0-Turbo --local-dir "$OMNI_TURBO"
+python scripts/verify_weights.py "$OMNI_TURBO"
 ```
 
 `verify_weights.py` 核对配置、路由、名称、文件头、精度与清单覆盖；加 `--sha256` 读取全部 66,280,504,248 字节逐分片比对。
 
-[SHA-256 清单](docs/SHA256SUMS)　·　[分片大小与模型包结构](docs/WEIGHTS.md)　·　[转换与推理说明](docs/TECHNICAL_NOTES.md)
+[ComfyUI 单文件与 4 套工作流](docs/COMFYUI.md)　·　[显存与速度实测](docs/VRAM_BENCHMARK.md)　·　[SHA-256 清单](docs/SHA256SUMS)　·　[分片结构](docs/WEIGHTS.md)　·　[转换与推理说明](docs/TECHNICAL_NOTES.md)
 
 
 
@@ -139,13 +150,13 @@ Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoR
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> 与全球领先的视频模型同场竞技
 
-**MultiRef-Compass 开放模型第一，开闭源综合第三。** 总榜仅次于 Seedance 2.0 和 Gemini-Omni。在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
+**在 MultiRef-Compass 多参考对比中开放模型第一，开闭源综合第三。** 总榜仅次于 Seedance 2.0 和 Gemini-Omni。在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
 
 ![开闭源总榜 · 13 项平均名次，越低越好](pages/assets/feature/overall-zh.png)
 
 Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次计算，Omni（3.69）与第二名 Gemini-Omni（3.62）相差 **0.07**。这是名次差，不能据此判断质量差距或统计显著性。
 
-### 开放模型榜第一
+### 在 MultiRef-Compass 多参考对比中开放模型第一
 
 只看四款开放模型共有的七项视频指标，**Omni 以 1.43 的平均名次领先**，其后依次是 MiniMax-H3 Ref2VA、SkyReels-V3 和 Wan2.1-VACE。
 
@@ -174,7 +185,25 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 
 </details>
 
-[查看 13 项分数与配对置信区间](docs/MULTIREF.md) · [下载 CSV](pages/data/multiref.csv)
+[查看 13 项分数与配对置信区间](docs/MULTIREF.md) · [下载 Base CSV](pages/data/multiref.csv)
+
+### 6 步 Turbo 实测：300 题同题对比（诚实披露强项与短板）
+
+**EverWorld-Omni-1.0-Turbo**（6 步 `renoise`）在 MultiRef-Compass B1–B3 全部 **300/300** 题上零永久失败完赛，9 项裁判均分 **4.5272**（接近 50 步 Base 的 4.5414，高于原版 H3 的 4.4941）。与 50 步 Base 配对相比：在画面质量（`VTQ`）、音频质量（`ATQ`）与口型同步（`SLS`）上显著领先，声源正确性（`SC`）达满分 5.0000；在实体保真（`EF`）、角色绑定（`BC`）、细节保留（`DP`）以及物理/时序（`AQ`/`TO`）上 50 步 Base 仍占优势。
+
+| 指标 | 6 步 Turbo | 50 步 Base | vs Base Δ (95% CI) | 原版 H3 Ref | 结论 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `VTQ` | **0.2173** | 0.2141 | **+0.0032** [+0.0013, +0.0051] | 0.2027 | 画面质量 · 6 步显著领先 Base 与 H3 |
+| `ATQ` | **7.4695** | 7.4222 | **+0.0472** [+0.0037, +0.0910] | 7.4254 | 音频质量 · 6 步显著领先 Base |
+| `SLS` | **4.2628** | 4.1659 | **+0.2068** [+0.0703, +0.3422] | 4.0723 | 口型同步 · 6 步显著领先 Base 与 H3 |
+| `SC` | **5.0000** | 4.9798 | +0.0204 [+0.0000, +0.0612] | 4.7055 | 声源正确性 · 满分 5.0000，显著领先 H3 |
+| `EF` | **0.5874** | 0.6024 | **-0.0164** [-0.0247, -0.0081] | 0.5997 | 实体保真 · 50 步 Base 更强 |
+| `BC` | **4.8533** | 4.9300 | **-0.0767** [-0.1233, -0.0333] | 4.9044 | 绑定正确性 · 50 步 Base 更强 |
+| `DP` | **4.1872** | 4.3196 | **-0.1324** [-0.2565, -0.0100] | 4.2324 | 细节保留 · 50 步 Base 更强 |
+| `AQ` | **3.6267** | 3.7333 | -0.1067 [-0.2200, +0.0083] | 3.7500 | 解剖与物理 · 50 步 Base 略强 |
+| `TO` | **4.6771** | 4.7511 | -0.0419 [-0.1488, +0.0651] | 4.8097 | 时序遵循 · 50 步 Base 更强 |
+
+[查看 Turbo 全部 13 项配对与 95% CI](docs/MULTIREF_TURBO.md) · [下载 Turbo CSV](pages/data/multiref_turbo.csv)
 
 
 
@@ -188,7 +217,11 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 # 1 · 安装 SDK
 python -m pip install -e ".[ui]"
 
-# 2 · 直接从 Hugging Face 生成 10 秒有声片段
+# 2 · 直接从 Hugging Face 运行 6 步 Turbo（推荐快速出片）或 50 步 Base
+everworld-omni --variant turbo --model-id EverWorld/EverWorld-Omni-1.0-Turbo \
+  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
+  --duration 10 --steps 6 --seed 42 --out "$HOME/omni-outputs/rain_turbo.mp4"
+
 everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
   --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
   --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
@@ -228,13 +261,13 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 | `--out` | 必填 | 输出 MP4 路径 |
 | `--model-id` | `EverWorld/EverWorld-Omni-1.0` | Hugging Face 仓库名或本地模型目录 |
 | `--base-components` | `MiniMaxAI/MiniMax-H3` | 共享编码器与 VAE 的仓库或本地目录 |
-| `--variant` | `base` | 模型版本，目前只发布 50 步 Base |
+| `--variant` | `base` | 模型版本：`base`（50 步）或 `turbo`（6 步） |
 | `--duration` | `10.0` | 目标时长（秒），4 到 15 |
 | `--height` · `--width` | 模型默认 | 输出尺寸（像素） |
 | `--first-frame` | — | 首帧图片，用于 I2VA 与 FL2VA |
 | `--last-frame` | — | 尾帧图片，用于 FL2VA |
 | `--ref` | — | 参考素材，可重复，按提示词中的顺序传入；加前缀 `image:` `video:` `av:` 或 `audio:`，否则按扩展名判断 |
-| `--steps` | `50` | 采样步数 |
+| `--steps` | `50` / `6` | 采样步数（`base` 默认 50，`turbo` 默认 6） |
 | `--seed` | `42` | 随机种子 |
 | `--cpu-offload` | 关闭 | 启用 Diffusers 模型 CPU offload，适合显存较小的显卡 |
 | `--save-prompt` | — | 保存实际送入模型的提示词 |
@@ -249,7 +282,9 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 | 参数 | 默认值 | 说明 |
 |:---|:---|:---|
 | `--output-dir` | 必填 | 生成视频的保存目录 |
-| `--base-model` | `EverWorld/EverWorld-Omni-1.0` | 模型仓库或本地目录 |
+| `--base-model` | `EverWorld/EverWorld-Omni-1.0` | 50 步 Base 仓库或本地目录 |
+| `--turbo-model` | `EverWorld/EverWorld-Omni-1.0-Turbo` | 6 步 Turbo 仓库或本地目录 |
+| `--variant` | `base` | 界面默认选中的版本（`base` 或 `turbo`） |
 | `--host` | `127.0.0.1` | 界面监听地址 |
 | `--port` | `7860` | 界面端口 |
 
@@ -492,11 +527,22 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 
 
+<a id="community"></a>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/spark-dark.svg"><img src="pages/assets/readme/icons/spark.svg" width="28" height="28" align="absmiddle" alt=""></picture> 社区与衍生生态
+
+- **ComfyUI 单文件与工作流**：[ComfyUI 指南](docs/COMFYUI.md) · [`comfyui/workflows/`](comfyui/workflows/)（T2VA / I2VA / FL2VA / REF2VA 四个官方模板，单文件替代 FL2VA + Ref2VA）
+- **LoRA 训练与示例**：Omni 与 MiniMax-H3 主干完全同构，一套 LoRA 跨四模式通用；提供独立训练脚本 `scripts/train_lora.py`（支持导出 PEFT 与 ComfyUI 单文件 LoRA）与三套入门配置，见 [LoRA 训练指南](docs/LORA_TRAINING.md)
+- **常见问题与商用说明**：[FAQ](docs/FAQ.md)（商用门槛、地区适用范围、4090/5090 显存与 ComfyUI 配置）
+- **社区作品与交流**：欢迎在 [GitHub Discussions](https://github.com/everworld-games/EverWorld-Omni/discussions) 分享量化、LoRA、工作流与短片，优秀作品将收录至 [社区作品墙](docs/COMMUNITY.md)
+
+
+
 <a id="scope-and-license"></a>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> 范围与许可
 
-本次发布提供 50 步 Base 的推理代码与权重。Turbo 与 PE-1.0 仍在训练中，运行上述命令无需这两套权重。代码使用 [Apache-2.0](LICENSE)，Base 权重适用模型包内的 MiniMax H3 Community License Agreement，详见 [NOTICE](NOTICE)。
+本次发布提供推理 SDK、50 步 Base 权重、6 步 Turbo 权重、ComfyUI 单文件打包工具与四模式工作流以及 LoRA 训练脚本；EverWorld-Omni-PE-1.0 仍在训练中。代码使用 [Apache-2.0](LICENSE)。Base 与 Turbo 权重基于 `MiniMaxAI/MiniMax-H3` 微调，适用模型包内的 MiniMax H3 Community License Agreement（下载与使用限于协议允许地区，**不含欧盟、英国、韩国与美国**），详见 [NOTICE](NOTICE) 与 [FAQ](docs/FAQ.md)。
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 

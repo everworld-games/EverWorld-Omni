@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Local Gradio preview of EverWorld-Omni-1.0 Base."""
+"""Local Gradio interface for EverWorld-Omni-1.0 (50-step Base and 6-step Turbo)."""
 from __future__ import annotations
 
 import argparse
 import uuid
 import time
 from pathlib import Path
-from typing import Any, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import gradio as gr
 
@@ -22,23 +22,32 @@ from everworld_omni.prompt_director import (
 def build_app(
     *,
     base_model_id: str,
+    turbo_model_id: str,
     base_components_id: str,
     director_model: Optional[str],
     output_dir: Path,
     director_backend_kind: str,
     cpu_offload: bool,
+    default_variant: str = "base",
 ) -> gr.Blocks:
     director = None
     if director_model:
         backend = (OpenAICompatibleBackend(model=director_model) if director_backend_kind == "api"
                    else LocalTransformersBackend(model_id=director_model))
         director = PromptDirector(backend)
-    pipe = EverWorldOmniPipeline(
-        variant="base", model_id=base_model_id, base_components_id=base_components_id,
-        enable_cpu_offload=cpu_offload, prompt_director=director,
-    )
+    pipes: Dict[str, EverWorldOmniPipeline] = {
+        "base": EverWorldOmniPipeline(
+            variant="base", model_id=base_model_id, base_components_id=base_components_id,
+            enable_cpu_offload=cpu_offload, prompt_director=director,
+        ),
+        "turbo": EverWorldOmniPipeline(
+            variant="turbo", model_id=turbo_model_id, base_components_id=base_components_id,
+            enable_cpu_offload=cpu_offload, prompt_director=director,
+        ),
+    }
 
     def run_generation(
+        variant: str,
         prompt: str,
         duration_s: float,
         seed: int,
@@ -56,8 +65,9 @@ def build_app(
         if ref_audio:
             refs.append(ReferenceAsset("audio", str(ref_audio)))
 
+        key = "turbo" if variant == "turbo" else "base"
         t0 = time.time()
-        res = pipe.generate(
+        res = pipes[key].generate(
             prompt,
             duration_s=float(duration_s),
             first_frame=first_frame,
@@ -66,10 +76,11 @@ def build_app(
             seed=int(seed),
             auto_direct=bool(use_director),
         )
-        out_mp4 = output_dir / f"base_{res.task_mode}_{uuid.uuid4().hex}.mp4"
+        out_mp4 = output_dir / f"{key}_{res.task_mode}_{uuid.uuid4().hex}.mp4"
         save_av_mp4(res.frames, res.audio, res.sampling_rate, out_mp4)
+        label = "Turbo" if key == "turbo" else "Base"
         status = (
-            f"Done in {time.time() - t0:.1f}s | Base ({res.num_inference_steps} steps) | "
+            f"Done in {time.time() - t0:.1f}s | {label} ({res.num_inference_steps} steps) | "
             f"Mode: {res.task_mode} | Frames: {len(res.frames)} @ 24fps + 32kHz Stereo"
         )
         return str(out_mp4), res.final_prompt, status
@@ -77,10 +88,15 @@ def build_app(
     with gr.Blocks(title="EverWorld-Omni-1.0 Studio") as demo:
         gr.Markdown(
             "# EverWorld-Omni-1.0 Studio\n"
-            "**50-step Base** · Use text, keyframes or multimodal references. Include the sound you want to hear."
+            "**50-step Base & 6-step Turbo** · Use text, keyframes or multimodal references. Include the sound you want to hear."
         )
         with gr.Row():
             with gr.Column(scale=5):
+                variant_choice = gr.Radio(
+                    choices=[("Base (50 steps)", "base"), ("Turbo (6 steps)", "turbo")],
+                    value=default_variant,
+                    label="Model Variant",
+                )
                 prompt = gr.Textbox(
                     lines=4,
                     label="Prompt (Chinese or English)",
@@ -110,7 +126,7 @@ def build_app(
 
         btn.click(
             run_generation,
-            inputs=[prompt, duration_s, seed, use_director, first_frame, last_frame, ref_images, ref_audio],
+            inputs=[variant_choice, prompt, duration_s, seed, use_director, first_frame, last_frame, ref_images, ref_audio],
             outputs=[out_video, expanded_prompt, status_box],
         )
     return demo
@@ -119,6 +135,8 @@ def build_app(
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-model", default=DEFAULT_REPOS["base"])
+    ap.add_argument("--turbo-model", default=DEFAULT_REPOS["turbo"])
+    ap.add_argument("--variant", choices=["base", "turbo"], default="base")
     ap.add_argument("--output-dir", type=Path, required=True, help="Directory for generated MP4 files")
     ap.add_argument("--base-components", default="MiniMaxAI/MiniMax-H3")
     ap.add_argument("--director-model", help="Optional prompt rewriting model")
@@ -130,11 +148,13 @@ def main() -> None:
 
     demo = build_app(
         base_model_id=args.base_model,
+        turbo_model_id=args.turbo_model,
         output_dir=args.output_dir,
         base_components_id=args.base_components,
         director_model=args.director_model,
         director_backend_kind=args.director_backend,
         cpu_offload=args.cpu_offload,
+        default_variant=args.variant,
     )
     demo.launch(server_name=args.host, server_port=args.port)
 

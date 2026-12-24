@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Command-line inference for EverWorld-Omni-1.0 Base."""
+"""Command-line inference for EverWorld-Omni-1.0 (Base and 6-step Turbo)."""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from typing import List, Optional
 
-from everworld_omni.pipeline import EverWorldOmniPipeline, save_av_mp4
+from everworld_omni.pipeline import DEFAULT_STEPS, EverWorldOmniPipeline, save_av_mp4
 from everworld_omni.prompt_director import (
     LocalTransformersBackend,
     OpenAICompatibleBackend,
@@ -39,7 +39,7 @@ def parse_references(items: Optional[List[str]]) -> List[ReferenceAsset]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="EverWorld-Omni-1.0 Unified Audio-Video Generator")
-    ap.add_argument("--variant", choices=["base"], default="base", help="50-step Base")
+    ap.add_argument("--variant", choices=["base", "turbo"], default="base", help="50-step Base or 6-step Turbo")
     ap.add_argument("--model-id", default=None, help="Override HF repo id or local directory")
     ap.add_argument("--base-components", default="MiniMaxAI/MiniMax-H3", help="Base encoders/VAEs repo or local dir")
     ap.add_argument("--prompt", required=True, help="Short natural prompt (English or Chinese) or pre-authored H3 prompt")
@@ -49,7 +49,7 @@ def main() -> None:
     ap.add_argument("--first-frame", default=None, help="First keyframe image (I2VA or FL2VA)")
     ap.add_argument("--last-frame", default=None, help="Last keyframe image (FL2VA)")
     ap.add_argument("--ref", action="append", default=None, help="Reference media path (repeatable; prefix image:/video:/av:/audio: if needed)")
-    ap.add_argument("--steps", type=int, default=50, help="Number of inference steps (default 50)")
+    ap.add_argument("--steps", type=int, default=None, help="Number of inference steps (default: 50 for base, 6 for turbo)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", type=Path, required=True, help="Output MP4 file path")
     ap.add_argument("--cpu-offload", action="store_true", help="Enable Diffusers model CPU offload for smaller GPUs")
@@ -84,6 +84,8 @@ def main() -> None:
         prompt_director=director,
     )
 
+    steps = args.steps if args.steps is not None else DEFAULT_STEPS[args.variant]
+
     t0 = time.time()
     result = pipe.generate(
         args.prompt,
@@ -93,7 +95,7 @@ def main() -> None:
         first_frame=args.first_frame,
         last_frame=args.last_frame,
         references=parse_references(args.ref),
-        num_inference_steps=args.steps,
+        num_inference_steps=steps,
         seed=args.seed,
         auto_direct=director is not None,
     )

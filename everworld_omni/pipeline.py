@@ -1,4 +1,4 @@
-"""Four generation modes sharing a single EverWorld-Omni-1.0 Base transformer."""
+"""Four generation modes sharing a single EverWorld-Omni-1.0 Base or Turbo transformer."""
 from __future__ import annotations
 
 import shutil
@@ -24,13 +24,41 @@ from everworld_omni.prompt_director import (
 
 DEFAULT_REPOS: Dict[str, str] = {
     "base": "EverWorld/EverWorld-Omni-1.0",
+    "turbo": "EverWorld/EverWorld-Omni-1.0-Turbo",
 }
 
 DEFAULT_STEPS: Dict[str, int] = {
     "base": 50,
+    "turbo": 6,
 }
 
+# Six-step non-uniform noise knots (7 grid points -> 6 denoiser evaluations),
+# shifted by each modality's scheduler (video shift 12, audio shift 3).
+TURBO_BASE_KNOTS: tuple[float, ...] = (1.0, 0.75, 0.50, 0.25, 0.10, 0.04, 0.0)
+
 BASE_COMPONENTS_REPO = "MiniMaxAI/MiniMax-H3"
+
+
+def _bind_turbo_schedule(scheduler: Any) -> Any:
+    """Bind the 6-step Turbo base knot grid when the pipeline calls set_timesteps(6)."""
+    if scheduler is None or getattr(scheduler, "_everworld_turbo_bound", False):
+        return scheduler
+    orig_set_timesteps = getattr(scheduler, "set_timesteps", None)
+    if orig_set_timesteps is None:
+        return scheduler
+
+    def _turbo_set_timesteps(
+        num_inference_steps: Optional[int] = None,
+        device: Any = None,
+        sigmas: Any = None,
+    ) -> Any:
+        if sigmas is None and num_inference_steps == 6:
+            return orig_set_timesteps(device=device, sigmas=list(TURBO_BASE_KNOTS))
+        return orig_set_timesteps(num_inference_steps=num_inference_steps, device=device, sigmas=sigmas)
+
+    scheduler.set_timesteps = _turbo_set_timesteps
+    scheduler._everworld_turbo_bound = True
+    return scheduler
 
 
 @dataclass
@@ -170,6 +198,10 @@ class EverWorldOmniPipeline:
             ]
             pipe.load_components(names=load_names, torch_dtype=self.dtype)
             pipe.update_components(transformer_ref=pipe.transformer)
+
+        if self.variant == "turbo":
+            for sched_name in ("scheduler", "audio_scheduler"):
+                _bind_turbo_schedule(getattr(pipe, sched_name, None))
 
         if self.enable_cpu_offload:
             pipe.enable_model_cpu_offload()
