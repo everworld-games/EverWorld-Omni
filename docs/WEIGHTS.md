@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [ComfyUI Single-File Guide](COMFYUI.md) · [VRAM & Speed](VRAM_BENCHMARK.md) · [SHA-256 manifest](SHA256SUMS) · [Machine-readable shard inventory](../pages/data/weights.json) · [Conversion notes](TECHNICAL_NOTES.md)
 
-**Availability** · Diffusers transformer packages live on Hugging Face at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) (50-step Base) and [`EverWorld/EverWorld-Omni-1.0-Turbo`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo) (6-step Turbo). Both repositories are gated under the MiniMax H3 Community License Agreement (**excluding the EU, UK, Republic of Korea, and USA**). Accept the licence, run `hf auth login`, and load directly or download locally.
+**Availability** · Diffusers transformer packages live on Hugging Face at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) (50-step Base) and [`EverWorld/EverWorld-Omni-1.0-Turbo`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo) (6-step Turbo). Both are openly downloadable. Use is governed by the MiniMax H3 Community License Agreement and is permitted only within the Applicable Territory (**excluding the EU, UK, Republic of Korea, and USA**). Load directly with `--model-id`, or fetch a local copy with `hf download`.
 
 - **ComfyUI single-file weights** (`bf16`, `fp8_scaled`, `int8_convrot`) and four workflow JSONs: hosted at [`EverWorld/EverWorld-Omni-1.0-ComfyUI`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI) — see [ComfyUI Guide](COMFYUI.md).
 - **300-case MultiRef-Compass public archive** (600 generated MP4s + per-case scores): [`EverWorld/EverWorld-Omni-1.0-MultiRef300`](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300).
