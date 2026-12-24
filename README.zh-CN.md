@@ -100,7 +100,7 @@ EverWorld-Omni-1.0 是 All-in-One 开源多模态视频生成基础模型。一�
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>同意许可条款后即可下载</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步少步版 · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同上四种模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>300 题 MultiRef 终评完备</sub> |
-| **ComfyUI 单文件权重**<br><sub>`bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>单文件 ~33.6 GB / 61.73 GiB</sub> | 同一文件加载至 FL2VA 与 Ref2VA 槽位<br>→ 附 4 套已验证工作流 JSON | **已就绪**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | 同一文件加载至 FL2VA 与 Ref2VA 槽位<br>→ 附 4 套已验证工作流 JSON | **权重已公开**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前改写可用任意兼容 VLM 替代</sub> |
 
 登录后可直接远程加载，也可下载到本地再离线运行（国内用户可使用魔搭镜像脚本，见 `scripts/upload_modelscope.py` 与 [权重说明](docs/WEIGHTS.md)）。
@@ -203,7 +203,7 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 | `AQ` | **3.6267** | 3.7333 | -0.1067 [-0.2200, +0.0083] | 3.7500 | 解剖与物理 · 50 步 Base 略强 |
 | `TO` | **4.6771** | 4.7511 | -0.0419 [-0.1488, +0.0651] | 4.8097 | 时序遵循 · 50 步 Base 更强 |
 
-[查看 Turbo 全部 13 项配对与 95% CI](docs/MULTIREF_TURBO.md) · [下载 Turbo CSV](pages/data/multiref_turbo.csv)
+[查看 Turbo 全部 13 项配对与 95% CI](docs/MULTIREF_TURBO.md) · [下载 Turbo CSV](pages/data/multiref_turbo.csv) · [300 题全部 600 条原片与逐题评分数据集 (Hugging Face)](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300)
 
 
 

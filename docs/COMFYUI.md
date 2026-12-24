@@ -10,7 +10,15 @@ If you already run MiniMax-H3 in ComfyUI, **keep your existing text encoder and 
 
 ## Single-file weights
 
-All filenames and quantization metadata follow the `Comfy-Org/MiniMax-H3` convention.
+Pre-converted single-file checkpoints are hosted directly on Hugging Face at **[`EverWorld/EverWorld-Omni-1.0-ComfyUI`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**. All filenames and quantization metadata follow the `Comfy-Org/MiniMax-H3` convention.
+
+```bash
+hf auth login
+# Example: download the recommended 6-step Turbo INT8 ConvRot file (31.70 GiB)
+hf download EverWorld/EverWorld-Omni-1.0-ComfyUI \
+  diffusion_models/everworld_omni_1.0_turbo_int8_convrot.safetensors \
+  --local-dir /path/to/ComfyUI/models
+```
 
 ### EverWorld-Omni-1.0-Turbo (6-step, recommended)
 

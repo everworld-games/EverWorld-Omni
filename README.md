@@ -100,7 +100,7 @@ Both the 50-step Base and the 6-step Turbo ship as a single unified 33B generati
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Download after accepting the licence</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6-step few-step · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | The same four modes<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>Full 300-case MultiRef-Compass report</sub> |
-| **ComfyUI Single-File Weights**<br><sub>`bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>~33.6 GB / 61.73 GiB</sub> | Load the same file in both FL2VA & Ref2VA slots<br>→ 4 verified workflow JSONs included | **Ready**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | Load the same file in both FL2VA & Ref2VA slots<br>→ 4 verified workflow JSONs included | **Weights public**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>Any compatible VLM can rewrite prompts today</sub> |
 
 Sign in to load the model directly, or download it once and run offline.
@@ -203,7 +203,7 @@ We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.o
 | `AQ` | **3.6267** | 3.7333 | -0.1067 [-0.2200, +0.0083] | 3.7500 | Anatomy & physics · 50-step Base slightly stronger |
 | `TO` | **4.6771** | 4.7511 | -0.0419 [-0.1488, +0.0651] | 4.8097 | Temporal ordering · 50-step Base stronger |
 
-[All 13 Turbo paired metrics & 95% CIs](docs/MULTIREF_TURBO.md) · [Download Turbo CSV](pages/data/multiref_turbo.csv)
+[All 13 Turbo paired metrics & 95% CIs](docs/MULTIREF_TURBO.md) · [Download Turbo CSV](pages/data/multiref_turbo.csv) · [All 300 matched pairs (600 MP4s + per-case scores on Hugging Face)](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300)
 
 
 

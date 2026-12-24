@@ -49,13 +49,13 @@ def main() -> None:
     print(f"[2/4] Repo ready: https://huggingface.co/{'datasets/' if args.repo_type=='dataset' else ''}{args.repo_id}")
 
     t0 = time.time()
-    api.upload_large_folder(
+    api.upload_folder(
         repo_id=args.repo_id,
         repo_type=args.repo_type,
         folder_path=str(args.local_dir),
         ignore_patterns=[".git/*", "__pycache__/*", "*.tmp"],
     )
-    print(f"[3/4] upload_large_folder completed in {time.time()-t0:.1f}s")
+    print(f"[3/4] upload_folder completed in {time.time()-t0:.1f}s")
 
     remote = {
         item.path: item.size

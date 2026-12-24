@@ -1,6 +1,6 @@
 # MultiRef-Compass · 6-Step Turbo Evaluation (300/300 Matched Cases)
 
-[Overview](../README.md) · [50-Step Base Leaderboard](MULTIREF.md) · [Download Turbo CSV](../pages/data/multiref_turbo.csv) · [JSON with 95% CIs](../pages/data/multiref_turbo.json)
+- [Overview](../README.md) · [50-Step Base Leaderboard](MULTIREF.md) · [Download Turbo CSV](../pages/data/multiref_turbo.csv) · [JSON with 95% CIs](../pages/data/multiref_turbo.json) · [600 MP4 Clips & Per-Case Dataset on Hugging Face](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300)
 
 **EverWorld-Omni-1.0-Turbo** completed **300 of 300** cases on MultiRef-Compass B1–B3 at 1344 × 768, 24 fps, 243 frames with synchronized 32 kHz stereo audio using **6 shifted stochastic renoise steps** (video shift 12, audio shift 3, CFG 1; zero permanent failures).
 

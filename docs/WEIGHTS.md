@@ -4,7 +4,8 @@
 
 **Availability** · Diffusers transformer packages live on Hugging Face at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) (50-step Base) and [`EverWorld/EverWorld-Omni-1.0-Turbo`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo) (6-step Turbo). Both repositories are gated under the MiniMax H3 Community License Agreement (**excluding the EU, UK, Republic of Korea, and USA**). Accept the licence, run `hf auth login`, and load directly or download locally.
 
-- **ComfyUI single-file weights** (`bf16`, `fp8_scaled`, `int8_convrot`) and four workflow JSONs: see [ComfyUI Guide](COMFYUI.md).
+- **ComfyUI single-file weights** (`bf16`, `fp8_scaled`, `int8_convrot`) and four workflow JSONs: hosted at [`EverWorld/EverWorld-Omni-1.0-ComfyUI`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI) — see [ComfyUI Guide](COMFYUI.md).
+- **300-case MultiRef-Compass public archive** (600 generated MP4s + per-case scores): [`EverWorld/EverWorld-Omni-1.0-MultiRef300`](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300).
 - **ModelScope mirror** (for fast downloads in China): upload/mirror tooling is included in `scripts/upload_modelscope.py`.
 
 ## Contents
