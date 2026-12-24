@@ -1,16 +1,10 @@
 #!/usr/bin/env python3
-"""Measure real peak VRAM and inference latency across modes, precisions and step counts.
+"""Measure the BF16 Diffusers SDK's peak VRAM and time spent in generate().
 
-Supports two backends:
-  - diffusers : measures EverWorldOmniPipeline end-to-end (shared H3 encoders/VAEs + Omni DiT)
-                with optional --cpu-offload across T2VA / I2VA / FL2VA / REF2VA.
-  - dit-only  : measures standalone transformer memory & per-step denoising latency in BF16,
-                FP8 (scaled E4M3) or INT8 (ConvRot) at exact 768p 10s (243 frames) packed
-                token lengths for T2VA / I2VA / FL2VA / REF2VA without requiring remote
-                encoder downloads.
-
-Run on any CUDA GPU (H100, A100, L20Z, RTX 5090, RTX 4090) and pass --append-json to
-merge results into a cross-GPU Markdown table for docs/VRAM_BENCHMARK.md.
+Includes conditioning and decoding, not MP4 encoding or initial model loading.
+Requires enough GPU memory for the full 33B generator even with --cpu-offload.
+Use --append to add measurements to an existing --out-json file. This script
+does not measure quantized ComfyUI checkpoints or the isolated denoising loop.
 """
 from __future__ import annotations
 

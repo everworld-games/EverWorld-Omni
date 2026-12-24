@@ -2,9 +2,9 @@
 
 [Overview](../README.md) · [ComfyUI Guide](COMFYUI.md) · [Weights](WEIGHTS.md) · [FAQ](FAQ.md)
 
-## Measured Single-GPU Benchmarks (768p · 243 Frames · 10.125 s · 24 fps + 32 kHz Stereo)
+## Transformer-only benchmark · 768p · 243 or 260 frames
 
-Measured directly on **NVIDIA L20Z (79 GB)** (CUDA 13.0, PyTorch 2.13.0+cu130, `flash_attention_4`, CFG 1, single-pass unified 33B transformer). Model load time in BF16: **24.47 s** (`61.73 GiB` weight footprint).
+**NVIDIA L20Z (79 GB)** (CUDA 13.0, PyTorch 2.13.0+cu130, `flash_attention_4`, CFG 1). The BF16 generator loaded in **24.47 s** (`61.73 GiB` of weights). The 6-step rows measure the warmed-up denoising loop, **not** the entire SDK or ComfyUI workflow. Text encoding and VAE decoding are excluded.
 
 | GPU | Variant | Precision | Mode | Resolution | Frames | Steps | Peak VRAM (GiB) | Total (s) | s / step |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -17,32 +17,33 @@ Measured directly on **NVIDIA L20Z (79 GB)** (CUDA 13.0, PyTorch 2.13.0+cu130, `
 | NVIDIA L20Z (79 GB) | Turbo (6-step) | `bf16` | REF2VA | 1344x768 | 260 | 6 | **70.24** | **250.0** | 41.67 |
 | NVIDIA L20Z (79 GB) | Base (50-step) | `bf16` | REF2VA | 1344x768 | 260 | 50 | **70.24** | **2083.5** * | 41.67 |
 
-<sub>\* All four modes (`T2VA`, `I2VA`, `FL2VA`, `REF2VA`) are measured directly on single-GPU 6-step runs after kernel warmup (`peak_alloc_gib`, `peak_reserved_gib`, `s / step`, and 6-step total latency). Because each CFG=1 denoiser step runs the exact same packed sequence length, 50-step Base total latency is computed from the measured steady-state per-step latency (`50 × s / step`). Timings cover the unified 33B DiT denoising loop and exclude one-time text encoding and VAE decoding.</sub>
+**\* All Base rows are estimates.** The reported peak and per-step time are from the matching Turbo run; Base total time is `50 × measured time per step`. These are not independent 50-step measurements. See the [measurement records](../pages/data/vram_benchmark.json).
 
 ## Precision & Consumer-GPU Footprint Guide
 
-Because EverWorld-Omni-1.0 uses one 33B backbone for all four modes, total transformer storage is halved compared with split FL2VA + Ref2VA installations.
+File size does not predict peak memory. The BF16 transformer alone is 61.73 GiB. The SDK's `--cpu-offload` moves whole components, not individual transformer layers. It **cannot** make that transformer fit a 24, 32 or 48 GB GPU. The following are starting configurations, not measured compatibility claims.
 
 | Target GPU | VRAM | Recommended Package | Notes |
 |---|---:|---|---|
-| **H100 / A100 / L20Z** | 80 GB | `bf16` (Diffusers or ComfyUI single-file, `61.73 GiB`) | Fits entirely in VRAM with zero offload across all four modes (`T2VA`–`REF2VA`). |
-| **RTX 5090** | 32 GB | ComfyUI `int8_convrot` (`31.70 GiB`) or `fp8_scaled` (`31.67 GiB`) | Use ComfyUI automatic block offloading + `qwen3vl_32b_minimax_h3_nvfp4_awq` + `minimax_h3_video_vae_int8_convrot`. Start with **6-step Turbo**. |
-| **RTX 4090 / A6000** | 24–48 GB | ComfyUI `int8_convrot` (`31.70 GiB`) or `fp8_scaled` (`31.67 GiB`) | Enable ComfyUI block offload (or Diffusers `--cpu-offload` with 64 GB+ host RAM). Use **6-step Turbo** for interactive iteration. |
+| H100 / A100 / L20Z | 80 GB | BF16 with model offloading | Keep enough host memory for shared components. Activation costs increase with reference count, clip length and resolution. |
+| RTX 4090 / 5090 / A6000 | 24–48 GB | [ComfyUI Turbo INT8 or FP8](COMFYUI.md) with block offloading | Use the quantized shared components and try 768 × 448, 124 frames. Driver support and available system memory matter. No 4090 or 5090 result is reported here. |
 
-> **RTX 4090 / RTX 5090 / A100 / H100 community numbers**: We welcome verified measurements from additional GPUs! Run the portable benchmark harness below and submit your JSON/Markdown row via PR or [GitHub Discussions](https://github.com/everworld-games/EverWorld-Omni/discussions).
+We welcome verified measurements from additional GPUs via [GitHub Discussions](https://github.com/everworld-games/EverWorld-Omni/discussions). Include the backend, checkpoint, precision, GPU, RAM, offload settings, duration and resolution.
 
-## Reproduce on Your GPU (4090 / 5090 / A100 / H100)
+## Measure the BF16 SDK on a high-memory GPU
+
+This script times `generate()` including conditioning and decoding, with model loading reported separately. It does not run ComfyUI, benchmark quantized weights or reproduce the transformer-only table above. Start with a short text-only sample, then expand to other modes.
 
 ```bash
-# 6-step Turbo across all 4 modes (add --cpu-offload on 24–48 GB GPUs)
+# Short Turbo smoke test
 python scripts/benchmark_vram.py \
   --model-id EverWorld/EverWorld-Omni-1.0-Turbo \
-  --variant turbo --modes T2VA I2VA FL2VA REF2VA \
+  --variant turbo --modes T2VA --cpu-offload --duration 5 --width 768 --height 448 \
   --out-json vram_results.json --out-md vram_results.md
 
-# Append 50-step Base measurements to the same table
+# Optional: append a Base measurement at the same size (requires the separate Base weights)
 python scripts/benchmark_vram.py \
   --model-id EverWorld/EverWorld-Omni-1.0 \
-  --variant base --modes T2VA I2VA FL2VA REF2VA \
+  --variant base --modes T2VA --cpu-offload --duration 5 --width 768 --height 448 \
   --append --out-json vram_results.json --out-md vram_results.md
 ```

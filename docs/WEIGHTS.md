@@ -46,16 +46,17 @@ if [ "$variant" = turbo ]; then repo="$repo-Turbo"; fi
 export OMNI_MODEL="$HOME/models/${repo##*/}"
 export H3_COMPONENTS="$HOME/models/MiniMax-H3"
 hf download "$repo" --exclude 'assets/*' --local-dir "$OMNI_MODEL"
-hf download MiniMaxAI/MiniMax-H3 --local-dir "$H3_COMPONENTS" \
-  --include 'model_index.json' 'modular_model_index.json' 'text_encoder/*' 'tokenizer/*' \
-    'processor/*' 'vae/*' 'audio_vae/*' 'scheduler/*' 'audio_scheduler/*' 'LICENSE*' 'NOTICE*'
+hf download MiniMaxAI/MiniMax-H3 \
+  'model_index.json' 'modular_model_index.json' 'text_encoder/*' 'tokenizer/*' \
+  'processor/*' 'vae/*' 'audio_vae/*' 'scheduler/*' 'audio_scheduler/*' \
+  'LICENSE*' 'NOTICE*' --local-dir "$H3_COMPONENTS"
 python scripts/verify_weights.py "$OMNI_MODEL"
 HF_HUB_OFFLINE=1 everworld-omni --variant "$variant" --model-id "$OMNI_MODEL" \
   --base-components "$H3_COMPONENTS" --cpu-offload --duration 5 --width 768 --height 448 \
   --prompt "A teapot whistles softly by a window in the rain." --out "$HOME/omni-outputs/first.mp4"
 ```
 
-If a public download returns HTTP 429, wait for the indicated retry time and resume in the same directory. Signing in with `hf auth login` lets the Hub use your account’s limits.
+Run the download commands with Hub access enabled. Only the final command sets `HF_HUB_OFFLINE=1`. If a public download returns HTTP 429, wait for the indicated retry time and resume in the same directory. Signing in with `hf auth login` lets the Hub use your account’s limits.
 
 ## Verification
 
