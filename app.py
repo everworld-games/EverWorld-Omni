@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import gradio as gr
 
-from everworld_omni.pipeline import DEFAULT_REPOS, EverWorldOmniPipeline, save_av_mp4
+from everworld_omni.pipeline import DEFAULT_REPOS, EverWorldOmniPipeline, check_ffmpeg, save_av_mp4
 from everworld_omni.prompt_director import (
     LocalTransformersBackend,
     OpenAICompatibleBackend,
@@ -66,6 +66,7 @@ def build_app(
             refs.append(ReferenceAsset("audio", str(ref_audio)))
 
         key = "turbo" if variant == "turbo" else "base"
+        pipes["base" if key == "turbo" else "turbo"].unload()
         t0 = time.time()
         res = pipes[key].generate(
             prompt,
@@ -83,7 +84,8 @@ def build_app(
             f"Done in {time.time() - t0:.1f}s | {label} ({res.num_inference_steps} steps) | "
             f"Mode: {res.task_mode} | Frames: {len(res.frames)} @ 24fps + 32kHz Stereo"
         )
-        return str(out_mp4), res.final_prompt, status
+        # Only expose this result, not the user's whole --output-dir, to Gradio.
+        return out_video.move_resource_to_block_cache(str(out_mp4)), res.final_prompt, status
 
     with gr.Blocks(title="EverWorld-Omni-1.0 Studio") as demo:
         gr.Markdown(
@@ -103,7 +105,7 @@ def build_app(
                     placeholder="A ceramic cup touches the table with a light clink. Rain taps the window.",
                 )
                 with gr.Row():
-                    duration_s = gr.Slider(4.0, 15.0, value=10.0, step=1.0, label="Duration (s)")
+                    duration_s = gr.Slider(5.0, 15.0, value=5.0, step=1.0, label="Target duration (s)")
                     seed = gr.Number(value=42, precision=0, label="Seed")
                     use_director = gr.Checkbox(value=False, visible=bool(director), label="Use configured prompt director")
 
@@ -114,7 +116,7 @@ def build_app(
 
                 with gr.Accordion("Multimodal References (REF2VA)", open=True):
                     ref_images = gr.Gallery(label="Reference images in prompt order", type="filepath", columns=3)
-                    ref_audio = gr.Audio(type="filepath", label="Reference Audio / Voice (Optional)")
+                    ref_audio = gr.Audio(type="filepath", label="Reference audio (requires a reference image)")
 
                 btn = gr.Button("Generate Audio-Video", variant="primary")
 
@@ -128,6 +130,7 @@ def build_app(
             run_generation,
             inputs=[variant_choice, prompt, duration_s, seed, use_director, first_frame, last_frame, ref_images, ref_audio],
             outputs=[out_video, expanded_prompt, status_box],
+            concurrency_limit=1,
         )
     return demo
 
@@ -146,6 +149,7 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=7860)
     args = ap.parse_args()
 
+    check_ffmpeg()
     demo = build_app(
         base_model_id=args.base_model,
         turbo_model_id=args.turbo_model,

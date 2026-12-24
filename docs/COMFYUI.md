@@ -6,48 +6,59 @@
 
 In the original MiniMax-H3 ComfyUI setup, text/keyframe workflows load `minimax_h3_fl2va_*.safetensors` and multimodal-reference workflows load `minimax_h3_ref2va_*.safetensors`. **EverWorld-Omni-1.0 unifies all four modes into a single file**, cutting diffusion-model disk usage in half.
 
-If you already run MiniMax-H3 in ComfyUI, **keep your existing text encoder and VAEs** — you only need to drop one Omni file into `ComfyUI/models/diffusion_models/`.
+If you already run MiniMax-H3 in ComfyUI, **keep your existing H3 text encoder and both VAEs**. Add one Omni file in `ComfyUI/models/diffusion_models/`. You don't need the Diffusers package, an additional H3 diffusion model, a LoRA or an upscaler. The disk comparison above covers generator weights only, not GPU memory.
+
+**First render** · [90-second introduction](https://everworld.games/en/omni/#film) · [中文发布片](https://everworld.games/zh/omni/#film)
+
+1. Update ComfyUI and its frontend to a release with the core MiniMax-H3, Manual Sigmas and Switch nodes. [Download Turbo INT8](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_turbo_int8_convrot.safetensors) (31.70 GiB). New to H3? Also download [the shared files](#shared-components). Review the [weight licence](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/blob/main/LICENSE) before downloading; the EU, UK, Republic of Korea and USA are excluded.
+2. Restart or refresh ComfyUI. Drag the [text-to-video JSON](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_t2va.json?download=true) onto the canvas. Check all four loaders. Set **Use Base schedule** to **off** for Turbo. Queue the supplied prompt at 768 × 448 and 124 frames (about five seconds). Find your result under `output/video/`.
+3. For another mode, import its JSON below, retain the **same** generator, and replace each `example.png` input. The first and last frames have separate inputs. For references, the two default inputs correspond to `<Picture 1>` and `<Picture 2>` in order. Replace the example prompt as well.
+
+**中文快速上手**：已有 H3 的用户只需补一个 Omni 单文件；首次使用还需要文本编码器、视频 VAE、音频 VAE，按下方默认组合共需约 49.5 GiB 磁盘空间，另留缓存空间。先拖入[文生视频 JSON](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_t2va.json?download=true)，确认加载器选中 Turbo INT8，**Use Base schedule 关闭**，直接试跑默认短片。换用 Base 时要同时更换权重并打开此开关。首尾帧和参考工作流需替换示例图片；无需外接加速 LoRA。
 
 ## Single-file weights
 
-Pre-converted single-file checkpoints are hosted directly on Hugging Face at **[`EverWorld/EverWorld-Omni-1.0-ComfyUI`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**. All filenames and quantization metadata follow the `Comfy-Org/MiniMax-H3` convention.
+Download via the direct links or use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli). The default files total **about 49.5 GiB** for a fresh setup (31.70 GiB for Turbo INT8 plus 17.79 GiB for the encoder and VAEs). Allow additional disk space for caching. [All files and SHA-256 checksums](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/blob/main/SHA256SUMS).
 
 ```bash
-hf auth login
-# Example: download the recommended 6-step Turbo INT8 ConvRot file (31.70 GiB)
+# Run from the ComfyUI directory. Do not download all six checkpoints.
 hf download EverWorld/EverWorld-Omni-1.0-ComfyUI \
   diffusion_models/everworld_omni_1.0_turbo_int8_convrot.safetensors \
-  --local-dir /path/to/ComfyUI/models
+  --local-dir models
+hf download EverWorld/EverWorld-Omni-1.0-ComfyUI \
+  --include 'workflows/*.json' --local-dir "$HOME/Omni"
 ```
 
-### EverWorld-Omni-1.0-Turbo (6-step, recommended)
+### Choose one file
 
-| File | Precision | Size | Recommended GPU | Notes |
-|---|---|---:|---|---|
-| `everworld_omni_1.0_turbo_int8_convrot.safetensors` | INT8 ConvRot | 31.70 GiB | 24 GB+ (with offload) / 48 GB+ | Matches `comfy-kitchen` Regular Hadamard INT8 (`groupsize=64/256`, ~1.2% rel L2) |
-| `everworld_omni_1.0_turbo_fp8_scaled.safetensors` | FP8 E4M3 Scaled | 31.67 GiB | RTX 4090 / 5090 / H100 | Per-tensor scaled FP8 weights with dynamic activation scaling (~2.7% rel L2) |
-| `everworld_omni_1.0_turbo_bf16.safetensors` | BF16 (full) | 61.73 GiB | 80 GB (H100 / A100 / L20Z) | Full native precision (535 keys: 13 FP32 + 522 BF16) |
+| Version | INT8 ConvRot | FP8 scaled | BF16 |
+|---|---|---|---|
+| Turbo · 6 steps | [31.70 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_turbo_int8_convrot.safetensors) | [31.67 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_turbo_fp8_scaled.safetensors) | [61.73 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_turbo_bf16.safetensors) |
+| Base · 50 steps | [31.70 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_int8_convrot.safetensors) | [31.67 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_fp8_scaled.safetensors) | [61.73 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_bf16.safetensors) |
 
-### EverWorld-Omni-1.0 (50-step Base)
+These are file sizes, not VRAM requirements. A 24 GB card cannot hold even the INT8 generator in full. Enable model offloading and ensure sufficient system memory. No particular consumer GPU is guaranteed.
 
-| File | Precision | Size | Recommended GPU | Notes |
-|---|---|---:|---|---|
-| `everworld_omni_1.0_int8_convrot.safetensors` | INT8 ConvRot | 31.70 GiB | 24 GB+ (with offload) / 48 GB+ | Full-quality 50-step Base in INT8 ConvRot |
-| `everworld_omni_1.0_fp8_scaled.safetensors` | FP8 E4M3 Scaled | 31.67 GiB | RTX 4090 / 5090 / H100 | Full-quality 50-step Base in FP8 E4M3 |
-| `everworld_omni_1.0_bf16.safetensors` | BF16 (full) | 61.73 GiB | 80 GB (H100 / A100 / L20Z) | Full native precision (535 keys) |
-
-## Four verified workflow templates
+## Four core-node starter workflows
 
 Drop any of the four JSON files from [`comfyui/workflows/`](../comfyui/workflows/) straight onto the ComfyUI canvas:
 
-| Mode | Workflow JSON | Replaced H3 slot | Default checkpoint |
-|---|---|---|---|
-| **T2VA** (Text → Audio-Video) | [`everworld_omni_t2va.json`](../comfyui/workflows/everworld_omni_t2va.json) | FL2VA | `everworld_omni_1.0_turbo_int8_convrot.safetensors` |
-| **I2VA** (First Frame → Audio-Video) | [`everworld_omni_i2va.json`](../comfyui/workflows/everworld_omni_i2va.json) | FL2VA | `everworld_omni_1.0_turbo_int8_convrot.safetensors` |
-| **FL2VA** (First + Last Frame → Audio-Video) | [`everworld_omni_fl2va.json`](../comfyui/workflows/everworld_omni_fl2va.json) | FL2VA | `everworld_omni_1.0_turbo_int8_convrot.safetensors` |
-| **REF2VA** (Multimodal Reference → Audio-Video) | [`everworld_omni_ref2va.json`](../comfyui/workflows/everworld_omni_ref2va.json) | Ref2VA | `everworld_omni_1.0_turbo_int8_convrot.safetensors` |
+| Download JSON | Inputs | Replaced H3 slot |
+|---|---|---|
+| [T2VA](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_t2va.json?download=true) | Prompt only · start here | FL2VA |
+| [I2VA](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_i2va.json?download=true) | First frame | FL2VA |
+| [FL2VA](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_fl2va.json?download=true) | Separate first and last frames | FL2VA |
+| [REF2VA](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_ref2va.json?download=true) | Two images in the starter graph: subject and setting | Ref2VA |
 
-### Shared MiniMax-H3 files (from `Comfy-Org/MiniMax-H3`)
+### Shared components
+
+Run this from ComfyUI only if you do **not** already have compatible H3 components:
+
+```bash
+hf download Comfy-Org/MiniMax-H3 \
+  text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors \
+  vae/minimax_h3_video_vae_int8_convrot.safetensors \
+  vae/minimax_h3_audio_vae_fp32.safetensors --local-dir models
+```
 
 - `ComfyUI/models/text_encoders/`: `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` (lowest VRAM), `qwen3vl_32b_minimax_h3_int8_convrot.safetensors`, or `qwen3vl_32b_minimax_h3_bf16.safetensors`
 - `ComfyUI/models/vae/`: `minimax_h3_video_vae_int8_convrot.safetensors` (or `minimax_h3_video_vae_fp16.safetensors`) and `minimax_h3_audio_vae_fp32.safetensors`
@@ -67,7 +78,11 @@ python scripts/convert_to_comfyui.py verify \
   /path/to/ComfyUI/models/diffusion_models/everworld_omni_1.0_turbo_*.safetensors
 ```
 
-## Notes on existing MiniMax-H3 few-step LoRAs
+## Selecting the right schedule
 
-- With **EverWorld-Omni-1.0-Turbo**, keep external Turbo LoRAs **disabled** (`Enable Lightning LoRA = False`) and run **6 steps** directly.
-- With **EverWorld-Omni-1.0 (50-step Base)**, you can run 50 steps natively or optionally test community MiniMax-H3 8-step LoRAs (`minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors`) since Omni keeps the exact MiniMax-H3 attention and MLP dimensions.
+- **Turbo**: select a file with `_turbo_` in its name. **Use Base schedule = off** selects both the non-uniform six-interval grid and the core `lcm` sampler for re-noising. This is a sampler name, not an adapter. Leave the manual sigmas as shipped.
+- **Base**: select a Base file, then turn **Use Base schedule = on** for the 50-step Euler branch. The switch changes the schedule **only**, never the file. Both branches use CFG 1. Do not add Lightning or another external accelerator.
+- **Missing model or invalid value**: reselect files in the diffusion model, text encoder and two VAE loaders. If a shared quantization isn't supported, choose another compatible H3 encoder/VAE in its loader. For missing node types, update the core and frontend together. Replace older templates instead of pasting them into the new graph.
+- **Download throttled**: if the Hub returns HTTP 429, respect `Retry-After`, then continue with `hf download` in the same directory. `hf auth login` is optional for public files.
+
+Validation scope: [ComfyUI core](https://github.com/Comfy-Org/ComfyUI/commit/d51e0b502e359624dcd56175097055a8d8080158) prompt validation, real sampler step counts with a test denoiser, and file-header/shape checks. This is not a full GPU render or a test of every frontend version. The [published evaluation](MULTIREF_TURBO.md) uses native model runs, not these quantized workflows.

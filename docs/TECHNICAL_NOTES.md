@@ -1,4 +1,4 @@
-# Base inference notes
+# Base and Turbo inference notes
 
 [Overview](../README.md) · [Package](WEIGHTS.md) · [Evaluation](MULTIREF.md)
 
@@ -10,7 +10,9 @@ For an installation covering all four modes, transformer tensors occupy 61.73 Gi
 
 ## Inputs
 
-The Base CLI accepts a finished prompt. Keep dialogue in its original language. Describe a sound next to the action that produces it. Give music its own section so the model can distinguish the score from events in the scene.
+Both variants accept a finished prompt. Keep dialogue in its original language. Describe a sound next to the action that produces it. Give music its own section so the model can distinguish the score from events in the scene.
+
+For a small first render, request `--duration 5 --width 768 --height 448`. Specify both dimensions as positive multiples of 32, or omit both. The SDK accepts targets of 5–15 s at 24 fps. It aligns them to the model’s frame grid: 5, 10 and 15 seconds give 124, 243 and 345 frames respectively. For standalone audio guidance, also supply an image or video reference. Choose keyframes **or** references, never both in one request.
 
 For T2VA, I2VA and FL2VA, a structured prompt has three sections in order.
 
@@ -51,13 +53,14 @@ from pathlib import Path
 from everworld_omni.pipeline import EverWorldOmniPipeline, save_av_mp4
 
 pipe = EverWorldOmniPipeline(
+    variant="base",
     model_id=os.environ.get("OMNI_BASE", "EverWorld/EverWorld-Omni-1.0"),
     base_components_id=os.environ.get("H3_COMPONENTS", "MiniMaxAI/MiniMax-H3"),
+    enable_cpu_offload=True,
 )
 result = pipe.generate(
     prompt="A blue cup lands with a light clink on the workbench. Rain taps the roof.",
-    duration_s=10,
-    num_inference_steps=50,
+    duration_s=5, height=448, width=768,
     seed=42,
 )
 save_av_mp4(result.frames, result.audio, result.sampling_rate, Path.home() / "omni-outputs" / "cup.mp4")
@@ -65,7 +68,7 @@ save_av_mp4(result.frames, result.audio, result.sampling_rate, Path.home() / "om
 
 ## Model and conversion
 
-One transformer instance serves both `transformer` and `transformer_ref`. The video and audio Euler schedulers use shifts 12 and 3. Each step runs one denoiser forward pass.
+One transformer instance serves both `transformer` and `transformer_ref`. Base uses 50 Euler steps. For the six-step model, use `variant="turbo"` with the Turbo repository or local Turbo package, not Base with a lower step count. Turbo uses stochastic re-noising on seven knots including the terminal zero. Both schedulers use shifts 12 (video) and 3 (audio). The SDK counts denoiser calls, not grid points.
 
 - Read the unnormalized output after language decoder block 49, equivalent to `hidden_states[50]`. A truncated 50-layer encoder must bypass the final RMSNorm. The resulting tensor is BF16 with width 5120.
 - For REF2VA evaluation, pad extreme aspect ratios into [0.4, 2.5], resize the reference image to a 2048 px short edge and round dimensions to multiples of 32. A 2048 px reference does not set the output resolution.
@@ -75,4 +78,4 @@ One transformer instance serves both `transformer` and `transformer_ref`. The vi
 
 ## Scope of validation
 
-The local package passed header, index and model-shape checks. CPU tests cover the CLI defaults, the model-loading contract with test doubles, mode selection and prompt formatting. The [benchmark](MULTIREF.md) measures the native run with prepared caption_v4 prompts. GPU parity, peak VRAM and inference latency for the converted SDK remain unverified.
+Both released packages passed header, index and model-shape checks. The [CPU integration tests](../tests/test_inference_h3.py) load tiny random H3 components offline, exercise all four modes on each schedule, count denoiser calls, and check the MP4 with audio when FFmpeg is installed. Run them from the SDK checkout with `python -m pip install -e ".[dev]"` and `python -m pytest -q`. They do not test full 33B GPU quality or memory usage. The [Base](MULTIREF.md) and [Turbo](MULTIREF_TURBO.md) evaluations are native runs, not parity tests for the converted SDK or quantized workflows.

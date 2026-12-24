@@ -74,9 +74,14 @@ def inspect_package(root, full=False):
         scheduler = read_json(root / name / "scheduler_config.json")
         check(scheduler["_class_name"] == "MiniMaxH3Scheduler" and scheduler["shift"] == shift
               and graph[name][2]["subfolder"] == name, f"Unexpected {name} configuration")
+        if scheduler.get("stochastic_sampling"):
+            check(scheduler.get("shift_provided_sigmas") is True, f"{name} must shift the Turbo sigma grid")
         stochastic_flags.append(bool(scheduler.get("stochastic_sampling", False)))
     check(len(set(stochastic_flags)) == 1, "Video and audio schedulers disagree on stochastic_sampling")
     variant = "turbo" if stochastic_flags[0] else "base"
+    source = graph["transformer"][2].get("pretrained_model_name_or_path")
+    repos = {"EverWorld/EverWorld-Omni-1.0": "base", "EverWorld/EverWorld-Omni-1.0-Turbo": "turbo"}
+    check(repos.get(source, variant) == variant, "The transformer and scheduler variants disagree")
     check(digest(root / "LICENSE") == LICENSE_HASH, "Unexpected H3 license")
     check("MiniMax H3 Community License Agreement" in (root / "NOTICE").read_text(), "Missing notice")
     hashes = {}

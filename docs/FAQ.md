@@ -12,7 +12,7 @@
   - *Note: This summary is for developer convenience only and is not legal advice; please review the full MiniMax H3 Community License Agreement text in the model repository with your legal counsel before commercial deployment.*
 
 ### Which regions are excluded from downloading the weights?
-Under the MiniMax H3 Community License Agreement, the Applicable Territory **excludes the European Union (EU), the United Kingdom (UK), the Republic of Korea, and the United States of America (USA)**. By requesting access to the gated Hugging Face weight repositories, you confirm that you are located within the Applicable Territory and agree to the licence terms. Users in excluded regions may read the Apache-2.0 code and evaluation reports, or access H3-ecosystem models only through MiniMax's officially authorized commercial channels.
+Under the MiniMax H3 Community License Agreement, the Applicable Territory **excludes the European Union (EU), the United Kingdom (UK), the Republic of Korea, and the United States of America (USA)**. The Hub repositories are public. Public access is not permission to use the weights outside the applicable territory. Review the [weight licence](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/blob/main/LICENSE) before downloading.
 
 ### Is EverWorld-Omni-1.0 fine-tuned from MiniMax-H3?
 Yes. EverWorld-Omni-1.0 is explicitly fine-tuned from `MiniMaxAI/MiniMax-H3` and shares its text encoder, tokenizer, processor, video VAE, and audio VAE. Our unified 33B transformer replaces both FL2VA and Ref2VA with a single checkpoint.
@@ -20,9 +20,9 @@ Yes. EverWorld-Omni-1.0 is explicitly fine-tuned from `MiniMaxAI/MiniMax-H3` and
 ## Hardware & VRAM
 
 ### Can an RTX 4090 (24 GB) or RTX 5090 (32 GB) run Omni?
-- **Full BF16 without offload (61.73 GiB transformer alone)** requires an **80 GB GPU** (H100, A100 80 GB, or L20Z 80 GB).
-- **Consumer GPUs (24–32 GB, e.g. RTX 4090 / 5090)**: Use the **ComfyUI single-file quantized weights** (`int8_convrot` or `fp8_scaled`, ~33.6 GB) together with ComfyUI's automatic block offloading and quantized shared components (`qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` + `minimax_h3_video_vae_int8_convrot.safetensors`), or run the Diffusers SDK with `--cpu-offload` (requires 64 GB+ system RAM).
-- For fast iteration on consumer hardware, start with **EverWorld-Omni-1.0-Turbo (6 steps)** at 768p / 5–10s. See [VRAM & Speed Benchmarks](VRAM_BENCHMARK.md) for measured numbers and the self-benchmarking script.
+The BF16 transformer alone is **61.73 GiB**, before the text encoder, VAEs, activations and runtime. SDK model offload is not layer-by-layer offload, so it does not guarantee a fit on 24–32 GB cards.
+
+For lower VRAM, try the [ComfyUI Turbo INT8 starter](COMFYUI.md) with block offloading and quantized shared components. Start with 768 × 448 and 124 frames. Available system RAM, driver, precision support and clip size matter. See [VRAM & Speed](VRAM_BENCHMARK.md) for the measured hardware; file size is not a VRAM guarantee.
 
 ### What is the difference between Base (50-step) and Turbo (6-step)?
 - **EverWorld-Omni-1.0 (50-step Base)**: 50 Euler steps (video shift 12, audio shift 3). Strongest on anatomy/physics (`AQ`) and complex temporal ordering (`TO`).
@@ -36,5 +36,5 @@ No. If you already have the shared components from `Comfy-Org/MiniMax-H3` (`text
 ### Why does one Omni file work in both FL2VA and Ref2VA slots?
 Omni is trained jointly across T2VA, I2VA, FL2VA and REF2VA with one 33B transformer and exports the exact 535-key `minimax_h3` schema recognized by ComfyUI's `UNETLoader` for both `MiniMaxH3ImageToVideo` and `MiniMaxH3ReferenceToVideo` nodes.
 
-### How can users in China download the weights faster?
-Use our **ModelScope mirror** (see [Weights](WEIGHTS.md)) or set `HF_ENDPOINT` when using `hf download`.
+### How do I avoid downloading hundreds of gigabytes?
+For ComfyUI, download **one** file, not the repository. For the SDK, follow the [filtered download commands](WEIGHTS.md#offline) and reuse H3 components. Never fetch both original H3 transformers for Omni. For HTTP 429, wait for the server's retry interval and repeat the same command; `hf auth login` is optional. The mirror upload utility is not a download link.

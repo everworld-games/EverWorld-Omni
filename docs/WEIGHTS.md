@@ -6,7 +6,7 @@
 
 - **ComfyUI single-file weights** (`bf16`, `fp8_scaled`, `int8_convrot`) and four workflow JSONs: hosted at [`EverWorld/EverWorld-Omni-1.0-ComfyUI`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI) — see [ComfyUI Guide](COMFYUI.md).
 - **300-case MultiRef-Compass public archive** (600 generated MP4s + per-case scores): [`EverWorld/EverWorld-Omni-1.0-MultiRef300`](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300).
-- **ModelScope mirror** (for fast downloads in China): upload/mirror tooling is included in `scripts/upload_modelscope.py`.
+- **ModelScope:** `scripts/upload_modelscope.py` is a publisher tool, not a user download command.
 
 ## Contents
 
@@ -35,20 +35,41 @@ EverWorld-Omni-1.0/
 
 Pass the parent directory as `--model-id`. Provide a local MiniMax-H3 component directory through `--base-components` with its modular index, `text_encoder/`, `tokenizer/`, `processor/`, `vae/`, `audio_vae/` and both scheduler configs. The SDK loads only the shared components from H3 and uses the Omni transformer for all modes.
 
+## Offline
+
+Install the SDK from the [quickstart](../README.md#quickstart) before disconnecting. Pick **one** variant; the four modes do not require four downloads. This example skips showcase media and both original H3 generators. It uses the root Diffusers components, **not** the `FL2VA/` or `Ref2VA/` distribution. Set `variant=base` for the other model. Run the following in Bash from the SDK checkout:
+
+```bash
+variant=turbo
+repo=EverWorld/EverWorld-Omni-1.0
+if [ "$variant" = turbo ]; then repo="$repo-Turbo"; fi
+export OMNI_MODEL="$HOME/models/${repo##*/}"
+export H3_COMPONENTS="$HOME/models/MiniMax-H3"
+hf download "$repo" --exclude 'assets/*' --local-dir "$OMNI_MODEL"
+hf download MiniMaxAI/MiniMax-H3 --local-dir "$H3_COMPONENTS" \
+  --include 'model_index.json' 'modular_model_index.json' 'text_encoder/*' 'tokenizer/*' \
+    'processor/*' 'vae/*' 'audio_vae/*' 'scheduler/*' 'audio_scheduler/*' 'LICENSE*' 'NOTICE*'
+python scripts/verify_weights.py "$OMNI_MODEL"
+HF_HUB_OFFLINE=1 everworld-omni --variant "$variant" --model-id "$OMNI_MODEL" \
+  --base-components "$H3_COMPONENTS" --cpu-offload --duration 5 --width 768 --height 448 \
+  --prompt "A teapot whistles softly by a window in the rain." --out "$HOME/omni-outputs/first.mp4"
+```
+
+If a public download returns HTTP 429, wait for the indicated retry time and resume in the same directory. Signing in with `hf auth login` lets the Hub use your account’s limits.
+
 ## Verification
 
 Run the first command from the SDK root for a quick check of configuration, routing, names, headers, precision, byte counts and manifest coverage. It does not hash the weight payloads. The second command reads all 66.28 GB to compare every shard against the supplied checksums.
 
 ```bash
-python scripts/verify_weights.py "$OMNI_BASE"
-python scripts/verify_weights.py "$OMNI_BASE" --sha256
+python scripts/verify_weights.py "$OMNI_MODEL"
+python scripts/verify_weights.py "$OMNI_MODEL" --sha256
 ```
 
-To compare the complete package with this preview’s manifest, use the following command from the SDK root on Linux.
+Use the manifest in the downloaded package on Linux. Base and Turbo have different weights and digests.
 
 ```bash
-manifest="$PWD/docs/SHA256SUMS"
-(cd "$OMNI_BASE" && sha256sum --check "$manifest")
+(cd "$OMNI_MODEL" && sha256sum --check SHA256SUMS)
 ```
 
 The manifest reuses the shard hashes recorded at conversion. Configuration and metadata digests are computed when the preview is built.

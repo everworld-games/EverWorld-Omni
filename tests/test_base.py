@@ -12,18 +12,19 @@ from everworld_omni import cli
 from everworld_omni.pipeline import DEFAULT_REPOS, EverWorldOmniPipeline, ReferenceAsset
 
 
-def test_remote_repo_default(monkeypatch):
+@pytest.mark.parametrize("components", ["MiniMaxAI/MiniMax-H3", "custom/H3", "/local/h3"])
+def test_remote_repo_default(monkeypatch, components):
     import diffusers
 
     calls = {}
 
     class FakeRemote:
-        def __init__(self):
-            self.transformer = object()
-            self.transformer_ref = None
-
         def load_components(self, names, **kwargs):
             calls["names"] = set(names)
+            calls["sources"] = kwargs["pretrained_model_name_or_path"]
+            self.__dict__.update(dict.fromkeys(names, object()))
+            self.scheduler = diffusers.MiniMaxH3Scheduler(shift=12)
+            self.audio_scheduler = diffusers.MiniMaxH3Scheduler(shift=3)
 
         def update_components(self, **updates):
             self.__dict__.update(updates)
@@ -36,13 +37,14 @@ def test_remote_repo_default(monkeypatch):
         return FakeRemote()
 
     monkeypatch.setattr(diffusers.MiniMaxH3ModularPipeline, "from_pretrained", fake_from_pretrained)
-    sdk = EverWorldOmniPipeline(device="cpu").load()
+    sdk = EverWorldOmniPipeline(device="cpu", base_components_id=components).load()
     assert DEFAULT_REPOS["base"] == "EverWorld/EverWorld-Omni-1.0"
     assert calls["repo"] == "EverWorld/EverWorld-Omni-1.0"
     assert calls["names"] == {
         "text_encoder", "processor", "tokenizer", "vae", "audio_vae",
         "scheduler", "audio_scheduler", "transformer",
     }
+    assert calls["sources"] == dict.fromkeys(["text_encoder", "processor", "tokenizer", "vae", "audio_vae"], components)
     assert sdk._pipe.transformer_ref is sdk._pipe.transformer
 
 
@@ -51,15 +53,14 @@ def test_local_package(monkeypatch, tmp_path):
 
     model = tmp_path / "base"
     (model / "transformer").mkdir(parents=True)
-    for key in ("scheduler", "audio_scheduler"):
-        (model / key).mkdir()
-        (model / key / "scheduler_config.json").write_text("{}")
+    for key, shift in (("scheduler", 12), ("audio_scheduler", 3)):
+        diffusers.MiniMaxH3Scheduler(shift=shift).save_pretrained(model / key)
     loaded = []
 
     class Fake:
         def load_components(self, names, **kwargs):
-            assert set(names) == {"text_encoder", "processor", "tokenizer", "vae", "audio_vae",
-                                  "scheduler", "audio_scheduler"}
+            assert set(names) == {"text_encoder", "processor", "tokenizer", "vae", "audio_vae"}
+            self.__dict__.update(dict.fromkeys(names, object()))
 
         def update_components(self, **updates):
             self.__dict__.update(updates)
@@ -73,11 +74,37 @@ def test_local_package(monkeypatch, tmp_path):
 
     monkeypatch.setattr(diffusers.MiniMaxH3ModularPipeline, "from_pretrained", lambda path: Fake())
     monkeypatch.setattr(diffusers.MiniMaxH3Transformer3DModel, "from_pretrained", make_transformer)
-    monkeypatch.setattr(diffusers.MiniMaxH3Scheduler, "from_pretrained", lambda path, subfolder: subfolder)
     sdk = EverWorldOmniPipeline(model_id=str(model), device="cpu").load().load()
     assert loaded == [model / "transformer"]
     assert sdk._pipe.transformer_ref is sdk._pipe.transformer
-    assert sdk._pipe.audio_scheduler == "audio_scheduler"
+    assert sdk._pipe.audio_scheduler.shift == 3
+    with pytest.raises(ValueError, match="--variant base"):
+        EverWorldOmniPipeline(variant="turbo", model_id=str(model), device="cpu")
+    turbo = EverWorldOmniPipeline(variant="turbo", model_id=str(model/"transformer"), device="cpu").load()
+    assert turbo._pipe.scheduler.config.stochastic_sampling
+    assert turbo._pipe.audio_scheduler.config.shift_provided_sigmas
+
+
+def test_invalid_requests_fail_before_download(tmp_path):
+    for variant, wrong in (("turbo", "base"), ("base", "turbo")):
+        with pytest.raises(ValueError, match=f"--variant {wrong}"):
+            EverWorldOmniPipeline(variant=variant, model_id=DEFAULT_REPOS[wrong])
+    sdk = EverWorldOmniPipeline(device="cpu")
+    with pytest.raises(ValueError, match="multiples of 32"):
+        sdk.generate("Rain", height=448, width=767)
+    with pytest.raises(ValueError, match="audio reference"):
+        sdk.generate("Rain", references=[ReferenceAsset("audio", "sample.wav")])
+    with pytest.raises(FileNotFoundError, match="Input media"):
+        sdk.generate("Rain", first_frame=tmp_path/"missing.png")
+    assert sdk._pipe is None
+
+
+def test_missing_ffmpeg_stops_cli_before_download(monkeypatch):
+    monkeypatch.setattr("sys.argv", ["everworld-omni", "--prompt", "Rain", "--out", "a.mp4"])
+    monkeypatch.setattr("shutil.which", lambda _: None)
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    assert exc.value.code == 2
 
 
 @pytest.mark.parametrize("mode,keys", [
@@ -121,6 +148,7 @@ def test_cli_uses_base_without_director(monkeypatch, tmp_path):
                                    num_inference_steps=50, variant="base")
 
     monkeypatch.setattr(cli, "EverWorldOmniPipeline", Stub)
+    monkeypatch.setattr(cli, "check_ffmpeg", lambda: None)
     monkeypatch.setattr(cli, "save_av_mp4", lambda *args: None)
     monkeypatch.setattr("sys.argv", ["everworld-omni", "--prompt", "Rain", "--out", str(tmp_path / "a.mp4")])
     cli.main()

@@ -5,21 +5,22 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "everworld-omni"
 version = "1.0.0"
-description = "EverWorld-Omni-1.0 · A 50-step transformer for four audio-video generation modes"
+description = "EverWorld-Omni-1.0 · Four audio-video generation modes with 50-step Base or 6-step Turbo"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 dependencies = [
-    "torch>=2.5.0",
-    "transformers>=4.57.0",
+    "torch>=2.6.0",
+    "transformers>=5.4.0,<6",
     "diffusers @ git+https://github.com/huggingface/diffusers.git@0a0bdb377aa7716a1f5033faaa370c088f6903a8",
     "accelerate>=1.0.0",
     "safetensors>=0.4.5",
     "huggingface_hub>=0.30.0",
     "pillow>=10.0.0",
     "numpy>=1.26.0",
-    "av>=14.0.0",
-    "torchvision>=0.20.0",
+    "av>=14.1.0",
+    "torchvision>=0.21.0",
+    "torchaudio>=2.6.0",
 ]
 
 [project.optional-dependencies]

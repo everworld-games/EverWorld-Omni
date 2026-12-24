@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from typing import List, Optional
 
-from everworld_omni.pipeline import DEFAULT_STEPS, EverWorldOmniPipeline, save_av_mp4
+from everworld_omni.pipeline import DEFAULT_STEPS, EverWorldOmniPipeline, check_ffmpeg, save_av_mp4
 from everworld_omni.prompt_director import (
     LocalTransformersBackend,
     OpenAICompatibleBackend,
@@ -43,7 +43,7 @@ def main() -> None:
     ap.add_argument("--model-id", default=None, help="Override HF repo id or local directory")
     ap.add_argument("--base-components", default="MiniMaxAI/MiniMax-H3", help="Base encoders/VAEs repo or local dir")
     ap.add_argument("--prompt", required=True, help="Short natural prompt (English or Chinese) or pre-authored H3 prompt")
-    ap.add_argument("--duration", type=float, default=10.0, help="Target duration in seconds (4-15s)")
+    ap.add_argument("--duration", type=float, default=10.0, help="Target duration in seconds (5-15s, aligned to the H3 frame grid)")
     ap.add_argument("--height", type=int, default=None)
     ap.add_argument("--width", type=int, default=None)
     ap.add_argument("--first-frame", default=None, help="First keyframe image (I2VA or FL2VA)")
@@ -63,6 +63,10 @@ def main() -> None:
     ap.add_argument("--save-prompt", type=Path, default=None, help="Optional file to save expanded H3 prompt")
 
     args = ap.parse_args()
+    try:
+        check_ffmpeg()
+    except RuntimeError as exc:
+        ap.error(str(exc))
 
     director: Optional[PromptDirector] = None
     if args.director_model and not args.no_director:

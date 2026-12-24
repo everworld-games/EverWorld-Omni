@@ -11,7 +11,7 @@
 
 Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together. Our goal is to build the world’s most capable open model for multimodal video generation, so anyone can create a world and interact with it in real time.
 
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-EverWorld--Omni--1.0-ffd21e?labelColor=0a1620&style=flat-square)](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) [![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20license-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square)](LICENSE) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square)](docs/WEIGHTS.md) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white)](#quickstart) [![PyTorch 2.5+](https://img.shields.io/badge/PyTorch-2.5%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-EverWorld--Omni--1.0-ffd21e?labelColor=0a1620&style=flat-square)](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) [![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20license-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square)](LICENSE) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square)](docs/WEIGHTS.md) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white)](#quickstart) [![PyTorch 2.6+](https://img.shields.io/badge/PyTorch-2.6%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
 
 | **#1** | **#3** | **9 / 13** | **33B** |
 |:---:|:---:|:---:|:---:|
@@ -24,6 +24,13 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 <sub>**Territory & Licence Notice**: Fine-tuned from MiniMax-H3. Model weights are governed by the MiniMax H3 Community License Agreement and are available only in the Applicable Territory (**excluding the EU, UK, Republic of Korea, and USA**). The SDK and scripts are Apache-2.0.</sub>
 
 
+<a href="https://everworld.games/en/omni/#film"><img src="pages/assets/readme/watch.en.jpg" width="800" alt="Watch the 90-second Omni 1.0 film in English"></a>
+
+**[Watch the 90-second film](https://everworld.games/en/omni/#film)** · [中文配音](https://everworld.games/zh/omni/#film) · [MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/film-v3/omni.en.mp4) · [Captions](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/film-v3/omni.en.vtt) · [AI disclosure & credits](docs/FILM.md)
+
+First run: [Text-to-video workflow](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_t2va.json?download=true) · [ComfyUI setup](docs/COMFYUI.md) · [Run 6-step Turbo](#quickstart)
+
+
 </div>
 
 
@@ -31,7 +38,7 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/news-dark.svg"><img src="pages/assets/readme/icons/news.svg" width="28" height="28" align="absmiddle" alt=""></picture> News
 
-- **2026-12-24** · **6-step Turbo** ([EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)) completed full 300-case MultiRef-Compass evaluation and Diffusers packaging; **ComfyUI single-file weights (`bf16` / `fp8_scaled` / `int8_convrot`) + four verified workflows**, L20Z VRAM & latency benchmarks, and LoRA training recipes are now live.
+- **2026-12-24** · **6-step Turbo** ([EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)) completed full 300-case MultiRef-Compass evaluation and Diffusers packaging; **ComfyUI single-file weights (`bf16` / `fp8_scaled` / `int8_convrot`) + four starter workflows**, L20Z VRAM & latency benchmarks, and LoRA training recipes are now live.
 - **2026-12-23** · EverWorld-Omni-1.0 is open: the inference SDK and the 50-step Base weights are on [GitHub](https://github.com/everworld-games/EverWorld-Omni) and [Hugging Face](https://huggingface.co/EverWorld/EverWorld-Omni-1.0).
 - **2026-12-21** · The [EverWorld Omni 1.0 project page](https://everworld.games/en/omni/) goes live.
 - **2026-12-09** · EverWorld 1.0 (1.5B) is released, first overall and first in interaction among six models at or below 2B on [WBench Navi](https://everworld.games/en/#wbench).
@@ -94,24 +101,20 @@ In our MultiRef-Compass B1–B3 multi-reference comparison, Omni ranks #1 among 
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> Models and weights
 
-Both the 50-step Base and the 6-step Turbo ship as a single unified 33B generation backbone. The text encoder, tokenizer, processor and both VAEs load directly from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). ComfyUI users keep their existing H3 encoders and VAEs and drop in one Omni file to replace both FL2VA and Ref2VA.
+For a first render, start with [6-step Turbo in ComfyUI](docs/COMFYUI.md). Existing H3 users keep their encoder and both VAEs and need just one Omni file to replace FL2VA and Ref2VA. On a fresh install, plan for about 49.5 GiB on disk for Turbo INT8 and the three shared files, or 134 GiB for a Diffusers checkpoint and its [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) components. Allow extra cache space. These are not VRAM estimates.
 
 | Model | Parameters | Input → Output | Status |
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Open download</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6-step few-step · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | The same four modes<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>Full 300-case MultiRef-Compass report</sub> |
-| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | Load the same file in both FL2VA & Ref2VA slots<br>→ 4 verified workflow JSONs included | **Weights public**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | One file for FL2VA and Ref2VA<br>→ 4 starter workflow JSONs included | **Weights public**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>Any compatible VLM can rewrite prompts today</sub> |
 
-Sign in to load the model directly, or download it once and run offline.
+For automatic downloads, go straight to the [quickstart](#quickstart). The optional commands below run from the SDK checkout after installation and skip showcase media. Offline inference also requires the [shared components](docs/WEIGHTS.md#offline) and `--variant turbo --model-id "$OMNI_TURBO"`. For HTTP 429, wait for the indicated time and resume in the same directory. You can also sign in with `hf auth login`.
 
 ```bash
-hf auth login
-# 50-step Base
-hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
-python scripts/verify_weights.py "$OMNI_BASE"
-# 6-step Turbo
-hf download EverWorld/EverWorld-Omni-1.0-Turbo --local-dir "$OMNI_TURBO"
+export OMNI_TURBO="$HOME/models/EverWorld-Omni-1.0-Turbo"
+hf download EverWorld/EverWorld-Omni-1.0-Turbo --exclude 'assets/*' --local-dir "$OMNI_TURBO"
 python scripts/verify_weights.py "$OMNI_TURBO"
 ```
 
@@ -211,30 +214,19 @@ We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.o
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> Quickstart
 
-Use Python 3.10+, Git, FFmpeg and a compatible CUDA build of PyTorch. Run from the SDK root.
+Using ComfyUI? [Start with a single file](docs/COMFYUI.md); no SDK required. For the CLI, install Python 3.10+, Git, FFmpeg with H.264 encoding and matching CUDA builds of PyTorch, torchvision and torchaudio. The first run also downloads the shared H3 components. For GPUs that cannot fit the BF16 transformer, start with the quantized ComfyUI path.
 
 ```bash
-# 1 · Install the SDK
-python -m pip install -e ".[ui]"
-
-# 2 · Generate a 10-second clip with 6-step Turbo (fast) or 50-step Base
-everworld-omni --variant turbo --model-id EverWorld/EverWorld-Omni-1.0-Turbo \
+git clone https://github.com/everworld-games/EverWorld-Omni.git
+cd EverWorld-Omni
+python -m pip install -e .
+ffmpeg -version
+everworld-omni --variant turbo --cpu-offload \
   --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 6 --seed 42 --out "$HOME/omni-outputs/rain_turbo.mp4"
-
-everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-
-# 3 · Or point at a local copy you already downloaded
-export OMNI_BASE=/path/to/EverWorld-Omni-1.0
-export H3_COMPONENTS=/path/to/MiniMax-H3
-everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+  --duration 5 --width 768 --height 448 --seed 42 --out "$HOME/omni-outputs/rain_turbo.mp4"
 ```
 
-The CLI uses your prompt as written. Pick one input combination per generation. A ten-second request aligns to 243 frames on the model's temporal grid.
+Turbo uses six steps. Switch to `--variant base` for the separate 50-step checkpoint. [Offline setup](docs/WEIGHTS.md#offline) reuses downloaded components. Choose one input combination per generation. The SDK accepts targets of 5–15 seconds; five seconds aligns to 124 frames and ten to 243.
 
 | Mode | Starting point | Add to the command |
 |---|---|---|
@@ -246,8 +238,8 @@ The CLI uses your prompt as written. Pick one input combination per generation. 
 For REF2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md). To open the local interface, run the following command.
 
 ```bash
-python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --output-dir "$HOME/omni-outputs"
+python -m pip install -e ".[ui]"
+python app.py --variant turbo --cpu-offload --output-dir "$HOME/omni-outputs"
 ```
 
 <details>
@@ -259,17 +251,17 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 |:---|:---|:---|
 | `--prompt` | required | Prompt in English or Chinese, or a prepared H3 prompt |
 | `--out` | required | Output MP4 path |
-| `--model-id` | `EverWorld/EverWorld-Omni-1.0` | Hugging Face repo id or local model directory |
+| `--model-id` | by variant | Hugging Face repo id or local directory matching `--variant` |
 | `--base-components` | `MiniMaxAI/MiniMax-H3` | Repo or local directory for the shared encoders and VAEs |
 | `--variant` | `base` | Model variant: `base` (50-step) or `turbo` (6-step) |
-| `--duration` | `10.0` | Target length in seconds, 4 to 15 |
+| `--duration` | `10.0` | Target length in seconds, 5 to 15 |
 | `--height` · `--width` | model default | Output size in pixels |
 | `--first-frame` | — | First keyframe image for I2VA and FL2VA |
 | `--last-frame` | — | Last keyframe image for FL2VA |
 | `--ref` | — | Reference media, repeatable, in prompt order; prefix `image:` `video:` `av:` or `audio:`, otherwise the extension decides |
 | `--steps` | `50` / `6` | Sampling steps (defaults to 50 for `base`, 6 for `turbo`) |
 | `--seed` | `42` | Random seed |
-| `--cpu-offload` | off | Diffusers model CPU offload for smaller GPUs |
+| `--cpu-offload` | off | Offload whole components; the full 33B transformer must still fit on the GPU |
 | `--save-prompt` | — | File for the prompt actually sent to the model |
 | `--director-model` | — | Opt in to prompt rewriting with a separately provided model |
 | `--director-backend` | `local` | `local` (Transformers) or `api` (OpenAI-compatible) |

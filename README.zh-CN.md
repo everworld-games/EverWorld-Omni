@@ -11,7 +11,7 @@
 
 从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐。我们的目标是打造全球最强的开源多模态视频生成模型，让每个人都能创造并进入一个可以实时交互的世界。
 
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-EverWorld--Omni--1.0-ffd21e?labelColor=0a1620&style=flat-square)](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) [![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20%E8%AE%B8%E5%8F%AF-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square)](LICENSE) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square)](docs/WEIGHTS.md) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white)](#quickstart) [![PyTorch 2.5+](https://img.shields.io/badge/PyTorch-2.5%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-EverWorld--Omni--1.0-ffd21e?labelColor=0a1620&style=flat-square)](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) [![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20%E8%AE%B8%E5%8F%AF-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square)](LICENSE) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square)](docs/WEIGHTS.md) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white)](#quickstart) [![PyTorch 2.6+](https://img.shields.io/badge/PyTorch-2.6%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
 
 | **#1** | **#3** | **9 / 13** | **33B** |
 |:---:|:---:|:---:|:---:|
@@ -22,6 +22,13 @@
 <sub>在 MultiRef-Compass B1–B3 多参考对比中开放模型第一、总榜第三（开放榜 4 款、总榜 8 款）。50 步 Base、6 步 Turbo 与 ComfyUI 单文件/工作流现已就绪。</sub>
 
 <sub>**地区与许可提示**：本模型基于 MiniMax-H3 微调，权重遵循 MiniMax H3 Community License Agreement，仅限协议允许地区下载与使用（**不含欧盟、英国、韩国与美国**）；推理代码与工具采用 Apache-2.0 协议。</sub>
+
+
+<a href="https://everworld.games/zh/omni/#film"><img src="pages/assets/readme/watch.zh.jpg" width="800" alt="播放 Omni 1.0 中文发布片，90 秒"></a>
+
+**[观看 90 秒发布片](https://everworld.games/zh/omni/#film)** · [English](https://everworld.games/en/omni/#film) · [直接播放 MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/film-v3/omni.zh.mp4) · [字幕](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/film-v3/omni.zh.vtt) · [AI 生成说明与署名](docs/FILM.md)
+
+第一次用？[拖入文生视频工作流](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_t2va.json?download=true) · [准备 ComfyUI 模型](docs/COMFYUI.md) · [运行 6 步 Turbo](#quickstart)
 
 
 </div>
@@ -94,24 +101,20 @@ EverWorld-Omni-1.0 是 All-in-One 开源多模态视频生成基础模型。一�
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> 模型与权重
 
-50 步 Base 与 6 步 Turbo 的 Diffusers 权重均以统一 33B 生成主干发布，文本编码器、分词器、处理器与两个 VAE 直接复用 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)。ComfyUI 用户无需重新下载编码器和 VAE，放入单个 Omni 权重文件即可替代原有的 FL2VA 与 Ref2VA 两个模型。
+第一次使用，推荐 [ComfyUI 6 步 Turbo](docs/COMFYUI.md)。已经有 H3 编码器和两个 VAE 的用户只需下载一个 Omni 文件，即可替代原有的 FL2VA 与 Ref2VA。全新安装时，Turbo INT8 加三份共享组件约需 49.5 GiB 磁盘空间；Diffusers 版加 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 共享组件约需 134 GiB。另留缓存空间，文件大小不等于显存需求。
 
 | 模型 | 参数 | 输入 → 输出 | 状态 |
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>可直接下载</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步少步版 · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同上四种模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>300 题 MultiRef 终评完备</sub> |
-| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | 同一文件加载至 FL2VA 与 Ref2VA 槽位<br>→ 附 4 套已验证工作流 JSON | **权重已公开**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | 同一文件覆盖 FL2VA 与 Ref2VA<br>→ 附 4 套入门工作流 JSON | **权重已公开**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前改写可用任意兼容 VLM 替代</sub> |
 
-登录后可直接远程加载，也可下载到本地再离线运行（国内用户可使用魔搭镜像脚本，见 `scripts/upload_modelscope.py` 与 [权重说明](docs/WEIGHTS.md)）。
+命令行首次运行可直接跳到[快速开始](#quickstart)，自动下载所选模型。以下是可选的离线预下载：安装 SDK 后在仓库根目录执行，只下载 Turbo，不含展示视频。离线运行还需[共享编码器和 VAE](docs/WEIGHTS.md#offline)，并传入 `--variant turbo --model-id "$OMNI_TURBO"`。遇到 HTTP 429 时，按提示等待后在同一目录重试；也可用 `hf auth login` 登录。
 
 ```bash
-hf auth login
-# 50 步 Base
-hf download EverWorld/EverWorld-Omni-1.0 --local-dir "$OMNI_BASE"
-python scripts/verify_weights.py "$OMNI_BASE"
-# 6 步 Turbo
-hf download EverWorld/EverWorld-Omni-1.0-Turbo --local-dir "$OMNI_TURBO"
+export OMNI_TURBO="$HOME/models/EverWorld-Omni-1.0-Turbo"
+hf download EverWorld/EverWorld-Omni-1.0-Turbo --exclude 'assets/*' --local-dir "$OMNI_TURBO"
 python scripts/verify_weights.py "$OMNI_TURBO"
 ```
 
@@ -211,30 +214,19 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> 快速开始
 
-准备 Python 3.10+、Git、FFmpeg 和兼容的 CUDA 版 PyTorch，在 SDK 根目录执行。
+用 ComfyUI？直接看[单文件上手指南](docs/COMFYUI.md)，不用安装此 SDK。以下是命令行路径，需 Python 3.10+、Git、带 H.264 编码的 FFmpeg 和匹配的 CUDA PyTorch、torchvision、torchaudio。首次运行还会下载 H3 共享组件。显存不足以容纳单个 BF16 主干时，请优先考虑 ComfyUI 量化版。
 
 ```bash
-# 1 · 安装 SDK
-python -m pip install -e ".[ui]"
-
-# 2 · 直接从 Hugging Face 运行 6 步 Turbo（推荐快速出片）或 50 步 Base
-everworld-omni --variant turbo --model-id EverWorld/EverWorld-Omni-1.0-Turbo \
+git clone https://github.com/everworld-games/EverWorld-Omni.git
+cd EverWorld-Omni
+python -m pip install -e .
+ffmpeg -version
+everworld-omni --variant turbo --cpu-offload \
   --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 6 --seed 42 --out "$HOME/omni-outputs/rain_turbo.mp4"
-
-everworld-omni --model-id EverWorld/EverWorld-Omni-1.0 \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
-
-# 3 · 或指向已下载的本地模型包
-export OMNI_BASE=/path/to/EverWorld-Omni-1.0
-export H3_COMPONENTS=/path/to/MiniMax-H3
-everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --prompt "A ceramic cup lands on a wooden table with a soft clink. Rain taps the window." \
-  --duration 10 --steps 50 --seed 42 --out "$HOME/omni-outputs/rain.mp4"
+  --duration 5 --width 768 --height 448 --seed 42 --out "$HOME/omni-outputs/rain_turbo.mp4"
 ```
 
-默认直接传入提示词。每次生成只选一种输入组合。输出时长按模型帧数规则对齐，10 秒请求对应 243 帧。
+首次建议用 6 步 Turbo。改成 `--variant base` 会切换到另一套 50 步权重。可按[离线说明](docs/WEIGHTS.md#offline)复用预下载组件。每次只用一种输入组合。SDK 接收 5–15 秒的目标时长，按模型帧数规则对齐，5 秒对应 124 帧，10 秒对应 243 帧。
 
 | 模式 | 输入 | 在示例命令中添加 |
 |---|---|---|
@@ -246,8 +238,8 @@ everworld-omni --model-id "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 准备参考生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写脚本。启动本地界面可使用下方命令。
 
 ```bash
-python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
-  --output-dir "$HOME/omni-outputs"
+python -m pip install -e ".[ui]"
+python app.py --variant turbo --cpu-offload --output-dir "$HOME/omni-outputs"
 ```
 
 <details>
@@ -259,17 +251,17 @@ python app.py --base-model "$OMNI_BASE" --base-components "$H3_COMPONENTS" \
 |:---|:---|:---|
 | `--prompt` | 必填 | 中英文提示词，或已写好的 H3 提示词 |
 | `--out` | 必填 | 输出 MP4 路径 |
-| `--model-id` | `EverWorld/EverWorld-Omni-1.0` | Hugging Face 仓库名或本地模型目录 |
+| `--model-id` | 随版本自动选择 | Hugging Face 仓库名或与 `--variant` 对应的本地模型目录 |
 | `--base-components` | `MiniMaxAI/MiniMax-H3` | 共享编码器与 VAE 的仓库或本地目录 |
 | `--variant` | `base` | 模型版本：`base`（50 步）或 `turbo`（6 步） |
-| `--duration` | `10.0` | 目标时长（秒），4 到 15 |
+| `--duration` | `10.0` | 目标时长（秒），5 到 15 |
 | `--height` · `--width` | 模型默认 | 输出尺寸（像素） |
 | `--first-frame` | — | 首帧图片，用于 I2VA 与 FL2VA |
 | `--last-frame` | — | 尾帧图片，用于 FL2VA |
 | `--ref` | — | 参考素材，可重复，按提示词中的顺序传入；加前缀 `image:` `video:` `av:` 或 `audio:`，否则按扩展名判断 |
 | `--steps` | `50` / `6` | 采样步数（`base` 默认 50，`turbo` 默认 6） |
 | `--seed` | `42` | 随机种子 |
-| `--cpu-offload` | 关闭 | 启用 Diffusers 模型 CPU offload，适合显存较小的显卡 |
+| `--cpu-offload` | 关闭 | 整个组件按需移入显存，仍需容纳完整的 33B 主干 |
 | `--save-prompt` | — | 保存实际送入模型的提示词 |
 | `--director-model` | — | 启用提示词改写，需另行提供改写模型 |
 | `--director-backend` | `local` | `local`（Transformers）或 `api`（OpenAI 兼容接口） |
