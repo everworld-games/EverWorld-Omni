@@ -12,7 +12,7 @@ For an installation covering all four modes, transformer tensors occupy 61.73 Gi
 
 Both variants accept a finished prompt. Keep dialogue in its original language. Describe a sound next to the action that produces it. Give music its own section so the model can distinguish the score from events in the scene.
 
-For a small first render, request `--duration 5 --width 768 --height 448`. Specify both dimensions as positive multiples of 32, or omit both. The SDK accepts targets of 5–15 s at 24 fps. It aligns them to the model’s frame grid: 5, 10 and 15 seconds give 124, 243 and 345 frames respectively. For standalone audio guidance, also supply an image or video reference. Choose keyframes **or** references, never both in one request.
+For a small first render, request `--duration 5 --width 768 --height 448`. Specify both dimensions as positive multiples of 32, or omit both. The SDK accepts targets of 5–15 s at 24 fps. It aligns them to the model’s frame grid: 5, 10 and 15 seconds give 124, 243 and 345 frames respectively. For standalone audio guidance, supply a keyframe, an image reference or a video reference. You may also combine keyframes (`first_frame` / `last_frame`) with multimodal `references` in one request (`COMPOSED2VA`): keyframes occupy `<Picture 1>` (and `<Picture 2>` when `last_frame` is set), and image references continue numbering after them. Composed conditioning works zero-shot on the unified 33B backbone; for dense combinations (e.g. paired keyframes plus multiple visual and audio references), 50-step Base is more stable than 6-step Turbo.
 
 For T2VA, I2VA and FL2VA, a structured prompt has three sections in order.
 

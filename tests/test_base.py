@@ -108,19 +108,23 @@ def test_missing_ffmpeg_stops_cli_before_download(monkeypatch):
 
 
 @pytest.mark.parametrize("mode,keys", [
-    ("T2VA", set()), ("I2VA", {"image"}), ("FL2VA", {"image", "last_image"}), ("REF2VA", {"references"})
+    ("T2VA", set()),
+    ("I2VA", {"image"}),
+    ("FL2VA", {"image", "last_image"}),
+    ("REF2VA", {"references"}),
+    ("COMPOSED2VA", {"image", "references"}),
 ])
 def test_four_modes(mode, keys, tmp_path):
     inputs = {}
     if keys:
         image = tmp_path / "input.png"
         Image.new("RGB", (32, 32)).save(image)
-        if mode == "REF2VA":
+        if "references" in keys:
             inputs["references"] = [ReferenceAsset("image", str(image))]
-        else:
+        if "image" in keys:
             inputs["first_frame"] = image
-            if mode == "FL2VA":
-                inputs["last_frame"] = image
+        if "last_image" in keys:
+            inputs["last_frame"] = image
 
     def run(**kwargs):
         assert kwargs["num_inference_steps"] == 50
@@ -135,6 +139,30 @@ def test_four_modes(mode, keys, tmp_path):
     result = pipe.generate("Rain", **inputs)
     assert result.task_mode == mode and result.variant == "base"
     assert result.sampling_rate == 32000 and result.audio.dtype == np.float32
+
+
+def test_first_frame_with_audio_only_reference(tmp_path):
+    import wave
+
+    image = tmp_path / "first.png"
+    Image.new("RGB", (32, 32)).save(image)
+    sound = tmp_path / "voice.wav"
+    with wave.open(str(sound), "wb") as wav:
+        wav.setparams((1, 2, 16000, 0, "NONE", ""))
+        wav.writeframes(bytes(16000))
+
+    seen = {}
+
+    def run(**kwargs):
+        seen.update(kwargs)
+        return SimpleNamespace(values={"videos": [[Image.new("RGB", (32, 32))]],
+                                       "audio": torch.zeros(2, 100), "sampling_rate": 32000})
+
+    pipe = EverWorldOmniPipeline(device="cpu")
+    pipe._pipe = run
+    result = pipe.generate("Rain", first_frame=str(image), references=[ReferenceAsset("audio", str(sound))])
+    assert result.task_mode == "COMPOSED2VA"
+    assert "image" in seen and len(seen["references"]) == 1 and seen["references"][0].kind == "audio"
 
 
 def test_cli_uses_base_without_director(monkeypatch, tmp_path):

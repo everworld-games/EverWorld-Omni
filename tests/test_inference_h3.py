@@ -106,7 +106,7 @@ def test_real_h3_inference(tiny_packages, tmp_path, variant, steps):
         wav.setparams((1, 2, 16000, 0, "NONE", ""))
         wav.writeframes(bytes(16000))
 
-    calls, layer50 = [], []
+    calls, layer50, last_layout = [], [], {}
 
     def record_condition(module, args, output):
         layer50.append(output[0] if isinstance(output, tuple) else output)
@@ -114,6 +114,9 @@ def test_real_h3_inference(tiny_packages, tmp_path, variant, steps):
     def record_step(module, args, kwargs):
         assert torch.equal(kwargs["encoder_hidden_states"], layer50[-1])
         calls.append((kwargs["hidden_states"].shape[1], kwargs["audio_hidden_states"].shape[1]))
+        last_layout["position_ids"] = kwargs["position_ids"].detach().cpu()
+        last_layout["video_indices"] = kwargs["video_indices"].detach().cpu()
+        last_layout["text_indices"] = kwargs["text_indices"].detach().cpu()
 
     pipe.text_encoder.model.language_model.layers[49].register_forward_hook(record_condition)
     pipe.transformer.register_forward_pre_hook(record_step, with_kwargs=True)
@@ -122,6 +125,7 @@ def test_real_h3_inference(tiny_packages, tmp_path, variant, steps):
     def generate(mode, **inputs):
         calls.clear()
         layer50.clear()
+        last_layout.clear()
         out = sdk.generate("Rain", duration_s=5, height=32, width=32, seed=42, **inputs)
         assert out.task_mode == mode and len(out.frames) == 124
         assert out.sampling_rate == 32000 and out.audio.shape == (2, 165600)
@@ -140,12 +144,40 @@ def test_real_h3_inference(tiny_packages, tmp_path, variant, steps):
     assert calls[0] == (video_rows + 1, audio_rows)
     generate("FL2VA", first_frame=image, last_frame=image)
     assert calls[0] == (video_rows + 2, audio_rows)
+    fl_pos, fl_vidx = last_layout["position_ids"], last_layout["video_indices"]
+    fl_last_offset = float(fl_pos[fl_vidx[1], 0] - fl_pos[fl_vidx[0], 0])
     generate("REF2VA", references=[ReferenceAsset("image", str(image)), ReferenceAsset("audio", str(sound))])
     assert calls[0] == (video_rows + 1, audio_rows + 40)  # half a second, 40 Hz, stereo
+
+    # Composed modes: simultaneous keyframes + multimodal references in one request.
+    composed = generate(
+        "COMPOSED2VA",
+        first_frame=image,
+        last_frame=image,
+        references=[ReferenceAsset("image", str(image)), ReferenceAsset("audio", str(sound))],
+    )
+    assert calls[0] == (video_rows + 3, audio_rows + 40)  # 1 ref image + 2 keyframes + 0.5s stereo audio ref
+    pos = last_layout["position_ids"]
+    v_idx = last_layout["video_indices"]
+    num_text = int(last_layout["text_indices"].numel())
+    # ref image sits at t=num_text; first/last keyframes match official FL2VA anchor offsets relative to target_origin.
+    assert float(pos[v_idx[0], 0]) == pytest.approx(float(num_text))
+    assert float(pos[v_idx[1], 0]) == pytest.approx(float(pos[v_idx[3], 0]))
+    assert float(pos[v_idx[2], 0] - pos[v_idx[1], 0]) == pytest.approx(fl_last_offset)
+
+    # Keyframe + standalone audio reference (no separate visual ref required).
+    generate("COMPOSED2VA", first_frame=image, references=[ReferenceAsset("audio", str(sound))])
+    assert calls[0] == (video_rows + 1, audio_rows + 40)
+
     if variant == "turbo":
-        repeat = generate("T2VA")
-        np.testing.assert_array_equal(text.audio, repeat.audio)
-        assert text.frames == repeat.frames
+        repeat = generate(
+            "COMPOSED2VA",
+            first_frame=image,
+            last_frame=image,
+            references=[ReferenceAsset("image", str(image)), ReferenceAsset("audio", str(sound))],
+        )
+        np.testing.assert_array_equal(composed.audio, repeat.audio)
+        assert composed.frames == repeat.frames
     if shutil.which("ffmpeg"):
         from diffusers.modular_pipelines.minimax_h3 import MiniMaxH3VideoReference
         mp4 = save_av_mp4(text.frames, text.audio, text.sampling_rate, tmp_path/f"{variant}.mp4")

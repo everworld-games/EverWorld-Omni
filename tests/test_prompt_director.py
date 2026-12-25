@@ -157,3 +157,38 @@ def test_converter_qkv_and_swiglu_exact_mapping() -> None:
     assert torch.equal(qkv_mapped["transformer_blocks.3.attn.to_k.weight"], h[:, 1].reshape(7168, 16))
     assert torch.equal(qkv_mapped["transformer_blocks.3.attn.to_v.weight"], h[:, 2].reshape(7168, 16))
     assert map_native_tensor("rope.inv_freq", torch.zeros(16)) == []
+
+
+def test_composed2va_planning_and_validation() -> None:
+    req = DirectorRequest(
+        prompt='@Image1 says: "Welcome to the park."',
+        duration_s=6.0,
+        first_frame="opening.png",
+        references=[ReferenceAsset("image", "person.png"), ReferenceAsset("audio", "voice.wav")],
+        subject_groups={1: [1, 2]},
+    )
+    planned = plan_request(req)
+    assert planned.task_mode == "COMPOSED2VA"
+    # Keyframe occupies <Picture 1>; reference image continues at <Picture 2>, audio at <Audio 1>.
+    assert planned.media_labels == [["<Picture 2>"], ["<Audio 1>"]]
+    assert planned.image_inputs == [
+        ("First Frame (<Picture 1> at 0.00s)", "opening.png"),
+        ("<Picture 2>", "person.png"),
+    ]
+    draft = {
+        "subject_definitions": (
+            "<Picture 1> is the opening frame of the video.\n"
+            "<Subject 1> is the speaker from <Picture 2> with voice timbre from <Audio 1>."
+        ),
+        "summary": "[reference generation] Starting from <Picture 1>, <Subject 1> enters and speaks.",
+        "retention_analysis": "<Subject 1>: fully_preserved - Keep face and clothing from <Picture 2> and voice from <Audio 1>.",
+        "detailed_description": _long_prose(
+            "Cinematic daylight photography. [Shot 1]",
+            "Starting from <Picture 1>, gentle birdsong fills the park as <Subject 1> steps in and speaks: {{LINE1}}",
+        ),
+        "overall_soundscape": "Gentle birdsong in a sunny park with clear foreground speech.",
+        "non_diegetic_music": "N/A",
+    }
+    rendered, stats = render_and_validate(planned, draft)
+    assert stats["task_mode"] == "COMPOSED2VA"
+    assert "<Subject 1> (S1) says, <d>[English] Welcome to the park.</d>" in rendered

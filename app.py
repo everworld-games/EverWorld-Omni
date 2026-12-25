@@ -90,7 +90,7 @@ def build_app(
     with gr.Blocks(title="EverWorld-Omni-1.0 Studio") as demo:
         gr.Markdown(
             "# EverWorld-Omni-1.0 Studio\n"
-            "**50-step Base & 6-step Turbo** · Use text, keyframes or multimodal references. Include the sound you want to hear."
+            "**50-step Base & 6-step Turbo** · Use text, keyframes, multimodal references, or combine keyframes with references. Include the sound you want to hear."
         )
         with gr.Row():
             with gr.Column(scale=5):
@@ -116,7 +116,7 @@ def build_app(
 
                 with gr.Accordion("Multimodal References (REF2VA)", open=True):
                     ref_images = gr.Gallery(label="Reference images in prompt order", type="filepath", columns=3)
-                    ref_audio = gr.Audio(type="filepath", label="Reference audio (requires a reference image)")
+                    ref_audio = gr.Audio(type="filepath", label="Reference audio (requires a keyframe or visual reference)")
 
                 btn = gr.Button("Generate Audio-Video", variant="primary")
 

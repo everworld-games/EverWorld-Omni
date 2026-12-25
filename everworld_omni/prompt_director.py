@@ -208,9 +208,11 @@ def infer_task_mode(req: DirectorRequest) -> str:
     """Infer official H3 task mode from provided inputs when not explicitly specified."""
     if req.task_mode:
         mode = req.task_mode.strip().upper()
-        if mode not in {"T2VA", "I2VA", "FL2VA", "REF2VA"}:
+        if mode not in {"T2VA", "I2VA", "FL2VA", "REF2VA", "COMPOSED2VA"}:
             raise ValueError(f"Unsupported task_mode: {req.task_mode!r}")
         return mode
+    if req.references and (req.first_frame or req.last_frame):
+        return "COMPOSED2VA"
     if req.references:
         return "REF2VA"
     if req.first_frame and req.last_frame:
@@ -220,9 +222,13 @@ def infer_task_mode(req: DirectorRequest) -> str:
     return "T2VA"
 
 
-def assign_media_labels(references: Sequence[ReferenceAsset]) -> List[List[str]]:
+def assign_media_labels(
+    references: Sequence[ReferenceAsset],
+    *,
+    picture_offset: int = 0,
+) -> List[List[str]]:
     """Assign source-order H3 labels: <Picture N>, <Video N>, <Audio N>."""
-    counts = {"Picture": 0, "Video": 0, "Audio": 0}
+    counts = {"Picture": int(picture_offset), "Video": 0, "Audio": 0}
     kind_map = {
         "image": ("Picture",),
         "video": ("Video",),
@@ -307,7 +313,7 @@ def _extract_verbatim_speech(
         text = raw_quote.strip()
         lang = detect_language(text)
         order = speaker_order.setdefault(speaker_label, len(speaker_order) + 1)
-        if mode == "REF2VA":
+        if mode in {"REF2VA", "COMPOSED2VA"}:
             clause = f"{speaker_label} (S{order}) says, <d>[{lang}] {text}</d>"
         else:
             clause = f"(S{order}) says, <d>[{lang}] {text}</d>"
@@ -321,7 +327,7 @@ def _extract_verbatim_speech(
             sid = int(subj_id)
         else:
             sid = img_to_subj.get(int(img_id), int(img_id))
-        speaker_label = f"<Subject {sid}>" if mode == "REF2VA" else f"Speaker {sid}"
+        speaker_label = f"<Subject {sid}>" if mode in {"REF2VA", "COMPOSED2VA"} else f"Speaker {sid}"
         return _register(speaker_label, quote)
 
     replaced = ATTRIBUTED_SPEECH_RE.sub(_sub_attr, prompt)
@@ -330,7 +336,7 @@ def _extract_verbatim_speech(
     if not speech_lines and re.search(r"(?:says|speaks|asks|whispers|shouts|dialogue|说|道|问|喊|台词)", replaced, re.I):
         def _sub_plain(m: re.Match[str]) -> str:
             quote = m.group(1) or m.group(2) or m.group(3) or ""
-            speaker_label = "<Subject 1>" if mode == "REF2VA" else "Speaker 1"
+            speaker_label = "<Subject 1>" if mode in {"REF2VA", "COMPOSED2VA"} else "Speaker 1"
             return _register(speaker_label, quote)
 
         replaced = QUOTED_SPEECH_RE.sub(_sub_plain, replaced)
@@ -346,14 +352,25 @@ def plan_request(req: DirectorRequest) -> PlannedRequest:
         raise ValueError(f"duration_s must be within [2.0, 15.5] for EverWorld-Omni-1.0, got {req.duration_s}")
 
     mode = infer_task_mode(req)
-    media_labels = assign_media_labels(req.references) if mode == "REF2VA" else []
+    is_ref_like = mode in {"REF2VA", "COMPOSED2VA"}
+    kf_count = (int(bool(req.first_frame)) + int(bool(req.last_frame))) if mode == "COMPOSED2VA" else 0
+    media_labels = assign_media_labels(req.references, picture_offset=kf_count) if is_ref_like else []
     subject_bindings, img_to_subj = (
-        _build_subject_bindings(req, media_labels) if mode == "REF2VA" else ({}, {})
+        _build_subject_bindings(req, media_labels) if is_ref_like else ({}, {})
     )
     prompt_clean, speech_lines = _extract_verbatim_speech(req.prompt.strip(), mode, img_to_subj)
 
     image_inputs: List[Tuple[str, str]] = []
-    if mode == "REF2VA":
+    if is_ref_like:
+        keyframe_notes: List[str] = []
+        if mode == "COMPOSED2VA":
+            if req.first_frame:
+                image_inputs.append(("First Frame (<Picture 1> at 0.00s)", req.first_frame))
+                keyframe_notes.append("<Picture 1> is the locked 0.00s opening keyframe.")
+            if req.last_frame:
+                kf_idx = 2 if req.first_frame else 1
+                image_inputs.append((f"Last Frame (<Picture {kf_idx}> at {req.duration_s:.2f}s)", req.last_frame))
+                keyframe_notes.append(f"<Picture {kf_idx}> is the locked {req.duration_s:.2f}s ending keyframe.")
         for asset, lbls in zip(req.references, media_labels):
             if asset.kind.strip().lower() == "image":
                 image_inputs.append((lbls[0], asset.path))
@@ -363,9 +380,13 @@ def plan_request(req: DirectorRequest) -> PlannedRequest:
         ]
         user_parts = [
             f"Target duration: {req.duration_s:.2f} seconds (24 fps, synchronized 32kHz stereo audio).",
+        ]
+        if keyframe_notes:
+            user_parts.append("Keyframe anchors:\n" + "\n".join(keyframe_notes))
+        user_parts.extend([
             "Subject-to-media binding:\n" + "\n".join(binding_lines),
             f"User request:\n{prompt_clean}",
-        ]
+        ])
         for idx, line in enumerate(speech_lines, 1):
             spk = line.split(" (")[0]
             lang = line.split("[", 1)[1].split("]", 1)[0]
@@ -464,7 +485,8 @@ def render_and_validate(
     strict_word_budget: bool = True,
 ) -> Tuple[str, Dict[str, Any]]:
     """Deterministically reinsert verbatim speech and enforce all H3 + caption_v4 hard contracts."""
-    fields = REF_FIELDS if planned.task_mode == "REF2VA" else BASE_FIELDS
+    is_ref_like = planned.task_mode in {"REF2VA", "COMPOSED2VA"}
+    fields = REF_FIELDS if is_ref_like else BASE_FIELDS
     if not isinstance(draft, dict) or set(draft.keys()) != set(fields):
         raise ValueError(f"json keys mismatch: expected {list(fields)}, got {sorted(draft.keys()) if isinstance(draft, dict) else type(draft).__name__}")
 
@@ -484,7 +506,7 @@ def render_and_validate(
     if RESIDUAL_BAD_TAG_RE.search(joined_pre):
         raise ValueError("unbound label (@Image, XML tag, or raw speaker tag)")
 
-    body_key = "detailed_description" if planned.task_mode == "REF2VA" else "integrated_multimodal_description"
+    body_key = "detailed_description" if is_ref_like else "integrated_multimodal_description"
     body = cleaned[body_key]
 
     # Exact placeholder order and count check
@@ -497,7 +519,7 @@ def render_and_validate(
     shot_count = _validate_shot_timeline(body, planned.duration_s)
     word_count = len(body.split())
     if strict_word_budget:
-        min_w = 180 if planned.task_mode == "REF2VA" else 120
+        min_w = 180 if is_ref_like else 120
         max_w = 620
         if not (min_w <= word_count <= max_w):
             raise ValueError(f"word_budget out of range [{min_w}, {max_w}]: got {word_count}")
@@ -507,12 +529,24 @@ def render_and_validate(
         raise ValueError("v4_soundscape_not_inline")
 
     # Mode-specific checks
-    if planned.task_mode == "REF2VA":
+    if is_ref_like:
         if not cleaned["summary"].startswith("["):
             raise ValueError("summary must start with bracketed task prefix like [reference generation]")
         expected_media = {lbl for grp in planned.media_labels for lbl in grp}
         found_media = set(re.findall(r"<(?:Picture|Video|Audio)\s+\d+>", cleaned["subject_definitions"]))
-        if found_media != expected_media:
+        if planned.task_mode == "COMPOSED2VA":
+            kf_labels = {
+                lbl
+                for tag, _ in planned.image_inputs
+                for lbl in re.findall(r"<Picture\s+\d+>", tag)
+                if "Frame" in tag
+            }
+            if not (expected_media <= found_media <= (expected_media | kf_labels)):
+                raise ValueError(
+                    f"media label mismatch in subject_definitions: expected {sorted(expected_media)} "
+                    f"(optional keyframes {sorted(kf_labels)}), got {sorted(found_media)}"
+                )
+        elif found_media != expected_media:
             raise ValueError(f"media label mismatch in subject_definitions: expected {sorted(expected_media)}, got {sorted(found_media)}")
         expected_subjs = {str(sid) for sid in planned.subject_bindings}
         found_subjs = set(re.findall(r"<Subject\s+(\d+)>", joined_pre))
@@ -537,7 +571,7 @@ def render_and_validate(
 
     # Format final H3 prompt string
     sections: List[str] = []
-    if planned.task_mode == "REF2VA":
+    if is_ref_like:
         sections = [f"{k}:\n{cleaned[k]}" for k in REF_FIELDS]
     else:
         if planned.task_mode == "I2VA":

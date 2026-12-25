@@ -1,4 +1,4 @@
-"""Four generation modes sharing a single EverWorld-Omni-1.0 Base or Turbo transformer."""
+"""Unified T2VA / I2VA / FL2VA / REF2VA / COMPOSED2VA pipeline sharing one EverWorld-Omni-1.0 transformer."""
 from __future__ import annotations
 
 import gc
@@ -286,6 +286,286 @@ class EverWorldOmniPipeline:
         self._pipe = pipe
         return self
 
+    def _run_composed(
+        self,
+        *,
+        prompt: str,
+        num_frames: int,
+        steps: int,
+        height: Optional[int],
+        width: Optional[int],
+        first_frame: str,
+        last_frame: Optional[str],
+        h3_refs: List[Any],
+        generator: Optional[torch.Generator],
+    ) -> Any:
+        """Run simultaneous keyframe + multimodal-reference conditioning over one packed H3 sequence."""
+        from diffusers.modular_pipelines.modular_pipeline import PipelineState
+        from diffusers.modular_pipelines.minimax_h3 import (
+            MiniMaxH3ImageReference,
+            MiniMaxH3VideoReference,
+            MiniMaxH3AudioReference,
+        )
+        from diffusers.modular_pipelines.minimax_h3.before_denoise import (
+            _ROPE_FRAME_RESCALE,
+            _ROPE_FRAMES_PER_LATENT,
+            _fill_audio_positions,
+            _frame_position_grid,
+            _temporal_position_grid,
+            MiniMaxH3PrepareConditionLatentsStep,
+            MiniMaxH3PrepareLatentsStep,
+            MiniMaxH3Ref2VAPrepareLatentsStep,
+            MiniMaxH3SetTimestepsStep,
+        )
+        from diffusers.modular_pipelines.minimax_h3.before_encoder import (
+            MiniMaxH3Ref2VASetupStep,
+            MiniMaxH3ResizeStep,
+        )
+        from diffusers.modular_pipelines.minimax_h3.decoders import (
+            MiniMaxH3AfterDenoiseStep,
+            MiniMaxH3AudioDecodeStep,
+            MiniMaxH3VideoDecodeStep,
+        )
+        from diffusers.modular_pipelines.minimax_h3.denoise import MiniMaxH3DenoiseStep
+        from diffusers.modular_pipelines.minimax_h3.encoders import (
+            MiniMaxH3KeyframeVaeEncoderStep,
+            MiniMaxH3Ref2VAReferenceEncoderStep,
+            MiniMaxH3Ref2VATextEncoderStep,
+        )
+        from diffusers.modular_pipelines.minimax_h3.modular_pipeline import (
+            align_num_frames,
+            audio_latent_num_frames,
+            video_latent_num_frames,
+        )
+        from diffusers.utils.torch_utils import maybe_adjust_dtype_for_device
+
+        pipe = self._pipe
+        device = pipe._execution_device
+        multiple = pipe.canvas_multiple
+
+        # 1. Validate reference modality counts (audio-only is permitted here because keyframes anchor the visual canvas).
+        kinds = [entry.kind for entry in h3_refs]
+        for kind, limit in (("image", 9), ("video", 3), ("audio", 3)):
+            if kinds.count(kind) > limit:
+                raise ValueError(f"MiniMax-H3 accepts at most {limit} {kind} references, got {kinds.count(kind)}.")
+        if len(kinds) > 12:
+            raise ValueError(f"MiniMax-H3 accepts at most 12 references in total, got {len(kinds)}.")
+
+        # 2. Resolve target canvas & resize keyframes using Diffusers' exact H3 keyframe rules.
+        state = PipelineState()
+        state.set("prompt", prompt)
+        state.set("image", Image.open(first_frame).convert("RGB"))
+        state.set("last_image", Image.open(last_frame).convert("RGB") if last_frame else None)
+        state.set("height", int(height) if height is not None else None)
+        state.set("width", int(width) if width is not None else None)
+        state.set("num_frames", int(num_frames))
+        state.set("num_inference_steps", int(steps))
+        state.set("generator", generator)
+        state.set("output_type", "pil")
+
+        pipe, state = MiniMaxH3ResizeStep()(pipe, state)
+        resolved_h = int(state.values["height"])
+        resolved_w = int(state.values["width"])
+        aligned_frames = align_num_frames(num_frames, pipe.vae_frames_per_chunk, pipe.vae_latents_per_chunk)
+        state.set("num_frames", aligned_frames)
+
+        # 3. Normalize references onto H3 rates & resolutions (respecting pipeline config for ref short edge).
+        ref_short_edge = int(getattr(pipe.config, "reference_image_short_edge", 2048))
+        canvas_short_edge = int(getattr(pipe.config, "canvas_short_edge", 768))
+        canvas_max_pixels = int(getattr(pipe.config, "canvas_max_pixels", 768 * 1344))
+        normalized_refs: List[Any] = []
+        for entry in h3_refs:
+            waveform = None
+            if entry.has_audio:
+                sr = entry.sample_rate if entry.sample_rate is not None else pipe.audio_sampling_rate
+                waveform = MiniMaxH3Ref2VASetupStep._normalize_audio_condition(
+                    entry.audio, sr, pipe.audio_sampling_rate, max_duration=aligned_frames / pipe.fps
+                )
+            if entry.kind == "image":
+                img = entry.image.convert("RGB") if isinstance(entry.image, Image.Image) else entry.image
+                rw, rh = img.size
+                if rw > 4 * rh or rh > 4 * rw:
+                    raise ValueError(f"A reference image must be within 1:4 and 4:1, got {rw}x{rh}.")
+                scale = ref_short_edge / min(rw, rh)
+                th = max(multiple, round(rh * scale / multiple) * multiple)
+                tw = max(multiple, round(rw * scale / multiple) * multiple)
+                if img.size != (tw, th):
+                    img = pipe.image_processor.resize(img, height=th, width=tw)
+                normalized_refs.append(MiniMaxH3ImageReference(image=img))
+            elif entry.kind == "video":
+                normalized_refs.append(
+                    MiniMaxH3VideoReference(
+                        frames=MiniMaxH3Ref2VASetupStep._normalize_video_condition(
+                            entry.frames,
+                            float(entry.fps),
+                            aligned_frames,
+                            multiple,
+                            canvas_short_edge,
+                            canvas_max_pixels,
+                            float(pipe.fps),
+                        ),
+                        fps=float(pipe.fps),
+                        audio=waveform,
+                        sample_rate=None if waveform is None else pipe.audio_sampling_rate,
+                    )
+                )
+            else:
+                normalized_refs.append(MiniMaxH3AudioReference(audio=waveform, sample_rate=pipe.audio_sampling_rate))
+        state.set("normalized_references", normalized_refs)
+
+        # 4. Qwen3-VL presentation: keyframes as <Picture 1..K>, followed by references.
+        pres_state = PipelineState()
+        pres_state.set("prompt", prompt)
+        pres_state.set(
+            "normalized_references",
+            [MiniMaxH3ImageReference(image=kf) for kf in state.values["keyframes"]] + normalized_refs,
+        )
+        pipe, pres_state = MiniMaxH3Ref2VATextEncoderStep()(pipe, pres_state)
+        state.set("prompt_embeds", pres_state.values["prompt_embeds"])
+        state.set("text_token_tags", pres_state.values["text_token_tags"])
+
+        # 5. Encode independent references and keyframes into VAE conditioning latents.
+        pipe, state = MiniMaxH3Ref2VAReferenceEncoderStep()(pipe, state)
+        ref_v_latents = list(state.values["condition_latents"])
+        ref_a_latents = list(state.values["audio_condition_latents"])
+        pipe, state = MiniMaxH3KeyframeVaeEncoderStep()(pipe, state)
+        kf_v_latents = list(state.values["condition_latents"])
+        state.set("condition_latents", ref_v_latents + kf_v_latents)
+        state.set("audio_condition_latents", ref_a_latents)
+
+        # 6. Build unified [text | ref blocks | keyframe blocks | target audio | target video] RoPE layout.
+        _, patch_h, patch_w = pipe.patch_size
+        ratio = pipe.vae_spatial_compression_ratio
+        num_latent_frames = video_latent_num_frames(aligned_frames, pipe.vae_frames_per_chunk, pipe.vae_latents_per_chunk)
+        latent_h, latent_w = resolved_h // ratio, resolved_w // ratio
+        num_audio_latents = audio_latent_num_frames(aligned_frames)
+
+        text_token_tags = state.values["text_token_tags"]
+        num_text = int(text_token_tags.shape[0])
+        target_frame_grid, target_width_grid = _frame_position_grid(latent_h, latent_w, patch_h, patch_w)
+        rows_per_target_frame = int(target_frame_grid.shape[0])
+
+        visual_geom = iter(tuple(int(d) for d in z.shape[2:5]) for z in ref_v_latents)
+        audio_counts = iter(int(rows.shape[0]) for rows in ref_a_latents)
+        num_ref_v_rows = sum(
+            int(z.shape[2]) * (int(z.shape[3]) // patch_h) * (int(z.shape[4]) // patch_w) for z in ref_v_latents
+        )
+        num_ref_a_rows = sum(int(rows.shape[0]) for rows in ref_a_latents)
+        keyframe_anchors = state.values["keyframe_anchors"]
+        num_kf_rows = len(keyframe_anchors) * rows_per_target_frame
+        num_target_a_rows = num_audio_latents * pipe.audio_channels
+        num_target_v_rows = num_latent_frames * rows_per_target_frame
+        seq_len = num_text + num_ref_v_rows + num_ref_a_rows + num_kf_rows + num_target_a_rows + num_target_v_rows
+
+        position_ids = torch.zeros(seq_len, 3, dtype=torch.float64)
+        position_ids[:num_text, 0] = torch.arange(num_text, dtype=torch.float64)
+
+        v_idx_parts: List[torch.Tensor] = []
+        a_idx_parts: List[torch.Tensor] = []
+        cursor = num_text
+        rotary_time = float(num_text)
+
+        for ref in normalized_refs:
+            if ref.kind == "image":
+                vt, rh, rw = next(visual_geom)
+                n_rows = vt * (rh // patch_h) * (rw // patch_w)
+                sl = slice(cursor, cursor + n_rows)
+                cursor = sl.stop
+                v_idx_parts.append(torch.arange(sl.start, sl.stop))
+                fg, _ = _frame_position_grid(rh, rw, patch_h, patch_w)
+                position_ids[sl, 0] = rotary_time
+                position_ids[sl, 1:] = fg
+                rotary_time += 1.0
+            elif ref.kind == "audio":
+                a_rows = next(audio_counts)
+                a_lat = a_rows // pipe.audio_channels
+                sl = slice(cursor, cursor + a_rows)
+                cursor = sl.stop
+                a_idx_parts.append(torch.arange(sl.start, sl.stop))
+                _fill_audio_positions(position_ids, sl, a_lat, rotary_time, target_width_grid, pipe.audio_channels)
+                rotary_time += float(a_lat)
+            elif ref.kind == "video":
+                a_rows = next(audio_counts) if ref.has_audio else 0
+                a_lat = a_rows // pipe.audio_channels
+                vt, rh, rw = next(visual_geom)
+                v_rows = vt * (rh // patch_h) * (rw // patch_w)
+                a_sl = slice(cursor, cursor + a_rows)
+                v_sl = slice(a_sl.stop, a_sl.stop + v_rows)
+                cursor = v_sl.stop
+                if a_rows:
+                    a_idx_parts.append(torch.arange(a_sl.start, a_sl.stop))
+                v_idx_parts.append(torch.arange(v_sl.start, v_sl.stop))
+                fg, wg = _frame_position_grid(rh, rw, patch_h, patch_w)
+                if a_rows:
+                    _fill_audio_positions(position_ids, a_sl, a_lat, rotary_time, wg, pipe.audio_channels)
+                ft = _temporal_position_grid(vt, rotary_time)
+                position_ids[v_sl, 0] = ft.repeat_interleave(fg.shape[0])
+                position_ids[v_sl, 1:] = fg.repeat(vt, 1)
+                video_span = sum(
+                    _ROPE_FRAME_RESCALE * _ROPE_FRAMES_PER_LATENT[i % len(_ROPE_FRAMES_PER_LATENT)]
+                    for i in range(vt)
+                )
+                rotary_time += max(float(a_lat), video_span)
+
+        target_origin = rotary_time
+        spans_np = np.ones(num_latent_frames, dtype=np.float64) * _ROPE_FRAME_RESCALE
+        for off in range(len(_ROPE_FRAMES_PER_LATENT)):
+            spans_np[off :: len(_ROPE_FRAMES_PER_LATENT)] *= _ROPE_FRAMES_PER_LATENT[off]
+        last_offset = float(spans_np.sum()) - _ROPE_FRAME_RESCALE
+
+        for anchor in keyframe_anchors:
+            anchor_t = target_origin if anchor == "first" else (target_origin + last_offset)
+            sl = slice(cursor, cursor + rows_per_target_frame)
+            cursor = sl.stop
+            v_idx_parts.append(torch.arange(sl.start, sl.stop))
+            position_ids[sl, 0] = anchor_t
+            position_ids[sl, 1:] = target_frame_grid
+
+        audio_start = cursor
+        video_start = audio_start + num_target_a_rows
+        _fill_audio_positions(
+            position_ids, slice(audio_start, video_start), num_audio_latents,
+            target_origin, target_width_grid, pipe.audio_channels,
+        )
+        ft = _temporal_position_grid(num_latent_frames, target_origin)
+        position_ids[video_start:, 0] = ft.repeat_interleave(rows_per_target_frame)
+        position_ids[video_start:, 1:] = target_frame_grid.repeat(num_latent_frames, 1)
+
+        video_indices = torch.cat(v_idx_parts + [torch.arange(video_start, seq_len)])
+        audio_indices = torch.cat(a_idx_parts + [torch.arange(audio_start, video_start)])
+        text_indices = torch.arange(num_text)
+        token_tags = torch.empty(seq_len, dtype=torch.long)
+        token_tags[text_indices] = text_token_tags.to(torch.long)
+        token_tags[audio_indices] = pipe.audio_tag
+        token_tags[video_indices] = pipe.video_tag
+
+        pos_dtype = maybe_adjust_dtype_for_device(position_ids.dtype, device)
+        state.set("num_latent_frames", num_latent_frames)
+        state.set("latent_height", latent_h)
+        state.set("latent_width", latent_w)
+        state.set("num_audio_latents", num_audio_latents)
+        state.set("num_condition_video_rows", num_ref_v_rows + num_kf_rows)
+        state.set("num_condition_audio_rows", num_ref_a_rows)
+        state.set("position_ids", position_ids.to(device, pos_dtype), kwargs_type="denoiser_input_fields")
+        state.set("token_tags", token_tags.to(device), kwargs_type="denoiser_input_fields")
+        state.set("video_indices", video_indices.to(device), kwargs_type="denoiser_input_fields")
+        state.set("audio_indices", audio_indices.to(device), kwargs_type="denoiser_input_fields")
+        state.set("text_indices", text_indices.to(device), kwargs_type="denoiser_input_fields")
+
+        # 7. Noise, schedule, denoise, unpack, and decode via official Diffusers H3 blocks.
+        for block in (
+            MiniMaxH3PrepareConditionLatentsStep(),
+            MiniMaxH3PrepareLatentsStep(),
+            MiniMaxH3Ref2VAPrepareLatentsStep(),
+            MiniMaxH3SetTimestepsStep(),
+            MiniMaxH3DenoiseStep(),
+            MiniMaxH3AfterDenoiseStep(),
+            MiniMaxH3VideoDecodeStep(),
+            MiniMaxH3AudioDecodeStep(),
+        ):
+            pipe, state = block(pipe, state)
+        return state
+
     def generate(
         self,
         prompt: str,
@@ -302,22 +582,20 @@ class EverWorldOmniPipeline:
         auto_direct: bool = True,
         unload_director_after_prompt: bool = True,
     ) -> GenerationOutput:
-        """Run unified T2VA / I2VA / FL2VA / REF2VA audio-video generation."""
+        """Run unified T2VA / I2VA / FL2VA / REF2VA / COMPOSED2VA audio-video generation."""
         refs = list(references or [])
         steps = num_inference_steps if num_inference_steps is not None else DEFAULT_STEPS[self.variant]
         if steps < 1 or not prompt.strip():
             raise ValueError("Provide a nonempty prompt and at least one step.")
         num_frames = duration_to_num_frames(duration_s)
-        if refs and (first_frame or last_frame):
-            raise ValueError("Use either references or keyframes in one request.")
         if last_frame and not first_frame:
             raise ValueError("FL2VA requires both a first frame and a last frame.")
         if (height is None) != (width is None) or any(
             n is not None and (n <= 0 or n % 32) for n in (height, width)
         ):
             raise ValueError("Pass height and width together as positive multiples of 32.")
-        if refs and all(ref.kind.lower() == "audio" for ref in refs):
-            raise ValueError("An audio reference needs an image or video reference as well.")
+        if refs and not (first_frame or last_frame) and all(ref.kind.lower() == "audio" for ref in refs):
+            raise ValueError("An audio reference needs a keyframe, image reference, or video reference as well.")
         for path in [first_frame, last_frame, *(ref.path for ref in refs)]:
             if path and not Path(path).is_file():
                 raise FileNotFoundError(f"Input media not found: {path}")
@@ -339,7 +617,9 @@ class EverWorldOmniPipeline:
             if unload_director_after_prompt and isinstance(self.prompt_director.backend, LocalTransformersBackend):
                 self.prompt_director.backend.unload()
         else:
-            if refs:
+            if refs and (first_frame or last_frame):
+                task_mode = "COMPOSED2VA"
+            elif refs:
                 task_mode = "REF2VA"
             elif first_frame and last_frame:
                 task_mode = "FL2VA"
@@ -369,8 +649,8 @@ class EverWorldOmniPipeline:
         if width is not None:
             kwargs["width"] = int(width)
 
-        if task_mode == "REF2VA":
-            h3_refs: List[Any] = []
+        h3_refs: List[Any] = []
+        if task_mode in {"REF2VA", "COMPOSED2VA"}:
             for asset in refs:
                 kind = asset.kind.strip().lower()
                 if kind == "image":
@@ -385,10 +665,9 @@ class EverWorldOmniPipeline:
                 else:
                     raise ValueError(f"Unsupported reference kind: {asset.kind!r}")
             kwargs["references"] = h3_refs
-        elif task_mode == "I2VA":
+        if task_mode in {"I2VA", "FL2VA", "COMPOSED2VA"} and first_frame:
             kwargs["image"] = Image.open(first_frame).convert("RGB")
-        elif task_mode == "FL2VA":
-            kwargs["image"] = Image.open(first_frame).convert("RGB")
+        if task_mode in {"FL2VA", "COMPOSED2VA"} and last_frame:
             kwargs["last_image"] = Image.open(last_frame).convert("RGB")
 
         # H3 passes the generator to the initial noise draw but not to stochastic re-noising.
@@ -399,7 +678,20 @@ class EverWorldOmniPipeline:
                 for scheduler in (self._pipe.scheduler, self._pipe.audio_scheduler):
                     restore.append((scheduler, scheduler.step))
                     scheduler.step = partial(scheduler.step, generator=generator)
-            state = self._pipe(**kwargs)
+            if task_mode == "COMPOSED2VA" and hasattr(self._pipe, "transformer"):
+                state = self._run_composed(
+                    prompt=final_prompt,
+                    num_frames=num_frames,
+                    steps=steps,
+                    height=height,
+                    width=width,
+                    first_frame=str(first_frame),
+                    last_frame=str(last_frame) if last_frame else None,
+                    h3_refs=h3_refs,
+                    generator=generator,
+                )
+            else:
+                state = self._pipe(**kwargs)
         finally:
             for scheduler, original in restore:
                 scheduler.step = original
