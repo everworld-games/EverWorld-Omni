@@ -6,18 +6,18 @@
 </p>
 
 <p align="center">
-  <a href="https://everworld.games/en/omni/">Project Page</a> ·
-  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a> ·
-  <a href="#quickstart">Quick Start</a> ·
-  <a href="README.zh-CN.md">简体中文</a>
+  <a href="https://everworld.games/en/omni/">Website</a> ·
+  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0" title="Hugging Face">Weights</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="README.zh-CN.md">中文</a>
 </p>
 
 https://github.com/user-attachments/assets/947b3912-a095-4384-8982-e758b5c081fc
 
 <p align="center">
-  <a href="https://everworld.games/media/omni-film-v3/omni.en.mp4">English film · 1:30</a> ·
-  <a href="https://everworld.games/media/omni-film-v3/omni.zh.mp4">中文配音</a> ·
-  <a href="docs/FILM.md">Captions &amp; credits</a>
+  <a href="https://everworld.games/media/omni-film-v3/omni.en.mp4">English MP4</a> ·
+  <a href="https://everworld.games/media/omni-film-v3/omni.zh.mp4">中文 MP4</a> ·
+  <a href="docs/FILM.md">Credits</a>
 </p>
 
 <a id="abstract"></a>

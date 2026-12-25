@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://everworld.games/zh/omni/">项目主页</a> ·
-  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a> ·
+  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0" title="Hugging Face">模型权重</a> ·
   <a href="#quickstart">快速开始</a> ·
   <a href="README.md">English</a>
 </p>
@@ -15,8 +15,8 @@
 https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 <p align="center">
-  <a href="https://everworld.games/media/omni-film-v3/omni.zh.mp4">中文正片 · 1:30</a> ·
-  <a href="https://everworld.games/media/omni-film-v3/omni.en.mp4">English</a> ·
+  <a href="https://everworld.games/media/omni-film-v3/omni.zh.mp4">中文 MP4</a> ·
+  <a href="https://everworld.games/media/omni-film-v3/omni.en.mp4">English MP4</a> ·
   <a href="docs/FILM.md">字幕与署名</a>
 </p>
 
