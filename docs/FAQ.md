@@ -25,8 +25,11 @@ The BF16 transformer alone is **61.73 GiB**, before the text encoder, VAEs, acti
 For lower VRAM, try the [ComfyUI Turbo INT8 starter](COMFYUI.md) with block offloading and quantized shared components. Start with 768 × 448 and 124 frames. Available system RAM, driver, precision support and clip size matter. See [VRAM & Speed](VRAM_BENCHMARK.md) for the measured hardware; file size is not a VRAM guarantee.
 
 ### What is the difference between Base (50-step) and Turbo (6-step)?
-- **EverWorld-Omni-1.0 (50-step Base)**: 50 Euler steps (video shift 12, audio shift 3). Strongest on anatomy/physics (`AQ`) and complex temporal ordering (`TO`).
-- **EverWorld-Omni-1.0-Turbo (6-step)**: 6 shifted stochastic renoise steps. Across all 300 matched MultiRef-Compass B1–B3 cases, 6-step Turbo matches or surpasses 50-step Base on visual technical quality (`VTQ`), lip sync (`SLS`), and sound source correctness (`SC`), while trailing slightly on anatomy/physics (`AQ`) and temporal ordering (`TO`). See [Turbo MultiRef-Compass Results](MULTIREF_TURBO.md).
+**6-step Turbo (R5 step 60 EMA)** averaged **4.5406/5** across nine judge metrics on 300 MultiRef-Compass cases. It led Base in video technical quality, audio technical quality and lip sync. **50-step Base** averaged **4.5414/5** and led on entity fidelity and binding correctness. The intervals for the other eight metrics included zero. [All 13 metrics](MULTIREF_TURBO.md)
+
+### How much faster is Turbo?
+
+In the matched Ref2VA runs, average generation time fell from **811.0 s to 112.1 s** per clip, a **7.24× speedup**. Each run used two GPUs per clip and cached conditioning. The timer includes decoding and excludes loading, input encoding and file output. [Measurement details](VRAM_BENCHMARK.md)
 
 ## ComfyUI Setup
 

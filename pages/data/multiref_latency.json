@@ -1,0 +1,45 @@
+{
+  "suite": "MultiRef-Compass B1-B3",
+  "mode": "Ref2VA",
+  "turbo_checkpoint": "R5 step 60 EMA",
+  "base_steps": 50,
+  "turbo_steps": 6,
+  "tensor_parallel_size": 2,
+  "width": 1344,
+  "height": 768,
+  "video_frames": 243,
+  "fps": 24,
+  "sample_rate": 32000,
+  "timer": "Per-clip native generation with cached conditioning, including decoding. Excludes model loading, input encoding, MP4 writing and queue time.",
+  "calculation": "Ratio of mean Base seconds to mean Turbo seconds over matched cases.",
+  "overall": {
+    "pairs": 300,
+    "base_mean_s": 811.017333,
+    "turbo_mean_s": 112.076,
+    "speedup": 7.236316,
+    "time_saved_percent": 86.1808
+  },
+  "boards": {
+    "board1": {
+      "pairs": 100,
+      "base_mean_s": 829.853,
+      "turbo_mean_s": 114.756,
+      "speedup": 7.231456,
+      "time_saved_percent": 86.1715
+    },
+    "board2": {
+      "pairs": 100,
+      "base_mean_s": 844.187,
+      "turbo_mean_s": 120.275,
+      "speedup": 7.018807,
+      "time_saved_percent": 85.7526
+    },
+    "board3": {
+      "pairs": 100,
+      "base_mean_s": 759.012,
+      "turbo_mean_s": 101.197,
+      "speedup": 7.500341,
+      "time_saved_percent": 86.6673
+    }
+  }
+}

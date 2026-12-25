@@ -12,14 +12,14 @@
     "stratified_by": "board"
   },
   "judge_mean9": {
-    "turbo": 4.5272,
+    "turbo": 4.5406,
     "base": 4.5414,
     "h3": 4.4941
   },
   "metrics": {
     "VTQ": {
       "description": "Video technical quality (DOVER++)",
-      "turbo_mean": 0.2173,
+      "turbo_mean": 0.2189,
       "turbo_n": 300,
       "base_mean": 0.2141,
       "base_n": 300,
@@ -28,35 +28,35 @@
       "vs_base": {
         "common": 300,
         "ref_mean": 0.2141,
-        "cand_mean": 0.2173,
-        "delta": 0.0032,
+        "cand_mean": 0.2189,
+        "delta": 0.0047,
         "ci95": [
-          0.0013,
-          0.0051
+          0.0028,
+          0.0067
         ],
         "sig": true,
-        "wins": 170,
+        "wins": 174,
         "ties": 0,
-        "losses": 130
+        "losses": 126
       },
       "vs_h3": {
         "common": 300,
         "ref_mean": 0.2027,
-        "cand_mean": 0.2173,
-        "delta": 0.0146,
+        "cand_mean": 0.2189,
+        "delta": 0.0161,
         "ci95": [
-          0.0116,
-          0.0175
+          0.0131,
+          0.0191
         ],
         "sig": true,
-        "wins": 213,
+        "wins": 212,
         "ties": 0,
-        "losses": 87
+        "losses": 88
       }
     },
     "ATQ": {
       "description": "Audio technical quality (AudioBox PQ)",
-      "turbo_mean": 7.4695,
+      "turbo_mean": 7.4923,
       "turbo_n": 300,
       "base_mean": 7.4222,
       "base_n": 300,
@@ -65,35 +65,35 @@
       "vs_base": {
         "common": 300,
         "ref_mean": 7.4222,
-        "cand_mean": 7.4695,
-        "delta": 0.0472,
+        "cand_mean": 7.4923,
+        "delta": 0.0701,
         "ci95": [
-          0.0037,
-          0.091
+          0.0276,
+          0.1134
         ],
         "sig": true,
-        "wins": 165,
+        "wins": 169,
         "ties": 0,
-        "losses": 135
+        "losses": 131
       },
       "vs_h3": {
         "common": 300,
         "ref_mean": 7.4254,
-        "cand_mean": 7.4695,
-        "delta": 0.0441,
+        "cand_mean": 7.4923,
+        "delta": 0.0669,
         "ci95": [
-          -0.0161,
-          0.1039
+          0.0083,
+          0.1252
         ],
-        "sig": false,
-        "wins": 170,
+        "sig": true,
+        "wins": 181,
         "ties": 0,
-        "losses": 130
+        "losses": 119
       }
     },
     "EF": {
       "description": "Entity fidelity (EF x paste)",
-      "turbo_mean": 0.5874,
+      "turbo_mean": 0.5906,
       "turbo_n": 290,
       "base_mean": 0.6024,
       "base_n": 289,
@@ -102,72 +102,72 @@
       "vs_base": {
         "common": 287,
         "ref_mean": 0.6016,
-        "cand_mean": 0.5853,
-        "delta": -0.0164,
+        "cand_mean": 0.5878,
+        "delta": -0.0139,
         "ci95": [
-          -0.0247,
-          -0.0081
+          -0.0223,
+          -0.0054
         ],
         "sig": true,
-        "wins": 106,
+        "wins": 132,
         "ties": 0,
-        "losses": 181
+        "losses": 155
       },
       "vs_h3": {
         "common": 287,
         "ref_mean": 0.5993,
-        "cand_mean": 0.5853,
-        "delta": -0.014,
+        "cand_mean": 0.5878,
+        "delta": -0.0115,
         "ci95": [
-          -0.0245,
-          -0.0036
+          -0.0224,
+          -0.0007
         ],
         "sig": true,
-        "wins": 128,
+        "wins": 138,
         "ties": 0,
-        "losses": 159
+        "losses": 149
       }
     },
     "SLS": {
       "description": "Lip synchronization (SyncNet)",
-      "turbo_mean": 4.2628,
-      "turbo_n": 114,
+      "turbo_mean": 4.2895,
+      "turbo_n": 110,
       "base_mean": 4.1659,
       "base_n": 117,
       "h3_mean": 4.0723,
       "h3_n": 62,
       "vs_base": {
-        "common": 104,
-        "ref_mean": 4.134,
-        "cand_mean": 4.3409,
-        "delta": 0.2068,
+        "common": 103,
+        "ref_mean": 4.1539,
+        "cand_mean": 4.3613,
+        "delta": 0.2073,
         "ci95": [
-          0.0703,
-          0.3422
+          0.0738,
+          0.3439
         ],
         "sig": true,
-        "wins": 59,
-        "ties": 8,
-        "losses": 37
+        "wins": 61,
+        "ties": 7,
+        "losses": 35
       },
       "vs_h3": {
-        "common": 49,
-        "ref_mean": 4.0982,
-        "cand_mean": 4.318,
-        "delta": 0.2199,
+        "common": 48,
+        "ref_mean": 4.1146,
+        "cand_mean": 4.3412,
+        "delta": 0.2267,
         "ci95": [
-          0.0184,
-          0.419
+          0.0302,
+          0.4242
         ],
         "sig": true,
-        "wins": 26,
+        "wins": 27,
         "ties": 4,
-        "losses": 19
+        "losses": 17
       }
     },
     "AQ": {
       "description": "Anatomy and physics",
-      "turbo_mean": 3.6267,
+      "turbo_mean": 3.6258,
       "turbo_n": 300,
       "base_mean": 3.7333,
       "base_n": 300,
@@ -176,35 +176,35 @@
       "vs_base": {
         "common": 300,
         "ref_mean": 3.7333,
-        "cand_mean": 3.6267,
-        "delta": -0.1067,
+        "cand_mean": 3.6258,
+        "delta": -0.1075,
         "ci95": [
-          -0.22,
-          0.0083
+          -0.2175,
+          0.0
         ],
         "sig": false,
-        "wins": 96,
-        "ties": 63,
-        "losses": 141
+        "wins": 102,
+        "ties": 68,
+        "losses": 130
       },
       "vs_h3": {
         "common": 300,
         "ref_mean": 3.75,
-        "cand_mean": 3.6267,
-        "delta": -0.1233,
+        "cand_mean": 3.6258,
+        "delta": -0.1242,
         "ci95": [
-          -0.2542,
-          0.01
+          -0.2475,
+          0.0
         ],
         "sig": false,
-        "wins": 112,
-        "ties": 51,
-        "losses": 137
+        "wins": 110,
+        "ties": 60,
+        "losses": 130
       }
     },
     "BC": {
       "description": "Binding correctness",
-      "turbo_mean": 4.8533,
+      "turbo_mean": 4.8678,
       "turbo_n": 300,
       "base_mean": 4.93,
       "base_n": 300,
@@ -213,35 +213,35 @@
       "vs_base": {
         "common": 300,
         "ref_mean": 4.93,
-        "cand_mean": 4.8533,
-        "delta": -0.0767,
+        "cand_mean": 4.8678,
+        "delta": -0.0622,
         "ci95": [
-          -0.1233,
-          -0.0333
+          -0.1067,
+          -0.02
         ],
         "sig": true,
         "wins": 22,
-        "ties": 233,
-        "losses": 45
+        "ties": 238,
+        "losses": 40
       },
       "vs_h3": {
         "common": 300,
         "ref_mean": 4.9044,
-        "cand_mean": 4.8533,
-        "delta": -0.0511,
+        "cand_mean": 4.8678,
+        "delta": -0.0367,
         "ci95": [
-          -0.1011,
-          -0.0033
+          -0.0856,
+          0.0111
         ],
-        "sig": true,
-        "wins": 32,
-        "ties": 218,
-        "losses": 50
+        "sig": false,
+        "wins": 30,
+        "ties": 227,
+        "losses": 43
       }
     },
     "DP": {
       "description": "Detail preservation",
-      "turbo_mean": 4.1872,
+      "turbo_mean": 4.3261,
       "turbo_n": 300,
       "base_mean": 4.3196,
       "base_n": 300,
@@ -250,109 +250,109 @@
       "vs_base": {
         "common": 300,
         "ref_mean": 4.3196,
-        "cand_mean": 4.1872,
-        "delta": -0.1324,
+        "cand_mean": 4.3261,
+        "delta": 0.0065,
         "ci95": [
-          -0.2565,
-          -0.01
+          -0.1226,
+          0.1376
         ],
-        "sig": true,
-        "wins": 71,
-        "ties": 134,
-        "losses": 95
+        "sig": false,
+        "wins": 78,
+        "ties": 140,
+        "losses": 82
       },
       "vs_h3": {
         "common": 300,
         "ref_mean": 4.2324,
-        "cand_mean": 4.1872,
-        "delta": -0.0452,
+        "cand_mean": 4.3261,
+        "delta": 0.0937,
         "ci95": [
-          -0.177,
-          0.0896
+          -0.0356,
+          0.2252
         ],
         "sig": false,
-        "wins": 80,
-        "ties": 133,
-        "losses": 87
+        "wins": 88,
+        "ties": 144,
+        "losses": 68
       }
     },
     "ESM": {
       "description": "Event-sound match",
-      "turbo_mean": 4.3404,
-      "turbo_n": 235,
+      "turbo_mean": 4.4079,
+      "turbo_n": 228,
       "base_mean": 4.2667,
       "base_n": 225,
       "h3_mean": 4.2417,
       "h3_n": 211,
       "vs_base": {
-        "common": 210,
-        "ref_mean": 4.2619,
-        "cand_mean": 4.3714,
-        "delta": 0.1095,
+        "common": 204,
+        "ref_mean": 4.2745,
+        "cand_mean": 4.4216,
+        "delta": 0.1471,
         "ci95": [
-          -0.0714,
-          0.2905
+          -0.0147,
+          0.3137
         ],
         "sig": false,
-        "wins": 56,
-        "ties": 107,
-        "losses": 47
+        "wins": 54,
+        "ties": 111,
+        "losses": 39
       },
       "vs_h3": {
-        "common": 196,
-        "ref_mean": 4.2296,
-        "cand_mean": 4.352,
-        "delta": 0.1224,
+        "common": 189,
+        "ref_mean": 4.2063,
+        "cand_mean": 4.3492,
+        "delta": 0.1429,
         "ci95": [
-          -0.0816,
-          0.3316
+          -0.0635,
+          0.3439
         ],
         "sig": false,
-        "wins": 52,
-        "ties": 97,
-        "losses": 47
+        "wins": 46,
+        "ties": 100,
+        "losses": 43
       }
     },
     "SC": {
       "description": "Sound source correctness",
-      "turbo_mean": 5.0,
+      "turbo_mean": 4.9397,
       "turbo_n": 199,
       "base_mean": 4.9798,
       "base_n": 198,
       "h3_mean": 4.7055,
       "h3_n": 163,
       "vs_base": {
-        "common": 196,
-        "ref_mean": 4.9796,
-        "cand_mean": 5.0,
-        "delta": 0.0204,
+        "common": 197,
+        "ref_mean": 4.9797,
+        "cand_mean": 4.9391,
+        "delta": -0.0406,
         "ci95": [
-          0.0,
-          0.0612
+          -0.1218,
+          0.0406
         ],
         "sig": false,
         "wins": 1,
-        "ties": 195,
-        "losses": 0
+        "ties": 193,
+        "losses": 3
       },
       "vs_h3": {
-        "common": 162,
-        "ref_mean": 4.7037,
-        "cand_mean": 5.0,
-        "delta": 0.2963,
+        "common": 163,
+        "ref_mean": 4.7055,
+        "cand_mean": 4.9755,
+        "delta": 0.2699,
         "ci95": [
-          0.1605,
-          0.4444
+          0.135,
+          0.4294
         ],
         "sig": true,
-        "wins": 15,
-        "ties": 147,
-        "losses": 0
+        "wins": 14,
+        "ties": 148,
+        "losses": 1
       }
     },
     "VT": {
       "description": "Visual instruction following",
-      "turbo_mean": 4.5944,
+      "turbo_mean": 4.5652,
       "turbo_n": 294,
       "base_mean": 4.5617,
       "base_n": 294,
@@ -361,35 +361,35 @@
       "vs_base": {
         "common": 294,
         "ref_mean": 4.5617,
-        "cand_mean": 4.5944,
-        "delta": 0.0327,
+        "cand_mean": 4.5652,
+        "delta": 0.0035,
         "ci95": [
-          -0.0469,
-          0.1122
+          -0.0756,
+          0.0843
         ],
         "sig": false,
-        "wins": 56,
-        "ties": 186,
-        "losses": 52
+        "wins": 50,
+        "ties": 180,
+        "losses": 64
       },
       "vs_h3": {
         "common": 294,
         "ref_mean": 4.5747,
-        "cand_mean": 4.5944,
-        "delta": 0.0197,
+        "cand_mean": 4.5652,
+        "delta": -0.0096,
         "ci95": [
-          -0.0753,
-          0.1143
+          -0.1122,
+          0.0923
         ],
         "sig": false,
-        "wins": 63,
-        "ties": 166,
-        "losses": 65
+        "wins": 67,
+        "ties": 150,
+        "losses": 77
       }
     },
     "AT": {
       "description": "Audio instruction following",
-      "turbo_mean": 4.5845,
+      "turbo_mean": 4.5266,
       "turbo_n": 207,
       "base_mean": 4.4444,
       "base_n": 207,
@@ -398,35 +398,35 @@
       "vs_base": {
         "common": 207,
         "ref_mean": 4.4444,
-        "cand_mean": 4.5845,
-        "delta": 0.1401,
+        "cand_mean": 4.5266,
+        "delta": 0.0821,
         "ci95": [
-          -0.0193,
-          0.3043
+          -0.0773,
+          0.2415
         ],
         "sig": false,
-        "wins": 23,
+        "wins": 20,
         "ties": 171,
-        "losses": 13
+        "losses": 16
       },
       "vs_h3": {
         "common": 207,
         "ref_mean": 4.3527,
-        "cand_mean": 4.5845,
-        "delta": 0.2319,
+        "cand_mean": 4.5266,
+        "delta": 0.1739,
         "ci95": [
-          0.0676,
-          0.401
+          0.0,
+          0.3478
         ],
-        "sig": true,
-        "wins": 32,
-        "ties": 160,
-        "losses": 15
+        "sig": false,
+        "wins": 27,
+        "ties": 166,
+        "losses": 14
       }
     },
     "SCA": {
       "description": "Speech content accuracy",
-      "turbo_mean": 4.8812,
+      "turbo_mean": 4.901,
       "turbo_n": 202,
       "base_mean": 4.8861,
       "base_n": 202,
@@ -435,47 +435,47 @@
       "vs_base": {
         "common": 202,
         "ref_mean": 4.8861,
-        "cand_mean": 4.8812,
-        "delta": -0.005,
+        "cand_mean": 4.901,
+        "delta": 0.0149,
         "ci95": [
-          -0.0495,
-          0.0495
+          -0.0198,
+          0.0693
         ],
         "sig": false,
         "wins": 3,
-        "ties": 192,
-        "losses": 7
+        "ties": 196,
+        "losses": 3
       },
       "vs_h3": {
         "common": 202,
         "ref_mean": 4.8762,
-        "cand_mean": 4.8812,
-        "delta": 0.005,
+        "cand_mean": 4.901,
+        "delta": 0.0248,
         "ci95": [
-          -0.0396,
-          0.0594
+          -0.0149,
+          0.0792
         ],
         "sig": false,
         "wins": 5,
-        "ties": 190,
-        "losses": 7
+        "ties": 194,
+        "losses": 3
       }
     },
     "TO": {
       "description": "Temporal ordering",
-      "turbo_mean": 4.6771,
-      "turbo_n": 223,
+      "turbo_mean": 4.7054,
+      "turbo_n": 224,
       "base_mean": 4.7511,
       "base_n": 221,
       "h3_mean": 4.8097,
       "h3_n": 226,
       "vs_base": {
         "common": 215,
-        "ref_mean": 4.7442,
-        "cand_mean": 4.7023,
-        "delta": -0.0419,
+        "ref_mean": 4.7581,
+        "cand_mean": 4.7116,
+        "delta": -0.0465,
         "ci95": [
-          -0.1488,
+          -0.1581,
           0.0651
         ],
         "sig": false,
@@ -484,18 +484,18 @@
         "losses": 15
       },
       "vs_h3": {
-        "common": 215,
-        "ref_mean": 4.8186,
-        "cand_mean": 4.6651,
-        "delta": -0.1535,
+        "common": 214,
+        "ref_mean": 4.8178,
+        "cand_mean": 4.6916,
+        "delta": -0.1262,
         "ci95": [
-          -0.2698,
-          -0.0419
+          -0.2336,
+          -0.0234
         ],
         "sig": true,
-        "wins": 8,
-        "ties": 185,
-        "losses": 22
+        "wins": 7,
+        "ties": 189,
+        "losses": 18
       }
     }
   }

@@ -19,7 +19,7 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 
 **[Project Page](https://everworld.games/en/omni/)　·　[News](#news)　·　[Weights](#weights)　·　[ComfyUI](docs/COMFYUI.md)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref)　·　[Quickstart](#quickstart)　·　[VRAM & Speed](docs/VRAM_BENCHMARK.md)　·　[Community & FAQ](docs/FAQ.md)　·　[简体中文](README.zh-CN.md)**
 
-<sub>First among open models and #3 overall in MultiRef-Compass B1–B3 multi-reference evaluation (4 open models, 8 complete entries). 50-step Base, 6-step Turbo, and ComfyUI single-file packaging & workflows are ready.</sub>
+<sub>50-step Base ranks first among 4 open models and #3 of 8 overall on MultiRef-Compass B1–B3. <a href="docs/MULTIREF_TURBO.md">6-step Turbo</a> scores 4.5406/5 across nine judge metrics with <a href="docs/VRAM_BENCHMARK.md">7.24× faster Ref2VA generation</a>.</sub>
 
 <sub>**Territory & Licence Notice**: Fine-tuned from MiniMax-H3. Model weights are governed by the MiniMax H3 Community License Agreement and are available only in the Applicable Territory (**excluding the EU, UK, Republic of Korea, and USA**). The SDK and scripts are Apache-2.0.</sub>
 
@@ -38,6 +38,7 @@ First run: [Text-to-video workflow](https://huggingface.co/EverWorld/EverWorld-O
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/news-dark.svg"><img src="pages/assets/readme/icons/news.svg" width="28" height="28" align="absmiddle" alt=""></picture> News
 
+- **2026-12-25** · [Turbo R5 step 60 EMA](docs/MULTIREF_TURBO.md) averaged 4.5406/5 across nine judge metrics on 300 cases, 0.0008 points behind Base. [View generation times](docs/VRAM_BENCHMARK.md)
 - **2026-12-24** · **6-step Turbo** ([EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)) completed full 300-case MultiRef-Compass evaluation and Diffusers packaging; **ComfyUI single-file weights (`bf16` / `fp8_scaled` / `int8_convrot`) + four starter workflows**, L20Z VRAM & latency benchmarks, and LoRA training recipes are now live.
 - **2026-12-23** · EverWorld-Omni-1.0 is open: the inference SDK and the 50-step Base weights are on [GitHub](https://github.com/everworld-games/EverWorld-Omni) and [Hugging Face](https://huggingface.co/EverWorld/EverWorld-Omni-1.0).
 - **2026-12-21** · The [EverWorld Omni 1.0 project page](https://everworld.games/en/omni/) goes live.
@@ -106,7 +107,7 @@ For a first render, start with [6-step Turbo in ComfyUI](docs/COMFYUI.md). Exist
 | Model | Parameters | Input → Output | Status |
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Open download</sub> |
-| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6-step few-step · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | The same four modes<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>Full 300-case MultiRef-Compass report</sub> |
+| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 steps · R5 step 60 EMA</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | The same four modes<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>[300-case report](docs/MULTIREF_TURBO.md)</sub> |
 | **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | One file for FL2VA and Ref2VA<br>→ 4 starter workflow JSONs included | **Weights public**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>Any compatible VLM can rewrite prompts today</sub> |
 
@@ -190,23 +191,33 @@ We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.o
 
 [All 13 scores and paired confidence intervals](docs/MULTIREF.md) · [Download Base CSV](pages/data/multiref.csv)
 
-### 6-Step Turbo: 300-case matched comparison (honest tradeoffs)
+### 6-step Turbo · 7.24× faster generation
 
-**EverWorld-Omni-1.0-Turbo** (6 shifted stochastic renoise steps) completed all **300/300** MultiRef-Compass B1–B3 cases with zero permanent failures, achieving a 9-metric judge mean of **4.5272** (close to 50-step Base at 4.5414 and ahead of MiniMax-H3 Ref at 4.4941). Against 50-step Base on matched pairs, 6-step Turbo significantly leads on video quality (`VTQ`), audio quality (`ATQ`), and lip sync (`SLS`) with perfect `SC = 5.0000`, while 50-step Base remains stronger on entity fidelity (`EF`), binding (`BC`), detail preservation (`DP`), anatomy/physics (`AQ`), and temporal ordering (`TO`).
+Across **300 Ref2VA cases** on MultiRef-Compass B1–B3, **R5 step 60 EMA** averaged **4.5406/5** on nine judge metrics, just **0.0008** behind 50-step Base at **4.5414/5**. MiniMax-H3 Ref scored 4.4941/5.
 
-| Metric | 6-step Turbo | 50-step Base | vs Base Δ (95% CI) | MiniMax-H3 Ref | Takeaway |
+Mean generation time for a 10.125-second clip at 1344 × 768 fell from **811.0 s** to **112.1 s**, a **86.2%** reduction. Both runs used two GPUs per clip and cached conditioning. Timing includes denoising and audio/video decoding, excluding model loading, input encoding and file output. [Timing method and breakdown](docs/VRAM_BENCHMARK.md)
+
+**Turbo leads both Base and H3 in video technical quality, audio technical quality and lip sync.** Base leads Turbo in entity fidelity and binding correctness. For the other eight metrics, the paired intervals against Base include zero.
+
+| Metric | Turbo | Base | H3 Ref | Pairs | Δ vs Base (95% CI) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `VTQ` | **0.2173** | 0.2141 | **+0.0032** [+0.0013, +0.0051] | 0.2027 | Video quality · 6-step significantly ahead of Base & H3 |
-| `ATQ` | **7.4695** | 7.4222 | **+0.0472** [+0.0037, +0.0910] | 7.4254 | Audio quality · 6-step significantly ahead of Base |
-| `SLS` | **4.2628** | 4.1659 | **+0.2068** [+0.0703, +0.3422] | 4.0723 | Lip sync · 6-step significantly ahead of Base & H3 |
-| `SC` | **5.0000** | 4.9798 | +0.0204 [+0.0000, +0.0612] | 4.7055 | Sound source · perfect 5.0000, ahead of H3 |
-| `EF` | **0.5874** | 0.6024 | **-0.0164** [-0.0247, -0.0081] | 0.5997 | Entity fidelity · 50-step Base stronger |
-| `BC` | **4.8533** | 4.9300 | **-0.0767** [-0.1233, -0.0333] | 4.9044 | Binding · 50-step Base stronger |
-| `DP` | **4.1872** | 4.3196 | **-0.1324** [-0.2565, -0.0100] | 4.2324 | Detail preservation · 50-step Base stronger |
-| `AQ` | **3.6267** | 3.7333 | -0.1067 [-0.2200, +0.0083] | 3.7500 | Anatomy & physics · 50-step Base slightly stronger |
-| `TO` | **4.6771** | 4.7511 | -0.0419 [-0.1488, +0.0651] | 4.8097 | Temporal ordering · 50-step Base stronger |
+| Video technical quality (`VTQ`) | **0.2189** | 0.2141 | 0.2027 | 300 | **+0.0047** [+0.0028, +0.0067] |
+| Audio technical quality (`ATQ`) | **7.4923** | 7.4222 | 7.4254 | 300 | **+0.0701** [+0.0276, +0.1134] |
+| Lip synchronization (`SLS`) | **4.2895** | 4.1659 | 4.0723 | 103 | **+0.2073** [+0.0738, +0.3439] |
+| Entity fidelity (`EF`) | **0.5906** | 0.6024 | 0.5997 | 287 | **-0.0139** [-0.0223, -0.0054] |
+| Binding correctness (`BC`) | **4.8678** | 4.9300 | 4.9044 | 300 | **-0.0622** [-0.1067, -0.0200] |
+| Detail preservation (`DP`) | **4.3261** | 4.3196 | 4.2324 | 300 | +0.0065 [-0.1226, +0.1376] |
+| Anatomy and physics (`AQ`) | **3.6258** | 3.7333 | 3.7500 | 300 | -0.1075 [-0.2175, +0.0000] |
+| Event–sound match (`ESM`) | **4.4079** | 4.2667 | 4.2417 | 204 | +0.1471 [-0.0147, +0.3137] |
+| Sound source correctness (`SC`) | **4.9397** | 4.9798 | 4.7055 | 197 | -0.0406 [-0.1218, +0.0406] |
+| Visual instruction following (`VT`) | **4.5652** | 4.5617 | 4.5747 | 294 | +0.0035 [-0.0756, +0.0843] |
+| Audio instruction following (`AT`) | **4.5266** | 4.4444 | 4.3527 | 207 | +0.0821 [-0.0773, +0.2415] |
+| Speech content accuracy (`SCA`) | **4.9010** | 4.8861 | 4.8762 | 202 | +0.0149 [-0.0198, +0.0693] |
+| Temporal ordering (`TO`) | **4.7054** | 4.7511 | 4.8097 | 215 | -0.0465 [-0.1581, +0.0651] |
 
-[All 13 Turbo paired metrics & 95% CIs](docs/MULTIREF_TURBO.md) · [Download Turbo CSV](pages/data/multiref_turbo.csv) · [All 300 matched pairs (600 MP4s + per-case scores on Hugging Face)](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300)
+Pairs and deltas use Base as the comparator. Means cover each model’s eligible cases. Deltas use only their intersection. Bold deltas have a 95% confidence interval that excludes zero.
+
+[Full results and methodology](docs/MULTIREF_TURBO.md) · [Download CSV](pages/data/multiref_turbo.csv) · [Download JSON](pages/data/multiref_turbo.json)
 
 
 

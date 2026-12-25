@@ -5,7 +5,7 @@
 **Availability** · Diffusers transformer packages live on Hugging Face at [`EverWorld/EverWorld-Omni-1.0`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) (50-step Base) and [`EverWorld/EverWorld-Omni-1.0-Turbo`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo) (6-step Turbo). Both are openly downloadable. Use is governed by the MiniMax H3 Community License Agreement and is permitted only within the Applicable Territory (**excluding the EU, UK, Republic of Korea, and USA**). Load directly with `--model-id`, or fetch a local copy with `hf download`.
 
 - **ComfyUI single-file weights** (`bf16`, `fp8_scaled`, `int8_convrot`) and four workflow JSONs: hosted at [`EverWorld/EverWorld-Omni-1.0-ComfyUI`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI) — see [ComfyUI Guide](COMFYUI.md).
-- **300-case MultiRef-Compass public archive** (600 generated MP4s + per-case scores): [`EverWorld/EverWorld-Omni-1.0-MultiRef300`](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300).
+- [R5 step 60 EMA results](MULTIREF_TURBO.md) cover [Turbo revision `daf518ea`](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo/tree/daf518eae80cc29cc1b8a25ad3e9fab57914f62a). To reproduce the evaluated weights, add `--revision daf518eae80cc29cc1b8a25ad3e9fab57914f62a` to the Turbo download command. The [original 600-clip archive](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300/tree/9f94c92207543d50a37fc3586f747597d7a14b4f) uses the previous Turbo weights.
 - **ModelScope:** `scripts/upload_modelscope.py` is a publisher tool, not a user download command.
 
 ## Contents

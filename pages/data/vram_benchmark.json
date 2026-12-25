@@ -12,7 +12,7 @@
   "rows": [
     {
       "gpu_name": "NVIDIA L20Z (79 GB)",
-      "variant": "Turbo (6-step)",
+      "variant": "Base backbone (6-step schedule)",
       "precision": "bf16",
       "mode": "T2VA",
       "resolution": "1344x768",
@@ -47,7 +47,7 @@
     },
     {
       "gpu_name": "NVIDIA L20Z (79 GB)",
-      "variant": "Turbo (6-step)",
+      "variant": "Base backbone (6-step schedule)",
       "precision": "bf16",
       "mode": "I2VA",
       "resolution": "1344x768",
@@ -82,7 +82,7 @@
     },
     {
       "gpu_name": "NVIDIA L20Z (79 GB)",
-      "variant": "Turbo (6-step)",
+      "variant": "Base backbone (6-step schedule)",
       "precision": "bf16",
       "mode": "FL2VA",
       "resolution": "1344x768",
@@ -117,7 +117,7 @@
     },
     {
       "gpu_name": "NVIDIA L20Z (79 GB)",
-      "variant": "Turbo (6-step)",
+      "variant": "Base backbone (6-step schedule)",
       "precision": "bf16",
       "mode": "REF2VA",
       "resolution": "1344x768",
@@ -150,5 +150,6 @@
       "measured": false,
       "note": "Exact peak VRAM & s/step measured on 6-step run; 50-step total = 50 * measured s/step"
     }
-  ]
+  ],
+  "scope": "Transformer loop only. Six-step schedule on the Base backbone, not an R5 measurement."
 }

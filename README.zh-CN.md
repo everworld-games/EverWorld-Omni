@@ -19,7 +19,7 @@
 
 **[项目主页](https://everworld.games/zh/omni/)　·　[最新动态](#news)　·　[模型权重](#weights)　·　[ComfyUI](docs/COMFYUI.md)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref)　·　[快速开始](#quickstart)　·　[显存与速度](docs/VRAM_BENCHMARK.md)　·　[社区与 FAQ](docs/FAQ.md)　·　[English](README.md)**
 
-<sub>在 MultiRef-Compass B1–B3 多参考对比中开放模型第一、总榜第三（开放榜 4 款、总榜 8 款）。50 步 Base、6 步 Turbo 与 ComfyUI 单文件/工作流现已就绪。</sub>
+<sub>50 步 Base 在 MultiRef-Compass B1–B3 开放榜 4 款模型中第一、总榜 8 款中第三。<a href="docs/MULTIREF_TURBO.md">6 步 Turbo</a> 的九项均分为 4.5406/5，<a href="docs/VRAM_BENCHMARK.md">Ref2VA 实测速度为 Base 的 7.24 倍</a>。</sub>
 
 <sub>**地区与许可提示**：本模型基于 MiniMax-H3 微调，权重遵循 MiniMax H3 Community License Agreement，仅限协议允许地区下载与使用（**不含欧盟、英国、韩国与美国**）；推理代码与工具采用 Apache-2.0 协议。</sub>
 
@@ -38,6 +38,7 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/news-dark.svg"><img src="pages/assets/readme/icons/news.svg" width="28" height="28" align="absmiddle" alt=""></picture> 最新动态
 
+- **2026-12-25** · [Turbo R5 step 60 EMA](docs/MULTIREF_TURBO.md) 完成 300 组评测。6 步与 50 步的九项均分相差 0.0008 分。[查看分组耗时](docs/VRAM_BENCHMARK.md)
 - **2026-12-24** · **6 步 Turbo**（[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)）完成 300 题 MultiRef-Compass 全量评测与权重打包；同步上线 **ComfyUI 单文件转换（bf16 / fp8_scaled / int8_convrot）与四模式工作流**、L20Z 显存/速度实测表及 LoRA 训练配方。
 - **2026-12-23** · EverWorld-Omni-1.0 开源：推理 SDK 与 50 步 Base 权重发布于 [GitHub](https://github.com/everworld-games/EverWorld-Omni) 与 [Hugging Face](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。
 - **2026-12-21** · [EverWorld Omni 1.0 项目主页](https://everworld.games/zh/omni/)上线。
@@ -106,7 +107,7 @@ EverWorld-Omni-1.0 是 All-in-One 开源多模态视频生成基础模型。一�
 | 模型 | 参数 | 输入 → 输出 | 状态 |
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>可直接下载</sub> |
-| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步少步版 · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同上四种模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>300 题 MultiRef 终评完备</sub> |
+| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步 · R5 step 60 EMA</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同上四种模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>[300 组评测](docs/MULTIREF_TURBO.md)</sub> |
 | **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | 同一文件覆盖 FL2VA 与 Ref2VA<br>→ 附 4 套入门工作流 JSON | **权重已公开**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前改写可用任意兼容 VLM 替代</sub> |
 
@@ -190,23 +191,33 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 
 [查看 13 项分数与配对置信区间](docs/MULTIREF.md) · [下载 Base CSV](pages/data/multiref.csv)
 
-### 6 步 Turbo 实测：300 题同题对比（诚实披露强项与短板）
+### 6 步 Turbo · 单条生成速度为 Base 的 7.24 倍
 
-**EverWorld-Omni-1.0-Turbo**（6 步 `renoise`）在 MultiRef-Compass B1–B3 全部 **300/300** 题上零永久失败完赛，9 项裁判均分 **4.5272**（接近 50 步 Base 的 4.5414，高于原版 H3 的 4.4941）。与 50 步 Base 配对相比：在画面质量（`VTQ`）、音频质量（`ATQ`）与口型同步（`SLS`）上显著领先，声源正确性（`SC`）达满分 5.0000；在实体保真（`EF`）、角色绑定（`BC`）、细节保留（`DP`）以及物理/时序（`AQ`/`TO`）上 50 步 Base 仍占优势。
+在 MultiRef-Compass B1–B3 的 **300 组 Ref2VA** 对比中，**R5 step 60 EMA** 用 6 步取得 **4.5406/5** 的九项评审均分，距 50 步 Base 的 **4.5414/5** 仅 **0.0008** 分。MiniMax-H3 Ref 的均分为 4.4941/5。
 
-| 指标 | 6 步 Turbo | 50 步 Base | vs Base Δ (95% CI) | 原版 H3 Ref | 结论 |
+生成一条 10.125 秒的 1344 × 768 视频，平均用时从 **811.0 秒**降至 **112.1 秒**，缩短 **86.2%**。两次评测均采用双卡张量并行，复用预计算输入，计时包含去噪和音视频解码，排除模型加载、输入编码与文件写入。[计时方法与分组结果](docs/VRAM_BENCHMARK.md)
+
+**Turbo 在画面技术质量、音频技术质量和口型同步上领先 Base 与 H3。** Base 在实体保真和角色绑定上领先 Turbo。其余八项与 Base 的差异均未达到统计显著。
+
+| 指标 | Turbo | Base | H3 Ref | 配对数 | Δ vs Base（95% CI） |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `VTQ` | **0.2173** | 0.2141 | **+0.0032** [+0.0013, +0.0051] | 0.2027 | 画面质量 · 6 步显著领先 Base 与 H3 |
-| `ATQ` | **7.4695** | 7.4222 | **+0.0472** [+0.0037, +0.0910] | 7.4254 | 音频质量 · 6 步显著领先 Base |
-| `SLS` | **4.2628** | 4.1659 | **+0.2068** [+0.0703, +0.3422] | 4.0723 | 口型同步 · 6 步显著领先 Base 与 H3 |
-| `SC` | **5.0000** | 4.9798 | +0.0204 [+0.0000, +0.0612] | 4.7055 | 声源正确性 · 满分 5.0000，显著领先 H3 |
-| `EF` | **0.5874** | 0.6024 | **-0.0164** [-0.0247, -0.0081] | 0.5997 | 实体保真 · 50 步 Base 更强 |
-| `BC` | **4.8533** | 4.9300 | **-0.0767** [-0.1233, -0.0333] | 4.9044 | 绑定正确性 · 50 步 Base 更强 |
-| `DP` | **4.1872** | 4.3196 | **-0.1324** [-0.2565, -0.0100] | 4.2324 | 细节保留 · 50 步 Base 更强 |
-| `AQ` | **3.6267** | 3.7333 | -0.1067 [-0.2200, +0.0083] | 3.7500 | 解剖与物理 · 50 步 Base 略强 |
-| `TO` | **4.6771** | 4.7511 | -0.0419 [-0.1488, +0.0651] | 4.8097 | 时序遵循 · 50 步 Base 更强 |
+| 画面技术质量 (`VTQ`) | **0.2189** | 0.2141 | 0.2027 | 300 | **+0.0047** [+0.0028, +0.0067] |
+| 音频技术质量 (`ATQ`) | **7.4923** | 7.4222 | 7.4254 | 300 | **+0.0701** [+0.0276, +0.1134] |
+| 口型同步 (`SLS`) | **4.2895** | 4.1659 | 4.0723 | 103 | **+0.2073** [+0.0738, +0.3439] |
+| 实体保真 (`EF`) | **0.5906** | 0.6024 | 0.5997 | 287 | **-0.0139** [-0.0223, -0.0054] |
+| 角色绑定 (`BC`) | **4.8678** | 4.9300 | 4.9044 | 300 | **-0.0622** [-0.1067, -0.0200] |
+| 细节保留 (`DP`) | **4.3261** | 4.3196 | 4.2324 | 300 | +0.0065 [-0.1226, +0.1376] |
+| 解剖与物理 (`AQ`) | **3.6258** | 3.7333 | 3.7500 | 300 | -0.1075 [-0.2175, +0.0000] |
+| 事件与声音匹配 (`ESM`) | **4.4079** | 4.2667 | 4.2417 | 204 | +0.1471 [-0.0147, +0.3137] |
+| 声源正确性 (`SC`) | **4.9397** | 4.9798 | 4.7055 | 197 | -0.0406 [-0.1218, +0.0406] |
+| 画面指令遵循 (`VT`) | **4.5652** | 4.5617 | 4.5747 | 294 | +0.0035 [-0.0756, +0.0843] |
+| 音频指令遵循 (`AT`) | **4.5266** | 4.4444 | 4.3527 | 207 | +0.0821 [-0.0773, +0.2415] |
+| 语音内容准确性 (`SCA`) | **4.9010** | 4.8861 | 4.8762 | 202 | +0.0149 [-0.0198, +0.0693] |
+| 时序遵循 (`TO`) | **4.7054** | 4.7511 | 4.8097 | 215 | -0.0465 [-0.1581, +0.0651] |
 
-[查看 Turbo 全部 13 项配对与 95% CI](docs/MULTIREF_TURBO.md) · [下载 Turbo CSV](pages/data/multiref_turbo.csv) · [300 题全部 600 条原片与逐题评分数据集 (Hugging Face)](https://huggingface.co/datasets/EverWorld/EverWorld-Omni-1.0-MultiRef300)
+配对数与差值均以 Base 为对照。各模型均值取各自有效样本，差值只取两者都有效的样本。加粗差值的 95% 置信区间不含零。
+
+[查看 13 项配对结果与方法](docs/MULTIREF_TURBO.md) · [下载 CSV](pages/data/multiref_turbo.csv) · [下载 JSON](pages/data/multiref_turbo.json)
 
 
 
