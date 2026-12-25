@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/1eb05efa-4805-4b86-a899-7e7af19b984d" width="76" height="76" alt="EverWorld Omni">
-</p>
-
-<h1 align="center">EverWorld-Omni-1.0</h1>
+<h2 align="center"><img src="https://github.com/user-attachments/assets/1eb05efa-4805-4b86-a899-7e7af19b984d" width="40" height="40" align="absmiddle" alt="EverWorld Omni">&nbsp;&nbsp;EverWorld-Omni-1.0</h2>
 
 <p align="center">
   <strong>All-in-One 开源多模态视频生成基础模型</strong><br>
