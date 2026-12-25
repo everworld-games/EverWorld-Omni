@@ -1,106 +1,76 @@
-<div align="center">
+<h1 align="center">EverWorld-Omni-1.0</h1>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/banner-zh-dark.svg">
-  <img src="pages/assets/readme/banner-zh-light.svg" alt="EverWorld-Omni-1.0 — All-in-One 开源多模态视频生成基础模型" width="900">
-</picture>
+<p align="center">
+  <strong>All-in-One 开源多模态视频生成基础模型</strong><br>
+  一个 33B 模型，统一四种生成模式，画面与声音同步生成。
+</p>
 
-<br>
+<p align="center">
+  <a href="https://everworld.games/zh/omni/">项目主页</a> ·
+  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a> ·
+  <a href="#quickstart">快速开始</a> ·
+  <a href="README.md">English</a>
+</p>
 
-**探索开源视频生成的能力上限，迈向实时交互世界。**
+https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
-从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐。我们的目标是打造全球最强的开源多模态视频生成模型，让每个人都能创造并进入一个可以实时交互的世界。
+<p align="center">
+  <a href="https://everworld.games/media/omni-film-v3/omni.zh.mp4">中文正片 · 1:30</a> ·
+  <a href="https://everworld.games/media/omni-film-v3/omni.en.mp4">English</a> ·
+  <a href="docs/FILM.md">字幕与署名</a>
+</p>
 
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-EverWorld--Omni--1.0-ffd21e?labelColor=0a1620&style=flat-square)](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) [![SDK license: Apache-2.0](https://img.shields.io/badge/SDK%20%E8%AE%B8%E5%8F%AF-Apache--2.0-1b4a5e?labelColor=0a1620&style=flat-square)](LICENSE) [![Transformer: 33B](https://img.shields.io/badge/transformer-33B-1b4a5e?labelColor=0a1620&style=flat-square)](docs/WEIGHTS.md) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=python&logoColor=white)](#quickstart) [![PyTorch 2.6+](https://img.shields.io/badge/PyTorch-2.6%2B-1b4a5e?labelColor=0a1620&style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
+<a id="abstract"></a>
 
-| **#1** | **#3** | **9 / 13** | **33B** |
-|:---:|:---:|:---:|:---:|
-| 开放模型<br><sub>7 项共有视频指标</sub> | 开闭源综合<br><sub>13 项平均名次</sub> | 指标领先原版 H3<br><sub>均分高于 Ref2VA</sub> | 模型参数<br><sub>统一生成主干</sub> |
+## 摘要
 
-**[项目主页](https://everworld.games/zh/omni/)　·　[最新动态](#news)　·　[模型权重](#weights)　·　[ComfyUI](docs/COMFYUI.md)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref) · [OmniVBench](#omnivbench)　·　[快速开始](#quickstart)　·　[显存与速度](docs/VRAM_BENCHMARK.md)　·　[社区与 FAQ](docs/FAQ.md)　·　[English](README.md)**
+**EverWorld-Omni-1.0** 是 EverWorld 迈向开源实时交互世界模型的首个大规模生成模型。我们在 MiniMax-H3 基础上训练了一个 33B Transformer，统一支持文本、首帧、首尾帧和多模态参考四种输入，同步生成 24 fps 视频与 32 kHz 立体声。
 
-<sub>50 步 Base 在 MultiRef-Compass B1–B3 开放榜 4 款模型中第一、总榜 8 款中第三。<a href="docs/MULTIREF_TURBO.md">6 步 Turbo</a> 的九项均分为 4.5406/5，<a href="docs/VRAM_BENCHMARK.md">Ref2VA 实测速度为 Base 的 7.24 倍</a>。</sub>
+在我们的 [MultiRef-Compass](#multiref) B1–B3 对照中，50 步 Base 位列 **4 款开放模型第 1、8 款开闭源模型综合第 3**。在 300 组同题对照中，Base 有 **9/13 项**指标均分高于 MiniMax-H3 Ref2VA。
 
-<sub>**地区与许可提示**：本模型基于 MiniMax-H3 微调，权重遵循 MiniMax H3 Community License Agreement，仅限协议允许地区下载与使用（**不含欧盟、英国、韩国与美国**）；推理代码与工具采用 Apache-2.0 协议。</sub>
+在 [OmniVBench](#omnivbench) 的 **768P** 独立复测中，我们按官方题集和计分规则评测了 **813 个用例**。Base 综合得分 **71.79**，比同条件复测的 MiniMax-H3 高 **1.36 分**，在七类任务中有五类排名第一。
 
-
-<a href="https://everworld.games/zh/omni/#film"><img src="pages/assets/readme/watch.zh.jpg" width="800" alt="播放 Omni 1.0 中文发布片，90 秒"></a>
-
-**[观看 90 秒发布片](https://everworld.games/zh/omni/#film)** · [English](https://everworld.games/en/omni/#film) · [直接播放 MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/film-v3/omni.zh.mp4) · [字幕](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/film-v3/omni.zh.vtt) · [AI 生成说明与署名](docs/FILM.md)
-
-第一次用？[拖入文生视频工作流](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_t2va.json?download=true) · [准备 ComfyUI 模型](docs/COMFYUI.md) · [运行 6 步 Turbo](#quickstart)
-
-
-</div>
-
-
-<a id="news"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/news-dark.svg"><img src="pages/assets/readme/icons/news.svg" width="28" height="28" align="absmiddle" alt=""></picture> 最新动态
-
-- **2026-12-25** · [Turbo R5 step 60 EMA](docs/MULTIREF_TURBO.md) 完成 300 组评测。6 步与 50 步的九项均分相差 0.0008 分。[查看分组耗时](docs/VRAM_BENCHMARK.md)
-- **2026-12-24** · **6 步 Turbo**（[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)）完成 300 题 MultiRef-Compass 全量评测与权重打包；同步上线 **ComfyUI 单文件转换（bf16 / fp8_scaled / int8_convrot）与四模式工作流**、L20Z 显存/速度实测表及 LoRA 训练配方。
-- **2026-12-23** · EverWorld-Omni-1.0 开源：推理 SDK 与 50 步 Base 权重发布于 [GitHub](https://github.com/everworld-games/EverWorld-Omni) 与 [Hugging Face](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。
-- **2026-12-21** · [EverWorld Omni 1.0 项目主页](https://everworld.games/zh/omni/)上线。
-- **2026-12-09** · EverWorld 1.0（1.5B）发布，在 [WBench Navi](https://everworld.games/zh/#wbench) 六款 ≤2B 模型中综合与交互双第一。
-
-
-
-<a id="plan"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/plan-dark.svg"><img src="pages/assets/readme/icons/plan.svg" width="28" height="28" align="absmiddle" alt=""></picture> 开源计划
-
-- EverWorld-Omni-1.0（50 步 Base）
-  - [x] 推理 SDK 与 `everworld-omni` 命令行
-  - [x] Hugging Face 上的 Diffusers 权重
-  - [x] 本地 Gradio 界面
-  - [x] 权重校验、原生转 Diffusers 与 ComfyUI 单文件转换脚本
-  - [x] MultiRef-Compass 300 题评测结果与逐项 CSV
-- EverWorld-Omni-1.0-Turbo（6 步）
-  - [x] 权重、6 步 `renoise` SDK 支持与 MultiRef-Compass 300 题评测报告
-- ComfyUI 与社区生态
-  - [x] ComfyUI 单文件格式（`bf16` / `fp8_scaled` / `int8_convrot`）与四模式官方工作流 JSON
-  - [x] LoRA 训练脚本与三套入门配置
-- EverWorld-Omni-PE-1.0（提示词模型）
-  - [ ] 权重
-
+**6 步 Turbo** 综合得分 **70.52**，达到 50 步 Base 的 **98.2%**。视频质量得分 **44.52**，在本次复测的三款模型中最高。
 
 <details>
 <summary><b>目录</b></summary>
 
-- [最新动态](#news) · [开源计划](#plan) · [摘要](#abstract) · [亮点](#highlights)
-- [模型与权重](#weights) · [模型架构](#h3-comparison) · [评测榜单](#multiref) · [OmniVBench](#omnivbench)
-- [快速开始](#quickstart) · [技术路线](#roadmap) · [样片](#showcase)
-- [范围与许可](#scope-and-license) · [致谢](#acknowledgements) · [Star 趋势](#star-history)
-
+- [摘要](#abstract) · [最新动态](#news) · [模型亮点](#highlights)
+- [模型与权重](#weights) · [模型架构](#h3-comparison) · [MultiRef-Compass](#multiref) · [OmniVBench](#omnivbench)
+- [快速开始](#quickstart) · [ComfyUI](docs/COMFYUI.md) · [显存与速度](docs/VRAM_BENCHMARK.md) · [样片](#showcase)
+- [技术路线](#roadmap) · [开源计划](#plan) · [社区](#community) · [致谢](#acknowledgements) · [Star 趋势](#star-history) · [地区与许可](#scope-and-license)
 
 </details>
 
+<a id="news"></a>
 
-<a id="abstract"></a>
+## 最新动态
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/abstract-dark.svg"><img src="pages/assets/readme/icons/abstract.svg" width="28" height="28" align="absmiddle" alt=""></picture> 摘要
+- **2026-12-25** · 发布 [OmniVBench 768P 评测报告](docs/OMNIVBENCH.zh-CN.md)，覆盖 813 个用例、7 类任务和 18 个子任务。
+- **2026-12-25** · [Turbo R5](docs/MULTIREF_TURBO.md) 完成 300 组同题复测，6 步与 50 步的九项均分相差 0.0008 分。
+- **2026-12-24** · 发布 [6 步 Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)、[ComfyUI 单文件与四种工作流](docs/COMFYUI.md)、[显存实测](docs/VRAM_BENCHMARK.md)和 [LoRA 训练指南](docs/LORA_TRAINING.md)。
 
-EverWorld-Omni-1.0 是 All-in-One 开源多模态视频生成基础模型。一个基于 MiniMax-H3 微调的 33B Transformer 覆盖文本、首帧、首尾帧与多模态参考四种生成方式，一次生成 24 fps 视频与同步的 32 kHz 立体声。原版 H3 把这些任务分给 FL2VA 与 Ref2VA 两个生成主干，Omni 用一套权重完成全部四种。
+<details>
+<summary>更早的动态</summary>
 
-在 MultiRef-Compass B1–B3 多参考生成对照中，Omni 位列开放模型第 1、开闭源综合第 3，并在 300 组同题对照中有 9 项指标均分高于 MiniMax-H3 Ref2VA。它是 EverWorld 规模扩展的第一个里程碑，EverWorld 的目标是打造开源的实时交互世界模型。
+- **2026-12-23** · 发布推理 SDK 与 [50 步 Base 权重](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。
+- **2026-12-21** · [EverWorld-Omni 项目主页](https://everworld.games/zh/omni/)上线。
+- **2026-12-09** · EverWorld 1.0（1.5B）发布，在 [WBench Navi](https://everworld.games/zh/#wbench) 六款不超过 2B 的模型中综合与交互双第一。
 
-
+</details>
 
 <a id="highlights"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/spark-dark.svg"><img src="pages/assets/readme/icons/spark.svg" width="28" height="28" align="absmiddle" alt=""></picture> 亮点
+## 模型亮点
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/highlights-zh-dark.svg">
-  <img src="pages/assets/readme/highlights-zh.svg" alt="四种输入一个模型：T2VA、I2VA、FL2VA、REF2VA 共用一个 33B 生成主干；画面与声音一次生成：24 fps 视频加 32 kHz 立体声；通用模型胜过专用模型：13 项指标中 9 项领先 H3 Ref2VA，300 组同题对照画质 203 胜 97 负" width="900">
-</picture>
-
+- **四种输入，共用一个模型。** 从文本构思镜头，用首帧延续画面，用首尾帧控制转场，或组合图像、视频和音频参考。[查看架构对照](#h3-comparison)
+- **画面与声音同步生成。** 角色对白、动作音效和环境声与画面一起生成。[查看对照样片](#showcase)
+- **6 步生成。** 在 300 组双卡 Ref2VA 测试中，复用预计算输入时，Turbo 的平均生成速度为 Base 的 **7.24 倍**。[实测条件与结果](docs/VRAM_BENCHMARK.md)
 
 
 <a id="weights"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/package-dark.svg"><img src="pages/assets/readme/icons/package.svg" width="28" height="28" align="absmiddle" alt=""></picture> 模型与权重
+## 模型与权重
 
 第一次使用，推荐 [ComfyUI 6 步 Turbo](docs/COMFYUI.md)。已经有 H3 编码器和两个 VAE 的用户只需下载一个 Omni 文件，即可替代原有的 FL2VA 与 Ref2VA。全新安装时，Turbo INT8 加三份共享组件约需 49.5 GiB 磁盘空间；Diffusers 版加 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 共享组件约需 134 GiB。另留缓存空间，文件大小不等于显存需求。
 
@@ -127,7 +97,7 @@ python scripts/verify_weights.py "$OMNI_TURBO"
 
 <a id="h3-comparison"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/layers-dark.svg"><img src="pages/assets/readme/icons/layers.svg" width="28" height="28" align="absmiddle" alt=""></picture> 通用模型也能超越专用模型
+## 通用模型也能超越专用模型
 
 **同一个 33B 生成主干覆盖四种模式。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用 FL2VA 处理文字、首帧和首尾帧，另用 Ref2VA 处理多模态参考。Omni 把四种任务统一在一个模型中，在多模态参考生成上取得了比专用 Ref2VA 更高的综合排名。
 
@@ -152,7 +122,7 @@ Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoR
 
 <a id="multiref"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ranking-dark.svg"><img src="pages/assets/readme/icons/ranking.svg" width="28" height="28" align="absmiddle" alt=""></picture> 与全球领先的视频模型同场竞技
+## MultiRef-Compass · 多参考生成评测
 
 **在 MultiRef-Compass 多参考对比中开放模型第一，开闭源综合第三。** 总榜仅次于 Seedance 2.0 和 Gemini-Omni。在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
 
@@ -176,9 +146,9 @@ Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次�
 
 | 模型 | 完成数 | 综合名次 | 画质 | 实体保真 | 绑定正确性 | 声源正确性 | 语音准确性 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Seedance 2.0 | 282/300 | #1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
-| **EverWorld-Omni-1.0** | 300/300 | #3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
-| MiniMax-H3 Ref | 300/300 | #6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
+| Seedance 2.0 | 282/300 | 1 | **0.2225** | **0.6104** | 4.6360 | 4.8492 | 4.7850 |
+| **EverWorld-Omni-1.0** | 300/300 | 3 | 0.2141 | 0.6024 | **4.9300** | **4.9798** | **4.8861** |
+| MiniMax-H3 Ref | 300/300 | 6 | 0.2027 | 0.5997 | 4.9044 | 4.7055 | 4.8762 |
 
 Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项上高于 Seedance 2.0 的论文分数。
 
@@ -223,7 +193,7 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 
 <a id="omnivbench"></a>
 
-### OmniVBench · 768P 多参考视频生成
+## OmniVBench · 768P 多参考视频生成
 
 **Base 综合得分 71.79，比同条件复测的 MiniMax-H3 高 1.36 分。** 运动和风格分别领先 3.41 和 2.95 分。6 步 Turbo 的视频质量得分为 **44.52**，在三款模型中最高。
 
@@ -239,11 +209,14 @@ Turbo 有 1 例被评审服务过滤，RF、IR 各计 812 例，VQ 计 813 例�
 
 [七类任务、18 个子任务及统计方法](docs/OMNIVBENCH.zh-CN.md) · [下载 CSV](pages/data/omnivbench.csv)
 
+
 <a id="quickstart"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/terminal-dark.svg"><img src="pages/assets/readme/icons/terminal.svg" width="28" height="28" align="absmiddle" alt=""></picture> 快速开始
+## 快速开始
 
-用 ComfyUI？直接看[单文件上手指南](docs/COMFYUI.md)，不用安装此 SDK。以下是命令行路径，需 Python 3.10+、Git、带 H.264 编码的 FFmpeg 和匹配的 CUDA PyTorch、torchvision、torchaudio。首次运行还会下载 H3 共享组件。显存不足以容纳单个 BF16 主干时，请优先考虑 ComfyUI 量化版。
+使用 ComfyUI 时，打开[文生视频工作流](comfyui/workflows/everworld_omni_t2va.json)，下载 JSON 并按[安装指南](docs/COMFYUI.md)加载模型。
+
+使用命令行需 Python 3.10+、Git、带 H.264 编码的 FFmpeg 和匹配的 CUDA PyTorch、torchvision、torchaudio。首次运行还会下载 H3 共享组件。显存不足以容纳单个 BF16 主干时，请优先考虑 ComfyUI 量化版。
 
 ```bash
 git clone https://github.com/everworld-games/EverWorld-Omni.git
@@ -259,10 +232,10 @@ everworld-omni --variant turbo --cpu-offload \
 
 | 模式 | 输入 | 在示例命令中添加 |
 |---|---|---|
-| <img src="pages/assets/readme/icons/t-text.svg" width="18" height="18" align="absmiddle" alt=""> T2VA | 文本 | 无需额外参数 |
-| <img src="pages/assets/readme/icons/t-image.svg" width="18" height="18" align="absmiddle" alt=""> I2VA | 首帧 | `--first-frame start.png` |
-| <img src="pages/assets/readme/icons/t-keyframes.svg" width="18" height="18" align="absmiddle" alt=""> FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
-| <img src="pages/assets/readme/icons/t-refs.svg" width="18" height="18" align="absmiddle" alt=""> REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
+| T2VA | 文本 | 无需额外参数 |
+| I2VA | 首帧 | `--first-frame start.png` |
+| FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
+| REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
 
 准备参考生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写脚本。启动本地界面可使用下方命令。
 
@@ -314,40 +287,9 @@ python app.py --variant turbo --cpu-offload --output-dir "$HOME/omni-outputs"
 
 </details>
 
-
-<a id="roadmap"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/route-dark.svg"><img src="pages/assets/readme/icons/route.svg" width="28" height="28" align="absmiddle" alt=""></picture> 从 1.5B 到 33B，走向实时交互世界
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/roadmap-zh.svg">
-  <img src="pages/assets/readme/roadmap-zh.svg" alt="EverWorld 技术路线：架构原型、EverWorld 1.0、EverWorld-Omni-1.0，以及 Omni-1.5 多模态离线生成、Omni-2.0 控制与记忆、Omni-3.0 实时生成和智能体视频生成" width="900">
-</picture>
-
-[**EverWorld**](https://everworld.games/zh/) 的目标是构建世界领先的开源实时交互世界模型，让每个人都能创造并进入一个可以实时交互的虚拟世界。
-
-| 阶段 | 进展 |
-|---|---|
-| **2026 年 10–11 月 · 架构原型** | 以 Wan2.1-1.3B 为底模，加入相机控制、几何与空间记忆模块，让模型在探索中利用历史视角。 |
-| **2026 年 12 月 9 日 · EverWorld 1.0** | 1.5B 模型在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中以 **75.2 综合分、86.2 交互分**，在六款 ≤2B 模型中两项第一。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。 |
-| **当前 · EverWorld-Omni-1.0** | 从 1.5B 到 33B，首次把 EverWorld 的生成能力扩展到 33B。50 步 Base 同步生成 24 fps 视频与 32 kHz 立体声。 |
-
-**下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。
-
-| 后续规划 | 目标 |
-|---|---|
-| **Omni-1.5** · 多模态离线生成 | 支持更多、更复杂的多模态参考，改善物理模拟，并探索生成更长的视频，例如 45 秒的片段。 |
-| **Omni-2.0** · 交互控制与记忆 | 将 EverWorld 1.0 的控制与记忆架构引入 Omni，评测动作响应、跨视角一致性，并单独验证长时间交互后世界状态能否保留。 |
-| **Omni-3.0** · 实时生成 | 结合流式生成与少步推理，缩短从玩家发出指令到画面作出响应的时间，让交互可以连续进行。 |
-| **更远的目标** · 智能体视频生成 | 通过 Compose 编排空间与场景规则。在 Evolve 中，拥有记忆和目标的智能体自主行动，让世界持续演化。 |
-
-[![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
-
-
-
 <a id="showcase"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/film-dark.svg"><img src="pages/assets/readme/icons/film.svg" width="28" height="28" align="absmiddle" alt=""></picture> Showcase
+## Showcase
 
 八组同题对照，覆盖三种输入模式。两边使用相同输入、原始提示词与随机种子，各自扩写后生成。左 **Omni**，右原版 **MiniMax-H3**。单例得分 5 分制。[在项目主页播放全部 14 组完整视频](https://everworld.games/zh/omni/#showcase)
 
@@ -384,7 +326,7 @@ Omni 把蘑菇帽和绿斗篷换成了黑色丝绒戏服。从侧脸到正面特
 
 > 让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。
 
-<p lang="en">@Image1, @Image2, and @Image3 show the same person. @Image1; Scene 1: A wide establishing shot in a toy animation style. A fairy-tale strings track supports the setting. @Image1 stands in the backstage of a small theater, framed by heavy, draped velvet curtains. @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat, maintaining a forward-facing posture with a neutral, curious expression. Scene 2: A medium shot. @Image2 slowly rotates to the left, peering into the dim theater wings with a side-facing posture. The dark metal buttons and a pendant catch the faint stage light. Scene 3: A close-up shot. @Image3 briskly turns back to face forward, shifting to an expression of calm determination. Detailed dark metal earrings and a brooch are visible on the velvet attire. Scene 4: A final holding shot. @Image1 reveals a small ornate scroll, holding it firmly. @Image1 maintains a stable, poised stance against the velvet backdrop, looking directly ahead with a subtle, confident smile.</p>
+<p lang="en"><code>@Image1, @Image2, and @Image3 show the same person. @Image1; Scene 1: A wide establishing shot in a toy animation style. A fairy-tale strings track supports the setting. @Image1 stands in the backstage of a small theater, framed by heavy, draped velvet curtains. @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat, maintaining a forward-facing posture with a neutral, curious expression. Scene 2: A medium shot. @Image2 slowly rotates to the left, peering into the dim theater wings with a side-facing posture. The dark metal buttons and a pendant catch the faint stage light. Scene 3: A close-up shot. @Image3 briskly turns back to face forward, shifting to an expression of calm determination. Detailed dark metal earrings and a brooch are visible on the velvet attire. Scene 4: A final holding shot. @Image1 reveals a small ornate scroll, holding it firmly. @Image1 maintains a stable, poised stance against the velvet backdrop, looking directly ahead with a subtle, confident smile.</code></p>
 
 </details>
 
@@ -405,7 +347,7 @@ Omni 让图 2 的人换上指定的薄荷绿夹克和白裤，保留花纹围巾
 
 > 图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。
 
-<p lang="en">@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a large industrial rehearsal room with raw architectural details and work lights, @Image1 slides one foot into @Image3. An ambient music track supports the setting. @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3. The sound of footsteps accompanies the action. @Image2 pulls the back of @Image3 into place and then tightens @Image3 firmly, with the focused lighting of the rehearsal space highlighting the action throughout the sequence.</p>
+<p lang="en"><code>@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a large industrial rehearsal room with raw architectural details and work lights, @Image1 slides one foot into @Image3. An ambient music track supports the setting. @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3. The sound of footsteps accompanies the action. @Image2 pulls the back of @Image3 into place and then tightens @Image3 firmly, with the focused lighting of the rehearsal space highlighting the action throughout the sequence.</code></p>
 
 </details>
 
@@ -426,7 +368,7 @@ Omni 把三张图里的角色、相机和珊瑚礁放进同一个镜头。角色
 
 > 图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。
 
-<p lang="en">@Image1 is the person, @Image2 is the object, and @Image3 is the background. In a cartoon style, @Image1, who is @Image1, is exploring @Image3&#39;s underwater coral reef. @Image1 wears a purple adventure vest with orange trim and rounded boots. As the sequence continues, @Image1 says, &#34;This place makes the moment feel real&#34;. @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2, and presses the button on @Image2 to capture the surroundings.</p>
+<p lang="en"><code>@Image1 is the person, @Image2 is the object, and @Image3 is the background. In a cartoon style, @Image1, who is @Image1, is exploring @Image3&#39;s underwater coral reef. @Image1 wears a purple adventure vest with orange trim and rounded boots. As the sequence continues, @Image1 says, &#34;This place makes the moment feel real&#34;. @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2, and presses the button on @Image2 to capture the surroundings.</code></p>
 
 </details>
 
@@ -447,7 +389,7 @@ Omni 把三张图里的角色、相机和珊瑚礁放进同一个镜头。角色
 
 > 宇航员看到新数据，神情从微笑转为惊讶。她稍作停顿，抬手调整全息界面，然后转身站定。
 
-<p lang="en">@Image1, @Image2, and @Image3 show the same person. In a polished sci-fi animation style, @Image1&#39;s @Image1 begins with a neutral gaze. A pulsing sci-fi synth music track supports the setting. @Image2&#39;s @Image1 slowly tilts the head, scanning the horizon with focused intensity. Upon checking a display, @Image3&#39;s @Image1 shows a warm, wide smile. Suddenly, the expression shifts to surprise as if reacting to a new data readout. @Image1&#39;s @Image1 maintains an alert posture while glancing across the space ahead. During the remaining seconds, @Image2&#39;s @Image1 adds a measured pause, a small hand gesture to adjust a holographic interface, a controlled body turn, and a final steady pose, letting the action unfold clearly across the full ten-second duration.</p>
+<p lang="en"><code>@Image1, @Image2, and @Image3 show the same person. In a polished sci-fi animation style, @Image1&#39;s @Image1 begins with a neutral gaze. A pulsing sci-fi synth music track supports the setting. @Image2&#39;s @Image1 slowly tilts the head, scanning the horizon with focused intensity. Upon checking a display, @Image3&#39;s @Image1 shows a warm, wide smile. Suddenly, the expression shifts to surprise as if reacting to a new data readout. @Image1&#39;s @Image1 maintains an alert posture while glancing across the space ahead. During the remaining seconds, @Image2&#39;s @Image1 adds a measured pause, a small hand gesture to adjust a holographic interface, a controlled body turn, and a final steady pose, letting the action unfold clearly across the full ten-second duration.</code></p>
 
 </details>
 
@@ -547,25 +489,63 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 <sub>参考图与提示词来自 [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）与 [VABench](https://github.com/tanABCC/VABench)（Apache 2.0），已等比缩放，提示词含节选与中译。《窑火》《空球馆》来自两边分别编码的 20 题评测。</sub>
 
 
+<a id="roadmap"></a>
+
+## 从 1.5B 到 33B，走向实时交互世界
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/roadmap-zh.svg">
+  <img src="pages/assets/readme/roadmap-zh.svg" alt="EverWorld 技术路线：架构原型、EverWorld 1.0、EverWorld-Omni-1.0，以及 Omni-1.5 多模态离线生成、Omni-2.0 控制与记忆、Omni-3.0 实时生成和智能体视频生成" width="900">
+</picture>
+
+[**EverWorld**](https://everworld.games/zh/) 的目标是构建世界领先的开源实时交互世界模型，让每个人都能创造并进入一个可以实时交互的虚拟世界。
+
+| 阶段 | 进展 |
+|---|---|
+| **2026 年 10–11 月 · 架构原型** | 以 Wan2.1-1.3B 为底模，加入相机控制、几何与空间记忆模块，让模型在探索中利用历史视角。 |
+| **2026 年 12 月 9 日 · EverWorld 1.0** | 1.5B 模型在 [WBench Navi 的 158 个导航任务](https://everworld.games/zh/#wbench)中以 **75.2 综合分、86.2 交互分**，在六款 ≤2B 模型中两项第一。导航结果衡量连续控制与场景一致性，长期记忆需单独评测。 |
+| **当前 · EverWorld-Omni-1.0** | 从 1.5B 到 33B，首次把 EverWorld 的生成能力扩展到 33B。50 步 Base 同步生成 24 fps 视频与 32 kHz 立体声。 |
+
+**下一道挑战是生成质量。** 当视角由玩家决定，世界需要从任意角度呈现可信的细节与运动。角色要在镜头之外延续，声音也要随人物和环境变化。
+
+| 后续规划 | 目标 |
+|---|---|
+| **Omni-1.5** · 多模态离线生成 | 支持更多、更复杂的多模态参考，改善物理模拟，并探索生成更长的视频，例如 45 秒的片段。 |
+| **Omni-2.0** · 交互控制与记忆 | 将 EverWorld 1.0 的控制与记忆架构引入 Omni，评测动作响应、跨视角一致性，并单独验证长时间交互后世界状态能否保留。 |
+| **Omni-3.0** · 实时生成 | 结合流式生成与少步推理，缩短从玩家发出指令到画面作出响应的时间，让交互可以连续进行。 |
+| **更远的目标** · 智能体视频生成 | 通过 Compose 编排空间与场景规则。在 Evolve 中，拥有记忆和目标的智能体自主行动，让世界持续演化。 |
+
+[![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
+
+
+<a id="plan"></a>
+
+## 开源计划
+
+- EverWorld-Omni-1.0（50 步 Base）
+  - [x] 推理 SDK 与 `everworld-omni` 命令行
+  - [x] Hugging Face 上的 Diffusers 权重
+  - [x] 本地 Gradio 界面
+  - [x] 权重校验、原生转 Diffusers 与 ComfyUI 单文件转换脚本
+  - [x] MultiRef-Compass 300 题和 OmniVBench 813 题评测报告与逐项 CSV
+- EverWorld-Omni-1.0-Turbo（6 步）
+  - [x] 权重、6 步 `renoise` SDK 支持与 MultiRef-Compass 300 题评测报告
+- ComfyUI 与社区生态
+  - [x] ComfyUI 单文件格式（`bf16` / `fp8_scaled` / `int8_convrot`）与四模式官方工作流 JSON
+  - [x] LoRA 训练脚本与三套入门配置
+- EverWorld-Omni-PE-1.0（提示词模型）
+  - [ ] 权重
+
 
 <a id="community"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/spark-dark.svg"><img src="pages/assets/readme/icons/spark.svg" width="28" height="28" align="absmiddle" alt=""></picture> 社区与衍生生态
+## 社区与衍生生态
 
 - **ComfyUI 单文件与工作流**：[ComfyUI 指南](docs/COMFYUI.md) · [`comfyui/workflows/`](comfyui/workflows/)（T2VA / I2VA / FL2VA / REF2VA 四个官方模板，单文件替代 FL2VA + Ref2VA）
 - **LoRA 训练与示例**：Omni 与 MiniMax-H3 主干完全同构，一套 LoRA 跨四模式通用；提供独立训练脚本 `scripts/train_lora.py`（支持导出 PEFT 与 ComfyUI 单文件 LoRA）与三套入门配置，见 [LoRA 训练指南](docs/LORA_TRAINING.md)
 - **常见问题与商用说明**：[FAQ](docs/FAQ.md)（商用门槛、地区适用范围、4090/5090 显存与 ComfyUI 配置）
 - **社区作品与交流**：欢迎在 [GitHub Discussions](https://github.com/everworld-games/EverWorld-Omni/discussions) 分享量化、LoRA、工作流与短片，优秀作品将收录至 [社区作品墙](docs/COMMUNITY.md)
 
-
-
-<a id="scope-and-license"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/shield-dark.svg"><img src="pages/assets/readme/icons/shield.svg" width="28" height="28" align="absmiddle" alt=""></picture> 范围与许可
-
-本次发布提供推理 SDK、50 步 Base 权重、6 步 Turbo 权重、ComfyUI 单文件打包工具与四模式工作流以及 LoRA 训练脚本；EverWorld-Omni-PE-1.0 仍在训练中。代码使用 [Apache-2.0](LICENSE)。Base 与 Turbo 权重基于 `MiniMaxAI/MiniMax-H3` 微调，适用模型包内的 MiniMax H3 Community License Agreement（下载与使用限于协议允许地区，**不含欧盟、英国、韩国与美国**），详见 [NOTICE](NOTICE) 与 [FAQ](docs/FAQ.md)。
-
-> MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 
 ### 引用
 
@@ -582,21 +562,30 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 <a id="acknowledgements"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/ack-dark.svg"><img src="pages/assets/readme/icons/ack.svg" width="28" height="28" align="absmiddle" alt=""></picture> 致谢
+## 致谢
 
 EverWorld-Omni-1.0 建立在以下项目之上。
 
 - [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)：基座模型、文本编码器与两个 VAE
 - [Diffusers](https://github.com/huggingface/diffusers)：模块化推理管线
 - [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass)：多参考生成评测与样片输入（CC BY 4.0）
+- [OmniVBench](https://wxliii.github.io/OmniVBench/benchmark.html) 提供多模态参考生成测试集与评分方法。
 - [VABench](https://github.com/tanABCC/VABench)：首帧与文生视频评测及样片输入（Apache 2.0）
 
 
 
 <a id="star-history"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/icons/star-dark.svg"><img src="pages/assets/readme/icons/star.svg" width="28" height="28" align="absmiddle" alt=""></picture> Star 趋势
+## Star 趋势
 
 [![Star History Chart](https://api.star-history.com/svg?repos=everworld-games/EverWorld-Omni&type=Date)](https://star-history.com/#everworld-games/EverWorld-Omni&Date)
 
-<div align="center"><sub><a href="https://everworld.games/zh/omni/">everworld.games</a>　·　<a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Hugging Face</a>　·　<a href="#multiref">评测榜单</a>　·　<a href="docs/TECHNICAL_NOTES.md">技术说明</a>　·　<a href="docs/MULTIREF.md">完整 MultiRef 结果</a></sub></div>
+<a id="scope-and-license"></a>
+
+## 地区与许可声明
+
+Base 和 Turbo 均基于 MiniMax-H3 微调。模型权重遵循 MiniMax H3 Community License Agreement，仅限协议允许的地区下载与使用（**不含欧盟、英国、韩国与美国**）。
+
+推理 SDK 和脚本采用 [Apache-2.0](LICENSE) 许可。详见 [NOTICE](NOTICE) 和 [常见问题](docs/FAQ.md)。
+
+> MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
