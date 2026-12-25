@@ -17,7 +17,7 @@ Start with text, a first frame, a pair of keyframes or multimodal references. On
 |:---:|:---:|:---:|:---:|
 | Open models<br><sub>7 shared video metrics</sub> | Overall<br><sub>Mean rank on 13 metrics</sub> | Metrics ahead of H3<br><sub>Higher mean than Ref2VA</sub> | Parameters<br><sub>One unified backbone</sub> |
 
-**[Project Page](https://everworld.games/en/omni/)　·　[News](#news)　·　[Weights](#weights)　·　[ComfyUI](docs/COMFYUI.md)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref)　·　[Quickstart](#quickstart)　·　[VRAM & Speed](docs/VRAM_BENCHMARK.md)　·　[Community & FAQ](docs/FAQ.md)　·　[简体中文](README.zh-CN.md)**
+**[Project Page](https://everworld.games/en/omni/)　·　[News](#news)　·　[Weights](#weights)　·　[ComfyUI](docs/COMFYUI.md)　·　[Architecture](#h3-comparison)　·　[Benchmarks](#multiref) · [OmniVBench](#omnivbench)　·　[Quickstart](#quickstart)　·　[VRAM & Speed](docs/VRAM_BENCHMARK.md)　·　[Community & FAQ](docs/FAQ.md)　·　[简体中文](README.zh-CN.md)**
 
 <sub>50-step Base ranks first among 4 open models and #3 of 8 overall on MultiRef-Compass B1–B3. <a href="docs/MULTIREF_TURBO.md">6-step Turbo</a> scores 4.5406/5 across nine judge metrics with <a href="docs/VRAM_BENCHMARK.md">7.24× faster Ref2VA generation</a>.</sub>
 
@@ -69,7 +69,7 @@ First run: [Text-to-video workflow](https://huggingface.co/EverWorld/EverWorld-O
 <summary><b>Contents</b></summary>
 
 - [News](#news) · [Open-source plan](#plan) · [Abstract](#abstract) · [Highlights](#highlights)
-- [Models and weights](#weights) · [Architecture](#h3-comparison) · [Benchmarks](#multiref)
+- [Models and weights](#weights) · [Architecture](#h3-comparison) · [Benchmarks](#multiref) · [OmniVBench](#omnivbench)
 - [Quickstart](#quickstart) · [Roadmap](#roadmap) · [Showcase](#showcase)
 - [Scope and license](#scope-and-license) · [Acknowledgements](#acknowledgements) · [Star history](#star-history)
 
@@ -220,6 +220,24 @@ Pairs and deltas use Base as the comparator. Means cover each model’s eligible
 [Full results and methodology](docs/MULTIREF_TURBO.md) · [Download CSV](pages/data/multiref_turbo.csv) · [Download JSON](pages/data/multiref_turbo.json)
 
 
+
+<a id="omnivbench"></a>
+
+### OmniVBench · 768P reference-to-video generation
+
+**Base scored 71.79 overall, 1.36 points above MiniMax-H3 in the same run.** The largest gains were in motion (+3.41) and style (+2.95). Six-step Turbo led the three models on video quality at **44.52**.
+
+All three models generated at **1344 × 768 (768P)**. The 813 cases, 18 tasks, seven families and scoring rules match the [official OmniVBench protocol](https://wxliii.github.io/OmniVBench/benchmark.html). EverWorld ran this comparison independently.
+
+| Model | Steps | Overall | RF | IR | VQ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| EverWorld-Omni-1.0 Base | 50 | **71.79** | **77.82** | **93.46** | 44.09 |
+| EverWorld-Omni-1.0-Turbo | 6 | 70.52 | 74.50 | 92.54 | **44.52** |
+| MiniMax-H3 Ref2VA | 50 | 70.43 | 74.10 | 93.34 | 43.86 |
+
+RF measures reference fidelity, IR instruction realization and VQ video quality. The judge filtered one Turbo case for RF and IR (812 each). All other scores use 813 cases.
+
+[All seven families, 18 tasks and methods](docs/OMNIVBENCH.md) · [Download CSV](pages/data/omnivbench.csv)
 
 <a id="quickstart"></a>
 

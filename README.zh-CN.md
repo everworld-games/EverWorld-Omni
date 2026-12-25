@@ -17,7 +17,7 @@
 |:---:|:---:|:---:|:---:|
 | 开放模型<br><sub>7 项共有视频指标</sub> | 开闭源综合<br><sub>13 项平均名次</sub> | 指标领先原版 H3<br><sub>均分高于 Ref2VA</sub> | 模型参数<br><sub>统一生成主干</sub> |
 
-**[项目主页](https://everworld.games/zh/omni/)　·　[最新动态](#news)　·　[模型权重](#weights)　·　[ComfyUI](docs/COMFYUI.md)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref)　·　[快速开始](#quickstart)　·　[显存与速度](docs/VRAM_BENCHMARK.md)　·　[社区与 FAQ](docs/FAQ.md)　·　[English](README.md)**
+**[项目主页](https://everworld.games/zh/omni/)　·　[最新动态](#news)　·　[模型权重](#weights)　·　[ComfyUI](docs/COMFYUI.md)　·　[模型架构](#h3-comparison)　·　[评测榜单](#multiref) · [OmniVBench](#omnivbench)　·　[快速开始](#quickstart)　·　[显存与速度](docs/VRAM_BENCHMARK.md)　·　[社区与 FAQ](docs/FAQ.md)　·　[English](README.md)**
 
 <sub>50 步 Base 在 MultiRef-Compass B1–B3 开放榜 4 款模型中第一、总榜 8 款中第三。<a href="docs/MULTIREF_TURBO.md">6 步 Turbo</a> 的九项均分为 4.5406/5，<a href="docs/VRAM_BENCHMARK.md">Ref2VA 实测速度为 Base 的 7.24 倍</a>。</sub>
 
@@ -69,7 +69,7 @@
 <summary><b>目录</b></summary>
 
 - [最新动态](#news) · [开源计划](#plan) · [摘要](#abstract) · [亮点](#highlights)
-- [模型与权重](#weights) · [模型架构](#h3-comparison) · [评测榜单](#multiref)
+- [模型与权重](#weights) · [模型架构](#h3-comparison) · [评测榜单](#multiref) · [OmniVBench](#omnivbench)
 - [快速开始](#quickstart) · [技术路线](#roadmap) · [样片](#showcase)
 - [范围与许可](#scope-and-license) · [致谢](#acknowledgements) · [Star 趋势](#star-history)
 
@@ -220,6 +220,24 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 [查看 13 项配对结果与方法](docs/MULTIREF_TURBO.md) · [下载 CSV](pages/data/multiref_turbo.csv) · [下载 JSON](pages/data/multiref_turbo.json)
 
 
+
+<a id="omnivbench"></a>
+
+### OmniVBench · 768P 多参考视频生成
+
+**Base 综合得分 71.79，比同条件复测的 MiniMax-H3 高 1.36 分。** 运动和风格分别领先 3.41 和 2.95 分。6 步 Turbo 的视频质量得分为 **44.52**，在三款模型中最高。
+
+三款模型均以 **1344 × 768（768P）** 生成。813 个用例、18 个子任务、7 个任务族及计分方法均与 [OmniVBench 官网](https://wxliii.github.io/OmniVBench/benchmark.html) 完全对齐。下表为 EverWorld 独立复测。
+
+| 模型 | 步数 | 综合 | 参考保真度 RF | 指令实现度 IR | 视频质量 VQ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| EverWorld-Omni-1.0 Base | 50 | **71.79** | **77.82** | **93.46** | 44.09 |
+| EverWorld-Omni-1.0-Turbo | 6 | 70.52 | 74.50 | 92.54 | **44.52** |
+| MiniMax-H3 Ref2VA | 50 | 70.43 | 74.10 | 93.34 | 43.86 |
+
+Turbo 有 1 例被评审服务过滤，RF、IR 各计 812 例，VQ 计 813 例。其余两款各项均计 813 例。
+
+[七类任务、18 个子任务及统计方法](docs/OMNIVBENCH.zh-CN.md) · [下载 CSV](pages/data/omnivbench.csv)
 
 <a id="quickstart"></a>
 

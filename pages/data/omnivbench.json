@@ -1,0 +1,935 @@
+{
+  "benchmark": "OmniVBench",
+  "source": "https://wxliii.github.io/OmniVBench/benchmark.html",
+  "code": "https://github.com/wxliii/OmniVBench/tree/83374978403b3b5e3289eca69ff1a39b56421f90/evaluation",
+  "run": "EverWorld independent evaluation",
+  "width": 1344,
+  "height": 768,
+  "frames": 243,
+  "fps": 24,
+  "cases": 813,
+  "context_ir": 807,
+  "original_instructions": 6,
+  "aggregation": "Average valid RF, IR and VQ separately per family. Average those three dimensions, then weight the seven families equally.",
+  "models": [
+    {
+      "model": "EverWorld-Omni-1.0",
+      "name": "Base",
+      "steps": 50,
+      "macro": {
+        "RF": 77.8217298897495,
+        "IR": 93.45618933001093,
+        "VQ": 44.09076485945987,
+        "Overall": 71.7895613597401,
+        "RF_scored": 813,
+        "IR_scored": 813,
+        "VQ_scored": 813
+      },
+      "family": {
+        "content": {
+          "n": 112,
+          "RF": 90.55059523809524,
+          "RF_scored": 112,
+          "IR": 97.33916465891912,
+          "IR_scored": 112,
+          "VQ": 44.67229798558556,
+          "VQ_scored": 112,
+          "Overall": 77.52068596086664
+        },
+        "motion": {
+          "n": 95,
+          "RF": 49.780701754385966,
+          "RF_scored": 95,
+          "IR": 95.02862811791383,
+          "IR_scored": 95,
+          "VQ": 44.85260705282146,
+          "VQ_scored": 95,
+          "Overall": 63.22064564170709
+        },
+        "style": {
+          "n": 43,
+          "RF": 62.2093023255814,
+          "RF_scored": 43,
+          "IR": 88.38175822654644,
+          "IR_scored": 43,
+          "VQ": 45.12748285027072,
+          "VQ_scored": 43,
+          "Overall": 65.23951446746618
+        },
+        "structure": {
+          "n": 108,
+          "RF": 78.39506172839506,
+          "RF_scored": 108,
+          "IR": 96.09398883009995,
+          "IR_scored": 108,
+          "VQ": 42.943688211152015,
+          "VQ_scored": 108,
+          "Overall": 72.47757958988234
+        },
+        "narrative": {
+          "n": 120,
+          "RF": 90.67997685185185,
+          "RF_scored": 120,
+          "IR": 89.00347222222223,
+          "IR_scored": 120,
+          "VQ": 42.98779221662619,
+          "VQ_scored": 120,
+          "Overall": 74.22374709690008
+        },
+        "multi_content": {
+          "n": 112,
+          "RF": 92.7295918367347,
+          "RF_scored": 112,
+          "IR": 96.81281887755102,
+          "IR_scored": 112,
+          "VQ": 44.43183635569738,
+          "VQ_scored": 112,
+          "Overall": 77.99141568999437
+        },
+        "cross_aspect": {
+          "n": 223,
+          "RF": 80.40687949320237,
+          "RF_scored": 223,
+          "IR": 91.53349437682397,
+          "IR_scored": 223,
+          "VQ": 43.619649344065756,
+          "VQ_scored": 223,
+          "Overall": 71.85334107136403
+        }
+      },
+      "task": {
+        "content/character": {
+          "n": 54,
+          "RF": 97.68518518518519,
+          "RF_scored": 54,
+          "IR": 98.10082304526749,
+          "IR_scored": 54,
+          "VQ": 45.081485924481946,
+          "VQ_scored": 54,
+          "Overall": 80.28916471831154
+        },
+        "content/object": {
+          "n": 33,
+          "RF": 81.18686868686869,
+          "RF_scored": 33,
+          "IR": 96.72644099727434,
+          "IR_scored": 33,
+          "VQ": 44.135906247249686,
+          "VQ_scored": 33,
+          "Overall": 74.01640531046424
+        },
+        "content/scene": {
+          "n": 25,
+          "RF": 87.5,
+          "RF_scored": 25,
+          "IR": 96.50277777777778,
+          "IR_scored": 25,
+          "VQ": 44.49648913217273,
+          "VQ_scored": 25,
+          "Overall": 76.16642230331684
+        },
+        "motion/action": {
+          "n": 47,
+          "RF": 33.51063829787234,
+          "RF_scored": 47,
+          "IR": 96.40957446808511,
+          "IR_scored": 47,
+          "VQ": 43.88482282272371,
+          "VQ_scored": 47,
+          "Overall": 57.935011862893724
+        },
+        "motion/camera_motion": {
+          "n": 48,
+          "RF": 65.71180555555556,
+          "RF_scored": 48,
+          "IR": 93.67645148337112,
+          "IR_scored": 48,
+          "VQ": 45.80022911145885,
+          "VQ_scored": 48,
+          "Overall": 68.39616205012851
+        },
+        "style/style": {
+          "n": 43,
+          "RF": 62.2093023255814,
+          "RF_scored": 43,
+          "IR": 88.38175822654644,
+          "IR_scored": 43,
+          "VQ": 45.12748285027072,
+          "VQ_scored": 43,
+          "Overall": 65.23951446746618
+        },
+        "structure/greybox": {
+          "n": 19,
+          "RF": 90.24122807017544,
+          "RF_scored": 19,
+          "IR": 96.35526315789474,
+          "IR_scored": 19,
+          "VQ": 43.699966190708764,
+          "VQ_scored": 19,
+          "Overall": 76.76548580625965
+        },
+        "structure/line_art": {
+          "n": 44,
+          "RF": 68.18181818181819,
+          "RF_scored": 44,
+          "IR": 97.27982954545455,
+          "IR_scored": 44,
+          "VQ": 42.25237778756734,
+          "VQ_scored": 44,
+          "Overall": 69.23800850494669
+        },
+        "structure/rough_storyboard": {
+          "n": 45,
+          "RF": 83.37962962962963,
+          "RF_scored": 45,
+          "IR": 94.82418430335098,
+          "IR_scored": 45,
+          "VQ": 43.300318811733064,
+          "VQ_scored": 45,
+          "Overall": 73.83471091490456
+        },
+        "narrative/multi_panel_storyboard": {
+          "n": 45,
+          "RF": 98.91975308641975,
+          "RF_scored": 45,
+          "IR": 83.19444444444444,
+          "IR_scored": 45,
+          "VQ": 42.59589966690973,
+          "VQ_scored": 45,
+          "Overall": 74.90336573259131
+        },
+        "narrative/preceding_shot": {
+          "n": 25,
+          "RF": 74.20833333333333,
+          "RF_scored": 25,
+          "IR": 83.63333333333334,
+          "IR_scored": 25,
+          "VQ": 42.46836496606424,
+          "VQ_scored": 25,
+          "Overall": 66.77001054424363
+        },
+        "narrative/story_ref": {
+          "n": 50,
+          "RF": 91.5,
+          "RF_scored": 50,
+          "IR": 96.91666666666667,
+          "IR_scored": 50,
+          "VQ": 43.60020913665197,
+          "VQ_scored": 50,
+          "Overall": 77.33895860110621
+        },
+        "multi_content/direct_entity_composition": {
+          "n": 62,
+          "RF": 90.98790322580645,
+          "RF_scored": 62,
+          "IR": 96.65514592933948,
+          "IR_scored": 62,
+          "VQ": 44.55482488508942,
+          "VQ_scored": 62,
+          "Overall": 77.39929134674512
+        },
+        "multi_content/grounded_factor_composition": {
+          "n": 50,
+          "RF": 94.88928571428572,
+          "RF_scored": 50,
+          "IR": 97.00833333333334,
+          "IR_scored": 50,
+          "VQ": 44.279330579251244,
+          "VQ_scored": 50,
+          "Overall": 78.72564987562343
+        },
+        "cross_aspect/content_motion": {
+          "n": 53,
+          "RF": 64.36713836477988,
+          "RF_scored": 53,
+          "IR": 92.9672993411201,
+          "IR_scored": 53,
+          "VQ": 46.37551598913162,
+          "VQ_scored": 53,
+          "Overall": 67.90331789834386
+        },
+        "cross_aspect/content_narrative": {
+          "n": 80,
+          "RF": 91.10639880952381,
+          "RF_scored": 80,
+          "IR": 90.06510416666667,
+          "IR_scored": 80,
+          "VQ": 42.00010008601411,
+          "VQ_scored": 80,
+          "Overall": 74.3905343540682
+        },
+        "cross_aspect/content_structure": {
+          "n": 50,
+          "RF": 92.0736111111111,
+          "RF_scored": 50,
+          "IR": 92.96289682539683,
+          "IR_scored": 50,
+          "VQ": 41.88968230240662,
+          "VQ_scored": 50,
+          "Overall": 75.64206341297151
+        },
+        "cross_aspect/content_style": {
+          "n": 40,
+          "RF": 65.67708333333333,
+          "RF_scored": 40,
+          "IR": 90.78373015873017,
+          "IR_scored": 40,
+          "VQ": 45.36968335753072,
+          "VQ_scored": 40,
+          "Overall": 67.27683228319808
+        }
+      }
+    },
+    {
+      "model": "EverWorld-Omni-1.0-Turbo",
+      "name": "Turbo",
+      "steps": 6,
+      "macro": {
+        "RF": 74.50312262763745,
+        "IR": 92.54085202912552,
+        "VQ": 44.52243440163405,
+        "Overall": 70.52213635279901,
+        "RF_scored": 812,
+        "IR_scored": 812,
+        "VQ_scored": 813
+      },
+      "family": {
+        "content": {
+          "n": 112,
+          "RF": 89.67717717717717,
+          "RF_scored": 111,
+          "IR": 96.83402152152152,
+          "IR_scored": 111,
+          "VQ": 45.76361501479888,
+          "VQ_scored": 112,
+          "Overall": 77.42493790449919
+        },
+        "motion": {
+          "n": 95,
+          "RF": 39.60526315789474,
+          "RF_scored": 95,
+          "IR": 93.774806062776,
+          "IR_scored": 95,
+          "VQ": 45.36552121146011,
+          "VQ_scored": 95,
+          "Overall": 59.58186347737695
+        },
+        "style": {
+          "n": 43,
+          "RF": 55.23255813953488,
+          "RF_scored": 43,
+          "IR": 88.29028074408058,
+          "IR_scored": 43,
+          "VQ": 44.681412732870385,
+          "VQ_scored": 43,
+          "Overall": 62.734750538828614
+        },
+        "structure": {
+          "n": 108,
+          "RF": 73.61111111111111,
+          "RF_scored": 108,
+          "IR": 94.04069419520809,
+          "IR_scored": 108,
+          "VQ": 43.38399739278712,
+          "VQ_scored": 108,
+          "Overall": 70.34526756636878
+        },
+        "narrative": {
+          "n": 120,
+          "RF": 90.15625,
+          "RF_scored": 120,
+          "IR": 87.34722222222223,
+          "IR_scored": 120,
+          "VQ": 43.30760905550564,
+          "VQ_scored": 120,
+          "Overall": 73.60369375924262
+        },
+        "multi_content": {
+          "n": 112,
+          "RF": 91.30208333333333,
+          "RF_scored": 112,
+          "IR": 97.1015802154195,
+          "IR_scored": 112,
+          "VQ": 45.006464922312006,
+          "VQ_scored": 112,
+          "Overall": 77.80337615702162
+        },
+        "cross_aspect": {
+          "n": 223,
+          "RF": 81.93741547441098,
+          "RF_scored": 223,
+          "IR": 90.39735924265072,
+          "IR_scored": 223,
+          "VQ": 44.1484204817042,
+          "VQ_scored": 223,
+          "Overall": 72.1610650662553
+        }
+      },
+      "task": {
+        "content/character": {
+          "n": 54,
+          "RF": 96.93396226415095,
+          "RF_scored": 53,
+          "IR": 98.26370170709794,
+          "IR_scored": 53,
+          "VQ": 46.24406883829124,
+          "VQ_scored": 54,
+          "Overall": 80.48057760318004
+        },
+        "content/object": {
+          "n": 33,
+          "RF": 81.56565656565657,
+          "RF_scored": 33,
+          "IR": 95.80101611351611,
+          "IR_scored": 33,
+          "VQ": 45.20125920845582,
+          "VQ_scored": 33,
+          "Overall": 74.1893106292095
+        },
+        "content/scene": {
+          "n": 25,
+          "RF": 85.0,
+          "RF_scored": 25,
+          "IR": 95.16666666666667,
+          "IR_scored": 25,
+          "VQ": 45.46814442042822,
+          "VQ_scored": 25,
+          "Overall": 75.2116036956983
+        },
+        "motion/action": {
+          "n": 47,
+          "RF": 28.72340425531915,
+          "RF_scored": 47,
+          "IR": 96.06382978723404,
+          "IR_scored": 47,
+          "VQ": 44.62609066285486,
+          "VQ_scored": 47,
+          "Overall": 56.471108235136015
+        },
+        "motion/camera_motion": {
+          "n": 48,
+          "RF": 50.260416666666664,
+          "RF_scored": 48,
+          "IR": 91.53347033257748,
+          "IR_scored": 48,
+          "VQ": 46.08954695696943,
+          "VQ_scored": 48,
+          "Overall": 62.627811318737855
+        },
+        "style/style": {
+          "n": 43,
+          "RF": 55.23255813953488,
+          "RF_scored": 43,
+          "IR": 88.29028074408058,
+          "IR_scored": 43,
+          "VQ": 44.681412732870385,
+          "VQ_scored": 43,
+          "Overall": 62.734750538828614
+        },
+        "structure/greybox": {
+          "n": 19,
+          "RF": 80.26315789473685,
+          "RF_scored": 19,
+          "IR": 95.74780701754386,
+          "IR_scored": 19,
+          "VQ": 43.01927094614537,
+          "VQ_scored": 19,
+          "Overall": 73.01007861947537
+        },
+        "structure/line_art": {
+          "n": 44,
+          "RF": 63.06818181818182,
+          "RF_scored": 44,
+          "IR": 95.8721590909091,
+          "IR_scored": 44,
+          "VQ": 42.56453692639921,
+          "VQ_scored": 44,
+          "Overall": 67.16829261183004
+        },
+        "structure/rough_storyboard": {
+          "n": 45,
+          "RF": 81.11111111111111,
+          "RF_scored": 45,
+          "IR": 91.52914754998088,
+          "IR_scored": 45,
+          "VQ": 44.339243237392935,
+          "VQ_scored": 45,
+          "Overall": 72.32650063282831
+        },
+        "narrative/multi_panel_storyboard": {
+          "n": 45,
+          "RF": 94.25925925925925,
+          "RF_scored": 45,
+          "IR": 78.61111111111111,
+          "IR_scored": 45,
+          "VQ": 43.326950120679506,
+          "VQ_scored": 45,
+          "Overall": 72.06577349701662
+        },
+        "narrative/preceding_shot": {
+          "n": 25,
+          "RF": 80.08333333333333,
+          "RF_scored": 25,
+          "IR": 87.43333333333334,
+          "IR_scored": 25,
+          "VQ": 42.29785477609606,
+          "VQ_scored": 25,
+          "Overall": 69.93817381425424
+        },
+        "narrative/story_ref": {
+          "n": 50,
+          "RF": 91.5,
+          "RF_scored": 50,
+          "IR": 95.16666666666667,
+          "IR_scored": 50,
+          "VQ": 43.79507923655395,
+          "VQ_scored": 50,
+          "Overall": 76.82058196774021
+        },
+        "multi_content/direct_entity_composition": {
+          "n": 62,
+          "RF": 88.9247311827957,
+          "RF_scored": 62,
+          "IR": 97.98995135688683,
+          "IR_scored": 62,
+          "VQ": 45.73858169940601,
+          "VQ_scored": 62,
+          "Overall": 77.55108807969619
+        },
+        "multi_content/grounded_factor_composition": {
+          "n": 50,
+          "RF": 94.25,
+          "RF_scored": 50,
+          "IR": 96.0,
+          "IR_scored": 50,
+          "VQ": 44.09864011871543,
+          "VQ_scored": 50,
+          "Overall": 78.11621337290515
+        },
+        "cross_aspect/content_motion": {
+          "n": 53,
+          "RF": 68.86792452830188,
+          "RF_scored": 53,
+          "IR": 91.85478436657682,
+          "IR_scored": 53,
+          "VQ": 45.692970368243564,
+          "VQ_scored": 53,
+          "Overall": 68.80522642104076
+        },
+        "cross_aspect/content_narrative": {
+          "n": 80,
+          "RF": 92.94047619047619,
+          "RF_scored": 80,
+          "IR": 87.46961805555556,
+          "IR_scored": 80,
+          "VQ": 42.60890879023122,
+          "VQ_scored": 80,
+          "Overall": 74.33966767875432
+        },
+        "cross_aspect/content_structure": {
+          "n": 50,
+          "RF": 92.98611111111111,
+          "RF_scored": 50,
+          "IR": 92.28194444444445,
+          "IR_scored": 50,
+          "VQ": 43.65781533666684,
+          "VQ_scored": 50,
+          "Overall": 76.3086236307408
+        },
+        "cross_aspect/content_style": {
+          "n": 40,
+          "RF": 63.4375,
+          "RF_scored": 40,
+          "IR": 91.96602182539682,
+          "IR_scored": 40,
+          "VQ": 45.79417169628222,
+          "VQ_scored": 40,
+          "Overall": 67.06589784055969
+        }
+      }
+    },
+    {
+      "model": "MiniMax-H3 Ref2VA",
+      "name": "H3 Ref2VA",
+      "steps": 50,
+      "macro": {
+        "RF": 74.09501887336458,
+        "IR": 93.3408321125051,
+        "VQ": 43.862250976595895,
+        "Overall": 70.43270065415518,
+        "RF_scored": 813,
+        "IR_scored": 813,
+        "VQ_scored": 813
+      },
+      "family": {
+        "content": {
+          "n": 112,
+          "RF": 86.9047619047619,
+          "RF_scored": 112,
+          "IR": 97.47996386054422,
+          "IR_scored": 112,
+          "VQ": 45.04572729150738,
+          "VQ_scored": 112,
+          "Overall": 76.4768176856045
+        },
+        "motion": {
+          "n": 95,
+          "RF": 39.473684210526315,
+          "RF_scored": 95,
+          "IR": 95.57091836734693,
+          "IR_scored": 95,
+          "VQ": 44.387479705468486,
+          "VQ_scored": 95,
+          "Overall": 59.81069409444724
+        },
+        "style": {
+          "n": 43,
+          "RF": 56.97674418604651,
+          "RF_scored": 43,
+          "IR": 85.16680509413068,
+          "IR_scored": 43,
+          "VQ": 44.73157854956052,
+          "VQ_scored": 43,
+          "Overall": 62.29170927657923
+        },
+        "structure": {
+          "n": 108,
+          "RF": 73.12885802469135,
+          "RF_scored": 108,
+          "IR": 96.87347822359396,
+          "IR_scored": 108,
+          "VQ": 42.70247515914107,
+          "VQ_scored": 108,
+          "Overall": 70.90160380247546
+        },
+        "narrative": {
+          "n": 120,
+          "RF": 89.38657407407408,
+          "RF_scored": 120,
+          "IR": 90.90625,
+          "IR_scored": 120,
+          "VQ": 42.05189729675113,
+          "VQ_scored": 120,
+          "Overall": 74.1149071236084
+        },
+        "multi_content": {
+          "n": 112,
+          "RF": 92.58822278911565,
+          "RF_scored": 112,
+          "IR": 96.61588984552154,
+          "IR_scored": 112,
+          "VQ": 44.78811187939376,
+          "VQ_scored": 112,
+          "Overall": 77.99740817134365
+        },
+        "cross_aspect": {
+          "n": 223,
+          "RF": 80.20628692433625,
+          "RF_scored": 223,
+          "IR": 90.77251939639832,
+          "IR_scored": 223,
+          "VQ": 43.328486954348925,
+          "VQ_scored": 223,
+          "Overall": 71.43576442502783
+        }
+      },
+      "task": {
+        "content/character": {
+          "n": 54,
+          "RF": 94.21296296296296,
+          "RF_scored": 54,
+          "IR": 97.45605526161081,
+          "IR_scored": 54,
+          "VQ": 45.43618277029687,
+          "VQ_scored": 54,
+          "Overall": 79.03506699829022
+        },
+        "content/object": {
+          "n": 33,
+          "RF": 75.25252525252526,
+          "RF_scored": 33,
+          "IR": 96.41804954304955,
+          "IR_scored": 33,
+          "VQ": 45.34959023453142,
+          "VQ_scored": 33,
+          "Overall": 72.34005501003541
+        },
+        "content/scene": {
+          "n": 25,
+          "RF": 86.5,
+          "RF_scored": 25,
+          "IR": 98.93333333333334,
+          "IR_scored": 25,
+          "VQ": 43.80124437253037,
+          "VQ_scored": 25,
+          "Overall": 76.41152590195458
+        },
+        "motion/action": {
+          "n": 47,
+          "RF": 23.93617021276596,
+          "RF_scored": 47,
+          "IR": 98.00975177304964,
+          "IR_scored": 47,
+          "VQ": 43.26000085611656,
+          "VQ_scored": 47,
+          "Overall": 55.06864094731072
+        },
+        "motion/camera_motion": {
+          "n": 48,
+          "RF": 54.6875,
+          "RF_scored": 48,
+          "IR": 93.1828939909297,
+          "IR_scored": 48,
+          "VQ": 45.491469412125575,
+          "VQ_scored": 48,
+          "Overall": 64.4539544676851
+        },
+        "style/style": {
+          "n": 43,
+          "RF": 56.97674418604651,
+          "RF_scored": 43,
+          "IR": 85.16680509413068,
+          "IR_scored": 43,
+          "VQ": 44.73157854956052,
+          "VQ_scored": 43,
+          "Overall": 62.29170927657923
+        },
+        "structure/greybox": {
+          "n": 19,
+          "RF": 75.87719298245614,
+          "RF_scored": 19,
+          "IR": 94.65204678362574,
+          "IR_scored": 19,
+          "VQ": 41.44310981598139,
+          "VQ_scored": 19,
+          "Overall": 70.65744986068775
+        },
+        "structure/line_art": {
+          "n": 44,
+          "RF": 58.52272727272727,
+          "RF_scored": 44,
+          "IR": 99.52730429292929,
+          "IR_scored": 44,
+          "VQ": 43.116446430894506,
+          "VQ_scored": 44,
+          "Overall": 67.05549266551702
+        },
+        "structure/rough_storyboard": {
+          "n": 45,
+          "RF": 86.25,
+          "RF_scored": 45,
+          "IR": 95.21656378600824,
+          "IR_scored": 45,
+          "VQ": 42.8294352827607,
+          "VQ_scored": 45,
+          "Overall": 74.76533302292297
+        },
+        "narrative/multi_panel_storyboard": {
+          "n": 45,
+          "RF": 98.04012345679013,
+          "RF_scored": 45,
+          "IR": 85.13888888888889,
+          "IR_scored": 45,
+          "VQ": 42.310742721500134,
+          "VQ_scored": 45,
+          "Overall": 75.16325168905972
+        },
+        "narrative/preceding_shot": {
+          "n": 25,
+          "RF": 77.58333333333333,
+          "RF_scored": 25,
+          "IR": 91.1,
+          "IR_scored": 25,
+          "VQ": 40.72296382364043,
+          "VQ_scored": 25,
+          "Overall": 69.80209905232458
+        },
+        "narrative/story_ref": {
+          "n": 50,
+          "RF": 87.5,
+          "RF_scored": 50,
+          "IR": 96.0,
+          "IR_scored": 50,
+          "VQ": 42.48340315103237,
+          "VQ_scored": 50,
+          "Overall": 75.32780105034412
+        },
+        "multi_content/direct_entity_composition": {
+          "n": 62,
+          "RF": 90.74260752688173,
+          "RF_scored": 62,
+          "IR": 96.91544258832565,
+          "IR_scored": 62,
+          "VQ": 45.071115851863304,
+          "VQ_scored": 62,
+          "Overall": 77.57638865569022
+        },
+        "multi_content/grounded_factor_composition": {
+          "n": 50,
+          "RF": 94.87678571428572,
+          "RF_scored": 50,
+          "IR": 96.24444444444444,
+          "IR_scored": 50,
+          "VQ": 44.43718695353152,
+          "VQ_scored": 50,
+          "Overall": 78.51947237075389
+        },
+        "cross_aspect/content_motion": {
+          "n": 53,
+          "RF": 65.23191823899371,
+          "RF_scored": 53,
+          "IR": 93.97031296795448,
+          "IR_scored": 53,
+          "VQ": 44.61691188556493,
+          "VQ_scored": 53,
+          "Overall": 67.93971436417104
+        },
+        "cross_aspect/content_narrative": {
+          "n": 80,
+          "RF": 92.59412202380952,
+          "RF_scored": 80,
+          "IR": 88.62847222222223,
+          "IR_scored": 80,
+          "VQ": 42.11732865641989,
+          "VQ_scored": 80,
+          "Overall": 74.44664096748389
+        },
+        "cross_aspect/content_structure": {
+          "n": 50,
+          "RF": 90.40277777777777,
+          "RF_scored": 50,
+          "IR": 89.5625,
+          "IR_scored": 50,
+          "VQ": 43.12259617591331,
+          "VQ_scored": 50,
+          "Overall": 74.36262465123036
+        },
+        "cross_aspect/content_style": {
+          "n": 40,
+          "RF": 62.526041666666664,
+          "RF_scored": 40,
+          "IR": 92.3360615079365,
+          "IR_scored": 40,
+          "VQ": 44.3010039893903,
+          "VQ_scored": 40,
+          "Overall": 66.38770238799782
+        }
+      }
+    }
+  ],
+  "paired_case_differences": [
+    {
+      "candidate": "Base",
+      "reference": "H3 Ref2VA",
+      "Overall": {
+        "common": 813,
+        "delta": 1.0373,
+        "ci95": [
+          0.4725,
+          1.629
+        ]
+      },
+      "RF": {
+        "common": 813,
+        "delta": 2.9484,
+        "ci95": [
+          1.4762,
+          4.4982
+        ]
+      },
+      "IR": {
+        "common": 813,
+        "delta": -0.0613,
+        "ci95": [
+          -0.7808,
+          0.6644
+        ]
+      },
+      "VQ": {
+        "common": 813,
+        "delta": 0.2248,
+        "ci95": [
+          0.0072,
+          0.4442
+        ]
+      }
+    },
+    {
+      "candidate": "Turbo",
+      "reference": "H3 Ref2VA",
+      "Overall": {
+        "common": 812,
+        "delta": 0.1539,
+        "ci95": [
+          -0.4612,
+          0.7875
+        ]
+      },
+      "RF": {
+        "common": 812,
+        "delta": 0.7941,
+        "ci95": [
+          -0.853,
+          2.4579
+        ]
+      },
+      "IR": {
+        "common": 812,
+        "delta": -1.0764,
+        "ci95": [
+          -1.8266,
+          -0.3366
+        ]
+      },
+      "VQ": {
+        "common": 813,
+        "delta": 0.7414,
+        "ci95": [
+          0.5249,
+          0.9594
+        ]
+      }
+    },
+    {
+      "candidate": "Turbo",
+      "reference": "Base",
+      "Overall": {
+        "common": 812,
+        "delta": -0.8835,
+        "ci95": [
+          -1.4589,
+          -0.3154
+        ]
+      },
+      "RF": {
+        "common": 812,
+        "delta": -2.1579,
+        "ci95": [
+          -3.7487,
+          -0.6316
+        ]
+      },
+      "IR": {
+        "common": 812,
+        "delta": -1.0099,
+        "ci95": [
+          -1.7029,
+          -0.3319
+        ]
+      },
+      "VQ": {
+        "common": 813,
+        "delta": 0.5166,
+        "ci95": [
+          0.319,
+          0.7163
+        ]
+      }
+    }
+  ],
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 42,
+    "stratify": "family"
+  }
+}
