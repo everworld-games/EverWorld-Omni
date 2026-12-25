@@ -124,7 +124,7 @@ footer{justify-content:space-between;font-size:13px;color:var(--soft);padding:28
 <div class="eyebrow">33B &nbsp; / &nbsp; 50-step Base</div>
 <h1>EverWorld-Omni-1.0</h1>
 <p class="lead"><strong>An All-in-One Open Multimodal Video Foundation Model</strong></p>
-<p class="lead">Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together.</p>
+<p class="lead">Start with text, a first frame, a pair of keyframes, multimodal references — or combine keyframes and references in the same request (<strong>Composed2VA</strong>, including first-frame + standalone voice audio). One 33B model generates visuals, dialogue, sound effects and music together.</p>
 <p class="lead">Our goal is to build the world’s most capable open model for multimodal video generation, so anyone can create a world and interact with it in real time.</p>
 <div class="strip">
 <div><strong>#1/4</strong><span>Open models</span><small>7 shared video metrics</small></div>
@@ -432,8 +432,8 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 </details>
 
 
-<h3 class="subhead">One 33B generator, four input modes</h3>
-<p class="note">Omni uses the same weights for text, a first frame, first and last frames, or multimodal references. H3 uses FL2VA for the first three modes and Ref2VA for references. Pika H3 Flex provides a six-step LoRA per generator. HyperFlow shares an eight-step LoRA across two generators. Flash is its INT8 variant.</p>
+<h3 class="subhead">One 33B generator — unified four modes + zero-shot Composed2VA</h3>
+<p class="note">Omni unifies text, first frame, paired keyframes and multimodal references in one 33B checkpoint and one packed 3D RoPE sequence — unlocking zero-shot <strong>Composed2VA</strong> (keyframes + image/video/audio references in one request, including first-frame + standalone voice audio). H3, Pika and HyperFlow split generation across separate FL2VA and Ref2VA checkpoints.</p>
 <div class="frame" id="h3-comparison" tabindex="0"><table>
 <thead>
 <tr>
@@ -443,6 +443,7 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 <th style="text-align: right;">First frame</th>
 <th style="text-align: right;">First + last</th>
 <th style="text-align: right;">References</th>
+<th style="text-align: right;">Composed2VA</th>
 <th style="text-align: right;">Extra LoRAs</th>
 </tr>
 </thead>
@@ -454,6 +455,7 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 <td style="text-align: right;">Omni</td>
 <td style="text-align: right;">Omni</td>
 <td style="text-align: right;">Omni</td>
+<td style="text-align: right;"><strong>Omni (zero-shot)</strong></td>
 <td style="text-align: right;">None</td>
 </tr>
 <tr>
@@ -463,6 +465,7 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 <td style="text-align: right;">FL2VA</td>
 <td style="text-align: right;">FL2VA</td>
 <td style="text-align: right;">Ref2VA</td>
+<td style="text-align: right;">—</td>
 <td style="text-align: right;">None</td>
 </tr>
 <tr>
@@ -472,6 +475,7 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 <td style="text-align: right;">FL2VA</td>
 <td style="text-align: right;">FL2VA</td>
 <td style="text-align: right;">Ref2VA</td>
+<td style="text-align: right;">—</td>
 <td style="text-align: right;">2 task-specific</td>
 </tr>
 <tr>
@@ -481,6 +485,7 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 <td style="text-align: right;">FL2VA</td>
 <td style="text-align: right;">FL2VA</td>
 <td style="text-align: right;">Ref2VA</td>
+<td style="text-align: right;">—</td>
 <td style="text-align: right;">1 shared</td>
 </tr>
 <tr>
@@ -490,6 +495,7 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 <td style="text-align: right;">FL2VA</td>
 <td style="text-align: right;">FL2VA</td>
 <td style="text-align: right;">Ref2VA</td>
+<td style="text-align: right;">—</td>
 <td style="text-align: right;">None</td>
 </tr>
 </tbody>
@@ -582,7 +588,7 @@ Across 300 cases in three groups, completed generations were Omni 300/300, H3 30
 </section>
 <section class="content cols" id="base">
 <div><div class="counter">04 &nbsp;/&nbsp; Diffusers</div><h2>50-step Base</h2>
-<p class="note">All four modes share one transformer. Load the text encoder, tokenizer, processor and both VAEs from MiniMax-H3. The preview provides the manifest separately from the weights.</p>
+<p class="note">All four core modes and zero-shot Composed2VA share one 33B transformer. Load the text encoder, tokenizer, processor and both VAEs from MiniMax-H3.</p>
 <div class="downloads"><a download href="data/SHA256SUMS">SHA256SUMS ↓</a><a download href="data/weights.json">Shards ↓</a></div>
 
 </div>
