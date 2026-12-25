@@ -36,7 +36,7 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 <summary><b>目录</b></summary>
 
 - [摘要](#abstract) · [最新动态](#news) · [模型亮点](#highlights)
-- [模型与权重](#weights) · [模型架构](#h3-comparison) · [MultiRef-Compass](#multiref) · [OmniVBench](#omnivbench)
+- [模型与权重](#weights) · [模型架构](#h3-comparison) · [MultiRef-Compass](#multiref) · [OmniVBench](#omnivbench) · [同步音频](#audio)
 - [快速开始](#quickstart) · [ComfyUI](docs/COMFYUI.md) · [显存与速度](docs/VRAM_BENCHMARK.md) · [样片](#showcase)
 - [技术路线](#roadmap) · [开源计划](#plan) · [社区](#community) · [致谢](#acknowledgements) · [Star 趋势](#star-history) · [地区与许可](#scope-and-license)
 
@@ -46,6 +46,7 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 ## 最新动态
 
+- **2026-12-25** · 发布 [同步音频评测与进展报告](docs/AUDIO.zh-CN.md)，汇总 MultiRef-Compass 6 项音频指标（Base 与 Turbo）、VA20 首帧音频评测、音频提示词架构与演进路线。
 - **2026-12-25** · 发布 [OmniVBench 768P 评测报告](docs/OMNIVBENCH.zh-CN.md)，覆盖 813 个用例、7 类任务和 18 个子任务。
 - **2026-12-25** · [Turbo R5](docs/MULTIREF_TURBO.md) 完成 300 组同题复测，6 步与 50 步的九项均分相差 0.0008 分。
 - **2026-12-24** · 发布 [6 步 Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)、[ComfyUI 单文件与四种工作流](docs/COMFYUI.md)、[显存实测](docs/VRAM_BENCHMARK.md)和 [LoRA 训练指南](docs/LORA_TRAINING.md)。
@@ -64,7 +65,7 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 ## 模型亮点
 
 - **四种输入，共用一个模型。** 从文本构思镜头，用首帧延续画面，用首尾帧控制转场，或组合图像、视频和音频参考。[查看架构对照](#h3-comparison)
-- **画面与声音同步生成。** 角色对白、动作音效和环境声与画面一起生成。[查看对照样片](#showcase)
+- **32 kHz 立体声同步生成。** 角色对白、动作音效和环境声与画面一起生成；Base 在声源正确性（`SC` **4.9798**）与语音内容准确性（`SCA` **4.8861**）列总榜第 1，6 步 Turbo 在音频技术质量（`ATQ` **7.4923**）与口型同步（`SLS` **4.2895**）上同时显著领先 Base 与 H3。[音频报告](docs/AUDIO.zh-CN.md) · [查看对照样片](#showcase)
 - **6 步生成。** 在 300 组双卡 Ref2VA 测试中，复用预计算输入时，Turbo 的平均生成速度为 Base 的 **7.24 倍**。[实测条件与结果](docs/VRAM_BENCHMARK.md)
 
 
@@ -233,6 +234,27 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 Turbo 有 1 例被评审服务过滤，RF、IR 各计 812 例，VQ 计 813 例。其余两款各项均计 813 例。
 
 [七类任务、18 个子任务及统计方法](docs/OMNIVBENCH.zh-CN.md) · [下载 CSV](pages/data/omnivbench.csv) · [下载 JSON](pages/data/omnivbench.json)
+
+
+<a id="audio"></a>
+
+## 同步音频 · 评测与进展
+
+**四种模式统一生成 32 kHz 立体声。** Omni 在同一 33B Transformer 内联合去噪视频与音频潜变量（音频 `shift=3`、视频 `shift=12`），配合 `caption_v4` 行内音画绑定、多主体静默听众约束及音频/音视频参考（`--ref audio:` / `--ref av:`）。
+
+- **MultiRef-Compass B1–B3（6 项音频指标，300 例）：** 50 步 Base 在 8 款含音频开闭源模型中以 **3.33** 的描述性平均名次并列第 1，其中声源正确性（`SC` **4.9798**）与语音内容准确性（`SCA` **4.8861**）均列第 1，口型同步（`SLS` **4.1659**）列第 2。6 步 Turbo R5 在 **6/6 项音频指标**上均超过 MiniMax-H3 Ref，并在 **`ATQ`（7.4923）** 与 **`SLS`（4.2895）** 上相对 Base 与 H3 均取得统计显著提升。
+- **VA20 首帧音频评测：** 在 20 题 VABench I2VA 对照（两边分别编码）中，Omni 在 8/11 项指标领先 MiniMax-H3，包括文本-音频 CLAP（**0.4486** vs 0.3773）与音频问答（**0.7900** vs 0.6775）；H3 在 AudioBox 音频美学（`3.6902` vs `3.6780`）和平均声画偏移（`0.625 s` vs `0.735 s`）上占优。
+
+| 音频指标（MultiRef-Compass） | Turbo（6 步） | Base（50 步） | H3 Ref（50 步） | Turbo vs H3 Δ（95% CI） |
+| --- | ---: | ---: | ---: | ---: |
+| 音频技术质量 (`ATQ`) | **7.4923** | 7.4222 | 7.4254 | **+0.0669** [+0.0083, +0.1252] |
+| 口型同步 (`SLS`) | **4.2895** | 4.1659 | 4.0723 | **+0.2267** [+0.0302, +0.4242] |
+| 事件与声音匹配 (`ESM`) | **4.4079** | 4.2667 | 4.2417 | +0.1429 [-0.0635, +0.3439] |
+| 声源正确性 (`SC`) | 4.9397 | **4.9798** | 4.7055 | **+0.2699** [+0.1350, +0.4294] |
+| 音频指令遵循 (`AT`) | **4.5266** | 4.4444 | 4.3527 | +0.1739 [+0.0000, +0.3478] |
+| 语音内容准确性 (`SCA`) | **4.9010** | 4.8861 | 4.8762 | +0.0248 [-0.0149, +0.0792] |
+
+[完整音频报告、架构说明与演进路线](docs/AUDIO.zh-CN.md) · [VA20 首帧评测](docs/REGRESSION.md) · [下载 VA20 CSV](pages/data/vabench.csv)
 
 
 <a id="quickstart"></a>
@@ -532,9 +554,9 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 | 后续规划 | 目标 |
 |---|---|
-| **Omni-1.5** · 多模态离线生成 | 支持更多、更复杂的多模态参考，改善物理模拟，并探索生成更长的视频，例如 45 秒的片段。 |
-| **Omni-2.0** · 交互控制与记忆 | 将 EverWorld 1.0 的控制与记忆架构引入 Omni，评测动作响应、跨视角一致性，并单独验证长时间交互后世界状态能否保留。 |
-| **Omni-3.0** · 实时生成 | 结合流式生成与少步推理，缩短从玩家发出指令到画面作出响应的时间，让交互可以连续进行。 |
+| **Omni-1.5** · 多模态离线生成 | 支持更多、更复杂的多模态参考（含多音色/音频参考），改善物理模拟与事件-声音时序匹配，并探索生成更长的视频（例如 45 秒）与连续声场。 |
+| **Omni-2.0** · 交互控制与记忆 | 将 EverWorld 1.0 的控制与记忆架构引入 Omni，评测动作响应、跨视角一致性、长期世界状态保留，以及版本化事件/声音记忆（避免一次性声音重播）。 |
+| **Omni-3.0** · 实时生成 | 结合流式生成与少步推理，加入流式音频理解与低延迟全双工语音对话（与口型和场景声同步），缩短从玩家发出指令到系统响应的时间。 |
 | **更远的目标** · 智能体视频生成 | 通过 Compose 编排空间与场景规则。在 Evolve 中，拥有记忆和目标的智能体自主行动，让世界持续演化。 |
 
 [![EverWorld 的长期路线，Play、Compose 与 Evolve](https://github.com/user-attachments/assets/2c2bc818-2a4f-473e-811e-c1a946ba3c30)](https://everworld.games/zh/guide/)
@@ -549,7 +571,7 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
   - [x] Hugging Face 上的 Diffusers 权重
   - [x] 本地 Gradio 界面
   - [x] 权重校验、原生转 Diffusers 与 ComfyUI 单文件转换脚本
-  - [x] MultiRef-Compass 300 题和 OmniVBench 813 题评测报告与逐项 CSV
+  - [x] MultiRef-Compass 300 题、OmniVBench 813 题与[同步音频](docs/AUDIO.zh-CN.md)评测报告及逐项 CSV
 - EverWorld-Omni-1.0-Turbo（6 步）
   - [x] 权重、6 步 `renoise` SDK 支持与 MultiRef-Compass 300 题评测报告
 - ComfyUI 与社区生态

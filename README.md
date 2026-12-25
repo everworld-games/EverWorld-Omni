@@ -36,7 +36,7 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 <summary><b>Contents</b></summary>
 
 - [Abstract](#abstract) · [News](#news) · [Model highlights](#highlights)
-- [Models and weights](#weights) · [Architecture](#h3-comparison) · [MultiRef-Compass](#multiref) · [OmniVBench](#omnivbench)
+- [Models and weights](#weights) · [Architecture](#h3-comparison) · [MultiRef-Compass](#multiref) · [OmniVBench](#omnivbench) · [Synchronized audio](#audio)
 - [Quick start](#quickstart) · [ComfyUI](docs/COMFYUI.md) · [VRAM and speed](docs/VRAM_BENCHMARK.md) · [Showcase](#showcase)
 - [Roadmap](#roadmap) · [Open-source plan](#plan) · [Community](#community) · [Acknowledgements](#acknowledgements) · [Star history](#star-history) · [Territory and licence](#scope-and-license)
 
@@ -46,6 +46,7 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 
 ## News
 
+- **2026-12-25** · Published the [Synchronized Audio report](docs/AUDIO.md) covering all six MultiRef-Compass audio metrics (Base & Turbo), VA20 I2VA audio evaluation, audio prompting and roadmap.
 - **2026-12-25** · Published the [OmniVBench 768P report](docs/OMNIVBENCH.md) covering 813 cases, seven families and 18 tasks.
 - **2026-12-25** · [Turbo R5](docs/MULTIREF_TURBO.md) finished within 0.0008 points of Base on the nine-metric judge average across 300 matched cases.
 - **2026-12-24** · Released [six-step Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo), [ComfyUI weights and four workflows](docs/COMFYUI.md), [VRAM measurements](docs/VRAM_BENCHMARK.md) and [LoRA recipes](docs/LORA_TRAINING.md).
@@ -64,7 +65,7 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 ## Model highlights
 
 - **Four modes, one model.** Start from text, animate a still, connect keyframes, or combine image, video and audio references. [Compare architectures](#h3-comparison)
-- **Synchronized sound.** Generate dialogue, action sounds and ambience alongside the picture. [Watch examples](#showcase)
+- **Synchronized 32 kHz stereo sound.** Generate dialogue, action sounds and ambience alongside the picture; Base leads the field on sound-source correctness (`SC` **4.9798**) and speech accuracy (`SCA` **4.8861**), while 6-step Turbo leads both Base and H3 on audio quality (`ATQ` **7.4923**) and lip sync (`SLS` **4.2895**). [Audio report](docs/AUDIO.md) · [Watch examples](#showcase)
 - **Six-step generation.** Turbo delivered a **7.24× speedup** over Base across 300 matched Ref2VA cases on two GPUs with cached inputs. [See timing details](docs/VRAM_BENCHMARK.md)
 
 
@@ -233,6 +234,27 @@ All three models generated at **1344 × 768 (768P)**. The 813 cases, 18 tasks, s
 RF measures reference fidelity, IR instruction realization and VQ video quality. The judge filtered one Turbo case for RF and IR (812 each). All other scores use 813 cases.
 
 [All seven families, 18 tasks and methods](docs/OMNIVBENCH.md) · [Download CSV](pages/data/omnivbench.csv) · [Download JSON](pages/data/omnivbench.json)
+
+
+<a id="audio"></a>
+
+## Synchronized audio · Evaluation and progress
+
+**Joint 32 kHz stereo sound across all four modes.** Omni denoises audio latents alongside video inside the same 33B transformer (`audio_scheduler` shift 3, video shift 12) and pairs it with `caption_v4` inline audio–action binding, silent-listener rules and audio/AV reference inputs (`--ref audio:` / `--ref av:`).
+
+- **MultiRef-Compass B1–B3 (6 audio metrics, 300 cases):** 50-step Base ties Seedance 2.0 at a **3.33** descriptive mean rank across all 8 audio-capable models, ranking **#1** on sound source correctness (`SC` **4.9798**) and speech accuracy (`SCA` **4.8861**) and **#2** on lip sync (`SLS` **4.1659**). Six-step Turbo R5 outscores MiniMax-H3 Ref on **all 6 audio metrics** and leads both Base and H3 with paired 95% CIs above zero on **`ATQ` (7.4923)** and **`SLS` (4.2895)**.
+- **VA20 I2VA evaluation:** Across 20 VABench I2VA cases (separate encoding pipelines), Omni leads MiniMax-H3 on 8 of 11 metrics including text–audio CLAP (**0.4486** vs 0.3773) and audio QA (**0.7900** vs 0.6775), while H3 leads on AudioBox aesthetics (`3.6902` vs `3.6780`) and mean AV offset (`0.625 s` vs `0.735 s`).
+
+| Audio metric (MultiRef-Compass) | Turbo (6 steps) | Base (50 steps) | H3 Ref (50 steps) | Turbo vs H3 Δ (95% CI) |
+| --- | ---: | ---: | ---: | ---: |
+| Audio technical quality (`ATQ`) | **7.4923** | 7.4222 | 7.4254 | **+0.0669** [+0.0083, +0.1252] |
+| Lip synchronization (`SLS`) | **4.2895** | 4.1659 | 4.0723 | **+0.2267** [+0.0302, +0.4242] |
+| Event–sound match (`ESM`) | **4.4079** | 4.2667 | 4.2417 | +0.1429 [-0.0635, +0.3439] |
+| Sound source correctness (`SC`) | 4.9397 | **4.9798** | 4.7055 | **+0.2699** [+0.1350, +0.4294] |
+| Audio instruction following (`AT`) | **4.5266** | 4.4444 | 4.3527 | +0.1739 [+0.0000, +0.3478] |
+| Speech content accuracy (`SCA`) | **4.9010** | 4.8861 | 4.8762 | +0.0248 [-0.0149, +0.0792] |
+
+[Full audio report, architecture and roadmap](docs/AUDIO.md) · [VA20 evaluation](docs/REGRESSION.md) · [Download VA20 CSV](pages/data/vabench.csv)
 
 
 <a id="quickstart"></a>
@@ -532,9 +554,9 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 
 | What comes next | Goal |
 |---|---|
-| **Omni-1.5** · Offline multimodal generation | Larger sets of more complex multimodal references, stronger physics simulation and longer clips, for example 45 seconds. |
-| **Omni-2.0** · Control and memory | Bring the control and memory architecture from EverWorld 1.0 to Omni. Measure action response, consistency across viewpoints and whether world state persists over long sessions. |
-| **Omni-3.0** · Real-time generation | Combine streaming generation with few-step inference to shorten the time between a player's action and the response on screen. |
+| **Omni-1.5** · Offline multimodal generation | Larger sets of more complex multimodal references (including multi-reference voice and audio), stronger physics simulation, tighter event–sound timing and longer clips, for example 45 seconds. |
+| **Omni-2.0** · Control and memory | Bring the control and memory architecture from EverWorld 1.0 to Omni. Measure action response, consistency across viewpoints, persistent world state and versioned event/sound memory so one-shot sounds do not replay. |
+| **Omni-3.0** · Real-time generation | Combine streaming generation with few-step inference, streaming audio understanding and low-latency full-duplex speech synced with lip motion and scene audio to shorten response time. |
 | **Beyond** · Agentic video generation | Compose orchestrates space and scene rules. In Evolve, agents with memory and goals act on their own and keep the world changing. |
 
 [![EverWorld roadmap for Play, Compose and Evolve](https://github.com/user-attachments/assets/2c2bc818-2a4f-473e-811e-c1a946ba3c30)](https://everworld.games/en/guide/)
@@ -549,7 +571,7 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
   - [x] Diffusers weights on Hugging Face
   - [x] Local Gradio interface
   - [x] Weight verifier, native-to-Diffusers and ComfyUI single-file converters
-  - [x] MultiRef-Compass (300 cases) and OmniVBench (813 cases) reports with per-metric CSV
+  - [x] MultiRef-Compass (300 cases), OmniVBench (813 cases) and [Synchronized Audio](docs/AUDIO.md) reports with per-metric CSVs
 - EverWorld-Omni-1.0-Turbo (6-step)
   - [x] Weights, 6-step renoise SDK support and 300-case MultiRef-Compass report
 - ComfyUI & ecosystem
