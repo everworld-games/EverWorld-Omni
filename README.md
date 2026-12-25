@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1eb05efa-4805-4b86-a899-7e7af19b984d" width="76" height="76" alt="EverWorld Omni">
+</p>
+
 <h1 align="center">EverWorld-Omni-1.0</h1>
 
 <p align="center">
@@ -101,10 +105,7 @@ python scripts/verify_weights.py "$OMNI_TURBO"
 
 **A single 33B generator can outperform a specialist.** Original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) uses FL2VA for text, first-frame and first-to-last-frame generation, then switches to Ref2VA for multimodal references. Omni covers all four modes with one model and ranks ahead of the dedicated Ref2VA model on multi-reference generation.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/arch-en.svg">
-  <img src="pages/assets/readme/arch-en.svg" alt="Architecture comparison: EverWorld-Omni-1.0 routes text, first frame, first + last frames and references to one 33B transformer; MiniMax-H3 uses FL2VA for the first three and Ref2VA for references" width="900">
-</picture>
+<img src="https://github.com/user-attachments/assets/e2774d21-3330-4aec-9746-6d2cb82eeeeb" alt="Architecture comparison: EverWorld-Omni-1.0 routes text, first frame, first + last frames and references to one 33B transformer; MiniMax-H3 uses FL2VA for the first three and Ref2VA for references" width="900">
 
 | Model | Generators | Text | First frame | First + last | References | Extra LoRAs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -126,7 +127,23 @@ Pika H3 Flex pairs each generator with its own six-step LoRA. HyperFlow shares o
 
 **First among open models and third overall in our MultiRef-Compass multi-reference comparison.** Only Seedance 2.0 and Gemini-Omni rank higher. Across 13 metrics, Omni ranks ahead of Kling 3.0, HappyHouse 1.1, MiniMax-H3, Wan 2.7 and Vidu Q3-Mix.
 
-![Overall · Mean rank across 13 metrics, lower is better](pages/assets/feature/overall-en.png)
+![Overall · Mean rank across 13 metrics, lower is better](https://github.com/user-attachments/assets/f2824d21-35e0-4bb7-8ffb-da6383101b77)
+
+<details>
+<summary>Overall rankings in text</summary>
+
+| Rank | Model | Mean rank ↓ |
+| --- | ---: | ---: |
+| 1 | Seedance 2.0 | 2.69 |
+| 2 | Gemini-Omni | 3.62 |
+| **3** | **EverWorld-Omni-1.0** | **3.69** |
+| 4 | Kling 3.0 | 4.38 |
+| 5 | HappyHouse 1.1 | 4.46 |
+| 6 | MiniMax-H3 Ref2VA | 4.69 |
+| 7 | Wan 2.7 | 6.15 |
+| 8 | Vidu Q3-Mix | 6.77 |
+
+</details>
 
 Omni completed **300/300** generations. Using the two-decimal values above, the gap between Omni (3.69) and second-place Gemini-Omni (3.62) is **0.07** in mean rank. That difference alone tells us neither the size of a quality gap nor its statistical significance.
 
@@ -134,7 +151,19 @@ Omni completed **300/300** generations. Using the two-decimal values above, the 
 
 Across the seven video metrics shared by all four open models, **Omni leads with a mean rank of 1.43**, followed by MiniMax-H3 Ref2VA, SkyReels-V3 and Wan2.1-VACE.
 
-![Open models · Mean rank across 7 shared video metrics, lower is better](pages/assets/feature/open-en.png)
+![Open models · Mean rank across 7 shared video metrics, lower is better](https://github.com/user-attachments/assets/0745a2a4-0a22-455a-bac0-3f5a568025b6)
+
+<details>
+<summary>Open model rankings in text</summary>
+
+| Rank | Model | Mean rank ↓ |
+| --- | ---: | ---: |
+| **1** | **EverWorld-Omni-1.0** | **1.43** |
+| 2 | MiniMax-H3 Ref2VA | 1.71 |
+| 3 | SkyReels-V3 | 2.86 |
+| 4 | Wan2.1-VACE | 4.00 |
+
+</details>
 
 ### Beyond MiniMax-H3 · Ahead on 9 of 13 metrics
 
@@ -313,7 +342,7 @@ One set of references fixes the characters, objects and setting.
 
 **Velvet on stage　·　A new costume for the same character**
 
-[![Velvet on stage · Omni / MiniMax-H3 · A new costume for the same character](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
+[![Velvet on stage · Omni / MiniMax-H3 · A new costume for the same character](https://github.com/user-attachments/assets/7027b7a4-7f89-48a4-868d-1f996c2f9216)](pages/assets/comparison/velvet.mp4)
 
 Omni swaps the mushroom hat and green cape for dark velvet. The kitten keeps its orange and white markings as it turns from profile to close-up.
 
@@ -334,7 +363,7 @@ Pause at the scroll reveal. Omni matches the hat to the velvet coat, while H3 ke
 
 **Rehearsal　·　Precise direction for each character**
 
-[![Rehearsal · Omni / MiniMax-H3 · Precise direction for each character](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
+[![Rehearsal · Omni / MiniMax-H3 · Precise direction for each character](https://github.com/user-attachments/assets/55eb6ce8-5cf1-40c3-81de-1cf896626696)](pages/assets/comparison/laces.mp4)
 
 Omni gives the woman in image 2 the requested mint jacket and white pants, keeps her patterned scarf and has her kneel to tie the other dancer’s shoe.
 
@@ -355,7 +384,7 @@ At four seconds, the woman in H3 still wears black. In Omni, the close-up then f
 
 **Underwater shutter　·　Fine details survive the close-up**
 
-[![Underwater shutter · Omni / MiniMax-H3 · Fine details survive the close-up](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+[![Underwater shutter · Omni / MiniMax-H3 · Fine details survive the close-up](https://github.com/user-attachments/assets/5120fcda-2342-4468-8bf4-603840f25590)](pages/assets/comparison/reef.mp4)
 
 Omni brings the character, camera and reef together from three images. Even as the camera covers the character’s face, the ear flaps and green scarf remain visible.
 
@@ -376,7 +405,7 @@ Compare the close-up with image 1. Omni retains the hat and scarf. H3 reveals ro
 
 **Hologram　·　A gesture brings the display to life**
 
-![Hologram · Omni / MiniMax-H3 · A gesture brings the display to life](pages/assets/comparison/orbit.webp)
+![Hologram · Omni / MiniMax-H3 · A gesture brings the display to life](https://github.com/user-attachments/assets/abe72b92-ff4b-49bb-8109-f7f356648980)
 
 Both astronauts raise a hand. Eight seconds in, a cyan hologram lights up beside the fingertips in Omni. In H3, the hand moves through empty air.
 
@@ -401,7 +430,7 @@ From one starting image. Compare motion, camera and sound.
 
 **Kiln fire　·　A slow pullback reveals the potter’s workshop**
 
-![Kiln fire · Omni / MiniMax-H3 · A slow pullback reveals the potter’s workshop](pages/assets/comparison/kiln.webp)
+![Kiln fire · Omni / MiniMax-H3 · A slow pullback reveals the potter’s workshop](https://github.com/user-attachments/assets/e027c7e3-b4d2-472a-b8ef-3aadb21995dd)
 
 Omni pulls back from the fire to reveal the pots on the shelf, then the window mentioned in the prompt. The crackle softens as the camera retreats. H3 pushes in until the flames and brickwork fill the frame.
 
@@ -422,7 +451,7 @@ Look to the right as the window comes into view. Compare the crackle with the fi
 
 **Empty court　·　The bounce recedes with the ball**
 
-![Empty court · Omni / MiniMax-H3 · The bounce recedes with the ball](pages/assets/comparison/court.webp)
+![Empty court · Omni / MiniMax-H3 · The bounce recedes with the ball](https://github.com/user-attachments/assets/60157fa1-9dce-440b-8112-0640dc534131)
 
 The first impact sounds close. As the ball crosses the court, the last two bounces fade into the room in Omni. In H3, the final impact still rings out.
 
@@ -447,7 +476,7 @@ Text only, with a shared seed and 50 sampling steps.
 
 **Storm front　·　A lone figure gives the storm its scale**
 
-![Storm front · Omni / MiniMax-H3 · A lone figure gives the storm its scale](pages/assets/comparison/storm.webp)
+![Storm front · Omni / MiniMax-H3 · A lone figure gives the storm its scale](https://github.com/user-attachments/assets/59b004e8-a564-441d-bc1b-c9e2a7779d8b)
 
 Omni keeps the figure low on the left and reveals two funnels at different depths across the plain. At the same moment, the forest below fills most of the H3 frame. Only the base of the storm is visible.
 
@@ -468,7 +497,7 @@ Compare the sky above the horizon at 2.6 seconds. By 9.3 seconds both shots are 
 
 **Whales overhead　·　A whale call rises above the score**
 
-![Whales overhead · Omni / MiniMax-H3 · A whale call rises above the score](pages/assets/comparison/whales.webp)
+![Whales overhead · Omni / MiniMax-H3 · A whale call rises above the score](https://github.com/user-attachments/assets/13d7a0bd-2146-4f23-875f-05e35b1f321c)
 
 As one whale passes overhead, a second emerges between the towers. In Omni, a distinct call climbs above the rumble and falls away. In H3, the low call blends into the strings.
 
@@ -493,10 +522,7 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 
 ## From 1.5B to 33B · The road to real-time interaction
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/roadmap-en.svg">
-  <img src="pages/assets/readme/roadmap-en.svg" alt="EverWorld roadmap: Prototype, EverWorld 1.0 and EverWorld-Omni-1.0, then Omni-1.5 offline generation, Omni-2.0 control and memory, Omni-3.0 real-time generation and agentic video generation" width="900">
-</picture>
+<img src="https://github.com/user-attachments/assets/52ab9edb-6fff-4ad5-b9d2-16065206e8a5" alt="EverWorld roadmap: Prototype, EverWorld 1.0 and EverWorld-Omni-1.0, then Omni-1.5 offline generation, Omni-2.0 control and memory, Omni-3.0 real-time generation and agentic video generation" width="900">
 
 [**EverWorld**](https://everworld.games/en/) aims to build a world-leading open real-time world model so anyone can create a virtual world, step inside and interact with it.
 
@@ -515,7 +541,7 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 | **Omni-3.0** · Real-time generation | Combine streaming generation with few-step inference to shorten the time between a player's action and the response on screen. |
 | **Beyond** · Agentic video generation | Compose orchestrates space and scene rules. In Evolve, agents with memory and goals act on their own and keep the world changing. |
 
-[![EverWorld roadmap for Play, Compose and Evolve](pages/assets/everworld-series.webp)](https://everworld.games/en/guide/)
+[![EverWorld roadmap for Play, Compose and Evolve](https://github.com/user-attachments/assets/2c2bc818-2a4f-473e-811e-c1a946ba3c30)](https://everworld.games/en/guide/)
 
 
 <a id="plan"></a>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1eb05efa-4805-4b86-a899-7e7af19b984d" width="76" height="76" alt="EverWorld Omni">
+</p>
+
 <h1 align="center">EverWorld-Omni-1.0</h1>
 
 <p align="center">
@@ -101,10 +105,7 @@ python scripts/verify_weights.py "$OMNI_TURBO"
 
 **同一个 33B 生成主干覆盖四种模式。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用 FL2VA 处理文字、首帧和首尾帧，另用 Ref2VA 处理多模态参考。Omni 把四种任务统一在一个模型中，在多模态参考生成上取得了比专用 Ref2VA 更高的综合排名。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/arch-zh.svg">
-  <img src="pages/assets/readme/arch-zh.svg" alt="架构对照：EverWorld-Omni-1.0 用同一个 33B Transformer 覆盖文本、首帧、首尾帧与多模态参考；MiniMax-H3 前三种用 FL2VA，多模态参考用 Ref2VA" width="900">
-</picture>
+<img src="https://github.com/user-attachments/assets/94010f38-7718-40a7-ba99-bcd4358436f1" alt="架构对照：EverWorld-Omni-1.0 用同一个 33B Transformer 覆盖文本、首帧、首尾帧与多模态参考；MiniMax-H3 前三种用 FL2VA，多模态参考用 Ref2VA" width="900">
 
 | 模型 | 生成主干 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 额外 LoRA |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -126,7 +127,23 @@ Pika H3 Flex 为两个主干各提供一份 6 步 LoRA。HyperFlow 的 8 步 LoR
 
 **在 MultiRef-Compass 多参考对比中开放模型第一，开闭源综合第三。** 总榜仅次于 Seedance 2.0 和 Gemini-Omni。在 13 项综合排名中，Omni 领先 Kling 3.0、HappyHouse 1.1、MiniMax-H3、Wan 2.7 和 Vidu Q3-Mix。
 
-![开闭源总榜 · 13 项平均名次，越低越好](pages/assets/feature/overall-zh.png)
+![开闭源总榜 · 13 项平均名次，越低越好](https://github.com/user-attachments/assets/19e2c244-b91d-4940-b8e7-c5a971b2afaf)
+
+<details>
+<summary>查看综合榜数据</summary>
+
+| 排名 | 模型 | 平均名次 ↓ |
+| --- | ---: | ---: |
+| 1 | Seedance 2.0 | 2.69 |
+| 2 | Gemini-Omni | 3.62 |
+| **3** | **EverWorld-Omni-1.0** | **3.69** |
+| 4 | Kling 3.0 | 4.38 |
+| 5 | HappyHouse 1.1 | 4.46 |
+| 6 | MiniMax-H3 Ref2VA | 4.69 |
+| 7 | Wan 2.7 | 6.15 |
+| 8 | Vidu Q3-Mix | 6.77 |
+
+</details>
 
 Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次计算，Omni（3.69）与第二名 Gemini-Omni（3.62）相差 **0.07**。这是名次差，不能据此判断质量差距或统计显著性。
 
@@ -134,7 +151,19 @@ Omni 完成 **300/300** 条生成。按图中保留两位小数的平均名次�
 
 只看四款开放模型共有的七项视频指标，**Omni 以 1.43 的平均名次领先**，其后依次是 MiniMax-H3 Ref2VA、SkyReels-V3 和 Wan2.1-VACE。
 
-![开放模型榜 · 7 项共有视频指标平均名次，越低越好](pages/assets/feature/open-zh.png)
+![开放模型榜 · 7 项共有视频指标平均名次，越低越好](https://github.com/user-attachments/assets/177b75df-e8e1-4643-bde3-0845c58e7cba)
+
+<details>
+<summary>查看开放模型榜数据</summary>
+
+| 排名 | 模型 | 平均名次 ↓ |
+| --- | ---: | ---: |
+| **1** | **EverWorld-Omni-1.0** | **1.43** |
+| 2 | MiniMax-H3 Ref2VA | 1.71 |
+| 3 | SkyReels-V3 | 2.86 |
+| 4 | Wan2.1-VACE | 4.00 |
+
+</details>
 
 ### 超越原版 MiniMax-H3 · 13 项中 9 项领先
 
@@ -313,7 +342,7 @@ python app.py --variant turbo --cpu-offload --output-dir "$HOME/omni-outputs"
 
 **丝绒戏服　·　换上指定戏服，保留角色特征**
 
-[![丝绒戏服 · Omni / MiniMax-H3 · 换上指定戏服，保留角色特征](pages/assets/comparison/velvet.webp)](pages/assets/comparison/velvet.mp4)
+[![丝绒戏服 · Omni / MiniMax-H3 · 换上指定戏服，保留角色特征](https://github.com/user-attachments/assets/7027b7a4-7f89-48a4-868d-1f996c2f9216)](pages/assets/comparison/velvet.mp4)
 
 Omni 把蘑菇帽和绿斗篷换成了黑色丝绒戏服。从侧脸到正面特写，小猫的橘白花纹依然清晰。
 
@@ -334,7 +363,7 @@ Omni 把蘑菇帽和绿斗篷换成了黑色丝绒戏服。从侧脸到正面特
 
 **排练室　·　更精准地遵循多角色指令**
 
-[![排练室 · Omni / MiniMax-H3 · 更精准地遵循多角色指令](pages/assets/comparison/laces.webp)](pages/assets/comparison/laces.mp4)
+[![排练室 · Omni / MiniMax-H3 · 更精准地遵循多角色指令](https://github.com/user-attachments/assets/55eb6ce8-5cf1-40c3-81de-1cf896626696)](pages/assets/comparison/laces.mp4)
 
 Omni 让图 2 的人换上指定的薄荷绿夹克和白裤，保留花纹围巾，再蹲下帮图 1 的人系鞋带。
 
@@ -355,7 +384,7 @@ Omni 让图 2 的人换上指定的薄荷绿夹克和白裤，保留花纹围巾
 
 **海底快门　·　镜头推近，角色配饰依然完整**
 
-[![海底快门 · Omni / MiniMax-H3 · 镜头推近，角色配饰依然完整](pages/assets/comparison/reef.webp)](pages/assets/comparison/reef.mp4)
+[![海底快门 · Omni / MiniMax-H3 · 镜头推近，角色配饰依然完整](https://github.com/user-attachments/assets/5120fcda-2342-4468-8bf4-603840f25590)](pages/assets/comparison/reef.mp4)
 
 Omni 把三张图里的角色、相机和珊瑚礁放进同一个镜头。角色举起相机遮住半张脸，护耳帽和绿围巾仍能一眼认出。
 
@@ -376,7 +405,7 @@ Omni 把三张图里的角色、相机和珊瑚礁放进同一个镜头。角色
 
 **全息控制台　·　指尖抬起，全息屏点亮**
 
-![全息控制台 · Omni / MiniMax-H3 · 指尖抬起，全息屏点亮](pages/assets/comparison/orbit.webp)
+![全息控制台 · Omni / MiniMax-H3 · 指尖抬起，全息屏点亮](https://github.com/user-attachments/assets/abe72b92-ff4b-49bb-8109-f7f356648980)
 
 两段里，宇航员都抬了手。第 8 秒，Omni 在指尖前点亮一块青色全息屏，H3 的手势停在半空。
 
@@ -401,7 +430,7 @@ Omni 把三张图里的角色、相机和珊瑚礁放进同一个镜头。角色
 
 **窑火　·　镜头离开炉火，窗边的陶罐才露出来**
 
-![窑火 · Omni / MiniMax-H3 · 镜头离开炉火，窗边的陶罐才露出来](pages/assets/comparison/kiln.webp)
+![窑火 · Omni / MiniMax-H3 · 镜头离开炉火，窗边的陶罐才露出来](https://github.com/user-attachments/assets/e027c7e3-b4d2-472a-b8ef-3aadb21995dd)
 
 Omni 从窑口缓缓后退，先带出木架上的陶罐，再露出提示词里的窗。火苗的噼啪声也随之变轻。H3 推向窑口，画面最后只剩下火焰和砖墙。
 
@@ -422,7 +451,7 @@ Omni 从窑口缓缓后退，先带出木架上的陶罐，再露出提示词里
 
 **空球馆　·　球弹到远端，落地声也跟着远去**
 
-![空球馆 · Omni / MiniMax-H3 · 球弹到远端，落地声也跟着远去](pages/assets/comparison/court.webp)
+![空球馆 · Omni / MiniMax-H3 · 球弹到远端，落地声也跟着远去](https://github.com/user-attachments/assets/60157fa1-9dce-440b-8112-0640dc534131)
 
 第一下落地声就在耳边。球弹向球馆另一端，Omni 的最后两声渐渐隐进回响里，H3 的最后一下依然很响。
 
@@ -447,7 +476,7 @@ Omni 从窑口缓缓后退，先带出木架上的陶罐，再露出提示词里
 
 **风暴前沿　·　悬崖上的人，平原上的风暴**
 
-![风暴前沿 · Omni / MiniMax-H3 · 悬崖上的人，平原上的风暴](pages/assets/comparison/storm.webp)
+![风暴前沿 · Omni / MiniMax-H3 · 悬崖上的人，平原上的风暴](https://github.com/user-attachments/assets/59b004e8-a564-441d-bc1b-c9e2a7779d8b)
 
 Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平原显出远近。此时 H3 的画面大半还是脚下的林地，风柱只露出底部。
 
@@ -468,7 +497,7 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 **云端鲸歌　·　巨鲸掠过楼顶，一声长鸣穿过配乐**
 
-![云端鲸歌 · Omni / MiniMax-H3 · 巨鲸掠过楼顶，一声长鸣穿过配乐](pages/assets/comparison/whales.webp)
+![云端鲸歌 · Omni / MiniMax-H3 · 巨鲸掠过楼顶，一声长鸣穿过配乐](https://github.com/user-attachments/assets/13d7a0bd-2146-4f23-875f-05e35b1f321c)
 
 第一头鲸掠过天线，第二头从楼间浮现。Omni 的鲸鸣在低频轰响中升高，又缓缓回落。H3 的低鸣更多地融进了管弦乐。
 
@@ -493,10 +522,7 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 ## 从 1.5B 到 33B，走向实时交互世界
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pages/assets/readme/roadmap-zh.svg">
-  <img src="pages/assets/readme/roadmap-zh.svg" alt="EverWorld 技术路线：架构原型、EverWorld 1.0、EverWorld-Omni-1.0，以及 Omni-1.5 多模态离线生成、Omni-2.0 控制与记忆、Omni-3.0 实时生成和智能体视频生成" width="900">
-</picture>
+<img src="https://github.com/user-attachments/assets/fc882c2f-97f8-4cfd-af70-fe1a33f783a8" alt="EverWorld 技术路线：架构原型、EverWorld 1.0、EverWorld-Omni-1.0，以及 Omni-1.5 多模态离线生成、Omni-2.0 控制与记忆、Omni-3.0 实时生成和智能体视频生成" width="900">
 
 [**EverWorld**](https://everworld.games/zh/) 的目标是构建世界领先的开源实时交互世界模型，让每个人都能创造并进入一个可以实时交互的虚拟世界。
 
@@ -515,7 +541,7 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 | **Omni-3.0** · 实时生成 | 结合流式生成与少步推理，缩短从玩家发出指令到画面作出响应的时间，让交互可以连续进行。 |
 | **更远的目标** · 智能体视频生成 | 通过 Compose 编排空间与场景规则。在 Evolve 中，拥有记忆和目标的智能体自主行动，让世界持续演化。 |
 
-[![EverWorld 的长期路线，Play、Compose 与 Evolve](pages/assets/everworld-series.webp)](https://everworld.games/zh/guide/)
+[![EverWorld 的长期路线，Play、Compose 与 Evolve](https://github.com/user-attachments/assets/2c2bc818-2a4f-473e-811e-c1a946ba3c30)](https://everworld.games/zh/guide/)
 
 
 <a id="plan"></a>
