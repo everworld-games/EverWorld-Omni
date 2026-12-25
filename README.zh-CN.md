@@ -232,7 +232,7 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 
 Turbo 有 1 例被评审服务过滤，RF、IR 各计 812 例，VQ 计 813 例。其余两款各项均计 813 例。
 
-[七类任务、18 个子任务及统计方法](docs/OMNIVBENCH.zh-CN.md) · [下载 CSV](pages/data/omnivbench.csv)
+[七类任务、18 个子任务及统计方法](docs/OMNIVBENCH.zh-CN.md) · [下载 CSV](pages/data/omnivbench.csv) · [下载 JSON](pages/data/omnivbench.json)
 
 
 <a id="quickstart"></a>
@@ -591,7 +591,7 @@ EverWorld-Omni-1.0 建立在以下项目之上。
 - [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)：基座模型、文本编码器与两个 VAE
 - [Diffusers](https://github.com/huggingface/diffusers)：模块化推理管线
 - [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass)：多参考生成评测与样片输入（CC BY 4.0）
-- [OmniVBench](https://wxliii.github.io/OmniVBench/benchmark.html) 提供多模态参考生成测试集与评分方法。
+- [OmniVBench](https://wxliii.github.io/OmniVBench/benchmark.html)：多模态参考生成测试集与评分方法
 - [VABench](https://github.com/tanABCC/VABench)：首帧与文生视频评测及样片输入（Apache 2.0）
 
 

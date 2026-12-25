@@ -190,7 +190,7 @@ We combined eight entries from [MultiRef-Compass Tables 2 and 3](https://arxiv.o
 
 Across **300 Ref2VA cases** on MultiRef-Compass B1–B3, **R5 step 60 EMA** averaged **4.5406/5** on nine judge metrics, just **0.0008** behind 50-step Base at **4.5414/5**. MiniMax-H3 Ref scored 4.4941/5.
 
-Mean generation time for a 10.125-second clip at 1344 × 768 fell from **811.0 s** to **112.1 s**, a **86.2%** reduction. Both runs used two GPUs per clip and cached conditioning. Timing includes denoising and audio/video decoding, excluding model loading, input encoding and file output. [Timing method and breakdown](docs/VRAM_BENCHMARK.md)
+Mean generation time for a 10.125-second clip at 1344 × 768 fell from **811.0 s** to **112.1 s**, an **86.2%** reduction. Both runs used two GPUs per clip and cached conditioning. Timing includes denoising and audio/video decoding, excluding model loading, input encoding and file output. [Timing method and breakdown](docs/VRAM_BENCHMARK.md)
 
 **Turbo leads both Base and H3 in video technical quality, audio technical quality and lip sync.** Base leads Turbo in entity fidelity and binding correctness. For the other eight metrics, the paired intervals against Base include zero.
 
@@ -232,7 +232,7 @@ All three models generated at **1344 × 768 (768P)**. The 813 cases, 18 tasks, s
 
 RF measures reference fidelity, IR instruction realization and VQ video quality. The judge filtered one Turbo case for RF and IR (812 each). All other scores use 813 cases.
 
-[All seven families, 18 tasks and methods](docs/OMNIVBENCH.md) · [Download CSV](pages/data/omnivbench.csv)
+[All seven families, 18 tasks and methods](docs/OMNIVBENCH.md) · [Download CSV](pages/data/omnivbench.csv) · [Download JSON](pages/data/omnivbench.json)
 
 
 <a id="quickstart"></a>
@@ -591,7 +591,7 @@ EverWorld-Omni-1.0 builds on these projects.
 - [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3): the base model, text encoder and both VAEs
 - [Diffusers](https://github.com/huggingface/diffusers): the modular inference pipeline
 - [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass): multi-reference benchmark and showcase inputs (CC BY 4.0)
-- [OmniVBench](https://wxliii.github.io/OmniVBench/benchmark.html) provides the multimodal reference benchmark and scoring protocol.
+- [OmniVBench](https://wxliii.github.io/OmniVBench/benchmark.html): multimodal reference benchmark and scoring protocol
 - [VABench](https://github.com/tanABCC/VABench): first-frame and text-to-video benchmark and showcase inputs (Apache 2.0)
 
 
