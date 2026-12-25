@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>An All-in-One Open Multimodal Video Foundation Model</strong><br>
-  One 33B model. Four generation modes. Synchronized video and audio.
+  One 33B model. Four core modes + Composed2VA (keyframes &amp; references together). Synchronized video and audio.
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@ https://github.com/user-attachments/assets/947b3912-a095-4384-8982-e758b5c081fc
 
 ## Abstract
 
-**EverWorld-Omni-1.0** is our first step in scaling video generation toward an open, real-time interactive world model. We fine-tuned a single 33B transformer from MiniMax-H3 to generate 24 fps video and synchronized 32 kHz stereo audio from text, a first frame, a pair of keyframes, or multimodal references.
+**EverWorld-Omni-1.0** is our first step in scaling video generation toward an open, real-time interactive world model. We fine-tuned a single 33B transformer from MiniMax-H3 to generate 24 fps video and synchronized 32 kHz stereo audio from text, a first frame, a pair of keyframes, multimodal references, **or both keyframes and references together in one request (`COMPOSED2VA`)** — including first-frame animation with standalone voice audio conditioning.
 
 In our [MultiRef-Compass](#multiref) B1–B3 comparison, 50-step Base ranked **first among four open models and third overall** across 8 models. It outscored MiniMax-H3 Ref2VA on **9 of 13 metrics** across 300 matched cases.
 
@@ -46,6 +46,7 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 
 ## News
 
+- **2026-12-25** · Unlocked **Composed2VA** in the SDK, CLI and Gradio Studio: combine `first_frame` / `last_frame` keyframes with image, video and audio references (including keyframe + standalone audio voice cloning) in a single request on the same 33B Base and Turbo weights.
 - **2026-12-25** · Published the [Synchronized Audio report](docs/AUDIO.md) covering all six MultiRef-Compass audio metrics (Base & Turbo), VA20 I2VA audio evaluation, audio prompting and roadmap.
 - **2026-12-25** · Published the [OmniVBench 768P report](docs/OMNIVBENCH.md) covering 813 cases, seven families and 18 tasks.
 - **2026-12-25** · [Turbo R5](docs/MULTIREF_TURBO.md) finished within 0.0008 points of Base on the nine-metric judge average across 300 matched cases.
@@ -64,7 +65,7 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 
 ## Model highlights
 
-- **Four modes, one model.** Start from text, animate a still, connect keyframes, or combine image, video and audio references. [Compare architectures](#h3-comparison)
+- **Four core modes + Composed2VA, one 33B model.** Start from text, animate a still, connect keyframes, combine image/video/audio references, **or mix keyframes and references in the same shot** (such as locking an opening scene while bringing in a reference subject, motion video or standalone voice audio). [Compare architectures](#h3-comparison)
 - **Synchronized 32 kHz stereo sound.** Generate dialogue, action sounds and ambience alongside the picture; Base leads the field on sound-source correctness (`SC` **4.9798**) and speech accuracy (`SCA` **4.8861**), while 6-step Turbo leads both Base and H3 on audio quality (`ATQ` **7.4923**) and lip sync (`SLS` **4.2895**). [Audio report](docs/AUDIO.md) · [Watch examples](#showcase)
 - **Six-step generation.** Turbo delivered a **7.24× speedup** over Base across 300 matched Ref2VA cases on two GPUs with cached inputs. [See timing details](docs/VRAM_BENCHMARK.md)
 
@@ -77,9 +78,9 @@ For a first render, start with [6-step Turbo in ComfyUI](docs/COMFYUI.md). Exist
 
 | Model | Parameters | Input → Output | Status |
 |:---|:---|:---|:---|
-| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Open download</sub> |
-| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 steps · R5 step 60 EMA</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | The same four modes<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>[300-case report](docs/MULTIREF_TURBO.md)</sub> |
-| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | One file for FL2VA and Ref2VA<br>→ 4 starter workflow JSONs included | **Weights public**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Text / first frame / keyframe pair / references / **Composed2VA**<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Open download</sub> |
+| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 steps · R5 step 60 EMA</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | All four modes + **Composed2VA**<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>[300-case report](docs/MULTIREF_TURBO.md)</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | One file for FL2VA, Ref2VA &amp; **Composed2VA**<br>→ 4 starter workflow JSONs included | **Weights public**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>Any compatible VLM can rewrite prompts today</sub> |
 
 For automatic downloads, go straight to the [quickstart](#quickstart). The optional commands below run from the SDK checkout after installation and skip showcase media. Offline inference also requires the [shared components](docs/WEIGHTS.md#offline) and `--variant turbo --model-id "$OMNI_TURBO"`. For HTTP 429, wait for the indicated time and resume in the same directory. You can also sign in with `hf auth login`.
@@ -98,19 +99,19 @@ python scripts/verify_weights.py "$OMNI_TURBO"
 
 <a id="h3-comparison"></a>
 
-## True Omni architecture · One generalist, four modes
+## True Omni architecture · One generalist, unified &amp; composable
 
-**A single 33B generator can outperform a specialist.** Original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) uses FL2VA for text, first-frame and first-to-last-frame generation, then switches to Ref2VA for multimodal references. Omni covers all four modes with one model and ranks ahead of the dedicated Ref2VA model on multi-reference generation.
+**A single 33B generator outperforms a specialist — and unlocks zero-shot Composed2VA.** Original [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) splits generation across two separate 33B checkpoints (`FL2VA` for text and keyframes, `Ref2VA` for multimodal references), making simultaneous keyframe + reference conditioning impossible within one backbone. Because Omni unifies all four tasks inside one shared 33B transformer and one packed 3D RoPE sequence, it not only beats dedicated H3 Ref2VA on multi-reference benchmarks, it also supports **combining keyframes with image, video and audio references in a single request (`COMPOSED2VA`) zero-shot** — including locking an opening frame while cloning a target voice from a standalone audio reference (in our 768P zero-shot probe across Base and Turbo, keyframe PSNR stayed within ±0.2 dB of pure I2VA/FL2VA, reference identity reached 0.88 ArcFace with clean two-person separation, and first-frame + audio-only voiceprint similarity jumped from 0.27 to 0.73 CAM++ with 0% WER).
 
 <img src="https://github.com/user-attachments/assets/e2774d21-3330-4aec-9746-6d2cb82eeeeb" alt="Architecture comparison: EverWorld-Omni-1.0 routes text, first frame, first + last frames and references to one 33B transformer; MiniMax-H3 uses FL2VA for the first three and Ref2VA for references" width="900">
 
-| Model | Generators | Text | First frame | First + last | References | Extra LoRAs |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | None |
-| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
-| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 task-specific |
-| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 shared |
-| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | None |
+| Model | Generators | Text | First frame | First + last | References | Keyframes + refs (`COMPOSED2VA`) | Extra LoRAs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | **Omni (zero-shot)** | None |
+| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | — | None |
+| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | — | 2 task-specific |
+| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | — | 1 shared |
+| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | — | None |
 
 *Generator counts cover the distinct Transformer checkpoints needed for all four modes. We count LoRAs separately and exclude text encoders and VAEs.*
 
@@ -275,7 +276,7 @@ everworld-omni --variant turbo --cpu-offload \
   --duration 5 --width 768 --height 448 --seed 42 --out "$HOME/omni-outputs/rain_turbo.mp4"
 ```
 
-Turbo uses six steps. Switch to `--variant base` for the separate 50-step checkpoint. [Offline setup](docs/WEIGHTS.md#offline) reuses downloaded components. Choose one input combination per generation. The SDK accepts targets of 5–15 seconds; five seconds aligns to 124 frames and ten to 243.
+Turbo uses six steps. Switch to `--variant base` for the separate 50-step checkpoint. [Offline setup](docs/WEIGHTS.md#offline) reuses downloaded components. Keyframes and multimodal references are **not** mutually exclusive — combine them freely in `COMPOSED2VA` requests. The SDK accepts targets of 5–15 seconds; five seconds aligns to 124 frames and ten to 243.
 
 | Mode | Starting point | Add to the command |
 |---|---|---|
@@ -283,8 +284,10 @@ Turbo uses six steps. Switch to `--variant base` for the separate 50-step checkp
 | I2VA | First frame | `--first-frame start.png` |
 | FL2VA | First and last frames | `--first-frame start.png --last-frame end.png` |
 | REF2VA | Ordered references | `--ref image:cast.png --ref audio:voice.wav` |
+| **COMPOSED2VA** | **Keyframes + references** | `--first-frame scene.png --ref image:cast.png --ref audio:voice.wav` |
+| **COMPOSED2VA (voice)** | **First frame + standalone audio** | `--first-frame portrait.png --ref audio:voice.wav` |
 
-For REF2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md). To open the local interface, run the following command.
+For REF2VA and COMPOSED2VA, follow the [prompt format](docs/TECHNICAL_NOTES.md) (in COMPOSED2VA, keyframes occupy `<Picture 1>` / `<Picture 2>` and image references continue numbering after them; for dense multi-reference + paired-keyframe combinations, 50-step Base is recommended). To open the local interface, run the following command.
 
 ```bash
 python -m pip install -e ".[ui]"
@@ -305,9 +308,9 @@ python app.py --variant turbo --cpu-offload --output-dir "$HOME/omni-outputs"
 | `--variant` | `base` | Model variant: `base` (50-step) or `turbo` (6-step) |
 | `--duration` | `10.0` | Target length in seconds, 5 to 15 |
 | `--height` · `--width` | model default | Output size in pixels |
-| `--first-frame` | — | First keyframe image for I2VA and FL2VA |
-| `--last-frame` | — | Last keyframe image for FL2VA |
-| `--ref` | — | Reference media, repeatable, in prompt order; prefix `image:` `video:` `av:` or `audio:`, otherwise the extension decides |
+| `--first-frame` | — | First keyframe image (I2VA, FL2VA, or combined with `--ref` in COMPOSED2VA) |
+| `--last-frame` | — | Last keyframe image (FL2VA, or combined with `--ref` in COMPOSED2VA) |
+| `--ref` | — | Reference media, repeatable, in prompt order; can be combined with `--first-frame`/`--last-frame`; prefix `image:` `video:` `av:` or `audio:`, otherwise the extension decides |
 | `--steps` | `50` / `6` | Sampling steps (defaults to 50 for `base`, 6 for `turbo`) |
 | `--seed` | `42` | Random seed |
 | `--cpu-offload` | off | Offload whole components; the full 33B transformer must still fit on the GPU |

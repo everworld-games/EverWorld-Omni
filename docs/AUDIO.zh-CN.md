@@ -76,7 +76,7 @@
   - **剧情内声场与背景配乐分离：** 环境音与画面内音效写入 `overall_soundscape`，无画面乐器对应的纯配乐单独写入 `non_diegetic_music`。
   - **多主体说话人锚定与静默听众约束：** 逐字提取台词并生成有序 `{{LINEk}}` 占位符与语种标签，同时锚定说话人正面口部可见性；画面出现两名及以上人物且含对白时，在邻近句中显式约束非说话角色闭口聆听，避免口型错配。
 - **音频参考输入与跨模式声纹 LoRA。**
-  - REF2VA 支持 `--ref audio:voice.wav`（映射为 `<Audio N>`）或 `--ref av:clip.mp4`（同时映射 `<Video N>` 与 `<Audio N>`），需搭配至少一个图像或视频参考。[ComfyUI REF2VA 官方工作流](../comfyui/workflows/everworld_omni_ref2va.json)同样直接提供 `ref_audio` 与 `ref_video_audio` 接口。
+  - REF2VA 与 COMPOSED2VA 均支持 `--ref audio:voice.wav`（映射为 `<Audio N>`）或 `--ref av:clip.mp4`（同时映射 `<Video N>` 与 `<Audio N>`），只需搭配首帧（`--first-frame`）、图像参考或视频参考。[ComfyUI REF2VA 官方工作流](../comfyui/workflows/everworld_omni_ref2va.json)同样直接提供 `ref_audio` 与 `ref_video_audio` 接口。
   - 由于四种模式共用同一主干，单套[角色与声纹身份 LoRA 配置](../configs/lora_examples/character_identity.yaml)（`video_shift: 12.0`、`audio_shift: 3.0`）即可在 T2VA、I2VA、FL2VA 与 REF2VA 间共享音色一致性。
 
 ## 代表性音频对照样片

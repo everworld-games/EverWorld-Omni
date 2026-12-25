@@ -49,6 +49,8 @@ Drop any of the four JSON files from [`comfyui/workflows/`](../comfyui/workflows
 | [FL2VA](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_fl2va.json?download=true) | Separate first and last frames | FL2VA |
 | [REF2VA](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_ref2va.json?download=true) | Two images in the starter graph: subject and setting | Ref2VA |
 
+**Composed2VA (keyframes + references together):** Because the same single Omni file handles both `FL2VA` and `Ref2VA` conditioning in one 33B transformer, you can also chain ComfyUI's core `MiniMaxH3AddGuide` node onto the conditioning output of `MiniMaxH3ReferenceToVideo` to anchor a first frame, last frame or guide clip alongside multimodal references on the same checkpoint.
+
 ### Shared components
 
 Run this from ComfyUI only if you do **not** already have compatible H3 components:

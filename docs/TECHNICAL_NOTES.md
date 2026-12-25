@@ -64,6 +64,29 @@ result = pipe.generate(
     seed=42,
 )
 save_av_mp4(result.frames, result.audio, result.sampling_rate, Path.home() / "omni-outputs" / "cup.mp4")
+
+# COMPOSED2VA: lock the opening keyframe (<Picture 1>) while introducing a reference subject (<Picture 2>) and voice (<Audio 1>)
+from everworld_omni.prompt_director import ReferenceAsset
+
+composed = pipe.generate(
+    prompt=(
+        "subject_definitions:\n"
+        "<Picture 1> is the opening frame (0.00-second first frame) of the target video.\n"
+        "<Subject 1> is the speaker shown in <Picture 2>. <Audio 1> is the voice of <Subject 1>.\n\n"
+        "summary:\n[reference generation] Starting from <Picture 1>, <Subject 1> enters and speaks warmly.\n\n"
+        "retention_analysis:\n<Subject 1> fully_preserved — match appearance from <Picture 2> and voice from <Audio 1>.\n\n"
+        "detailed_description:\nStarting from <Picture 1>, <Subject 1> walks into frame and says clearly: "
+        "\"What a lovely afternoon in the park.\"\n\n"
+        "overall_soundscape:\nClear foreground speech over quiet outdoor park ambience.\n\n"
+        "non_diegetic_music:\nN/A"
+    ),
+    duration_s=5, height=448, width=768,
+    first_frame="park_opening.jpg",
+    references=[ReferenceAsset("image", "speaker.jpg"), ReferenceAsset("audio", "voice.wav")],
+    seed=42,
+    auto_direct=False,
+)
+save_av_mp4(composed.frames, composed.audio, composed.sampling_rate, Path.home() / "omni-outputs" / "composed.mp4")
 ```
 
 ## Model and conversion

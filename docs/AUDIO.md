@@ -76,7 +76,7 @@ Across all 11 VA20 metrics (including visual metrics in [REGRESSION.md](REGRESSI
   - **Diegetic vs non-diegetic separation:** environmental ambience and on-screen SFX live in `overall_soundscape`, while pure background score with no on-screen instrument belongs strictly in `non_diegetic_music`.
   - **Speaker anchoring & silent-listener rules:** verbatim quoted speech is extracted into ordered `{{LINEk}}` placeholders with Unicode-script language tags and frontal mouth visibility cues; whenever two or more subjects appear alongside dialogue, adjacent sentences specify that non-speaking listeners keep their mouths closed to prevent misattributed lip movement.
 - **Audio references & voice LoRA.**
-  - In REF2VA, pass `--ref audio:voice.wav` (mapped to `<Audio N>`) or `--ref av:clip.mp4` (mapped to both `<Video N>` and `<Audio N>`), alongside at least one image or video reference. The [ComfyUI REF2VA starter workflow](../comfyui/workflows/everworld_omni_ref2va.json) exposes `ref_audio` and `ref_video_audio` inputs directly.
+  - In REF2VA and COMPOSED2VA, pass `--ref audio:voice.wav` (mapped to `<Audio N>`) or `--ref av:clip.mp4` (mapped to both `<Video N>` and `<Audio N>`), alongside a keyframe (`--first-frame`), image reference, or video reference. The [ComfyUI REF2VA starter workflow](../comfyui/workflows/everworld_omni_ref2va.json) exposes `ref_audio` and `ref_video_audio` inputs directly.
   - Because one transformer covers all four modes, a single [Character & Voice Identity LoRA](../configs/lora_examples/character_identity.yaml) (`video_shift: 12.0`, `audio_shift: 3.0`) preserves vocal timbre across T2VA, I2VA, FL2VA and REF2VA.
 
 ## Listening comparisons

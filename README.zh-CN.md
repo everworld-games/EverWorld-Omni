@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>All-in-One 开源多模态视频生成基础模型</strong><br>
-  一个 33B 模型，统一四种生成模式，画面与声音同步生成。
+  一个 33B 模型，统一四种核心模式 + Composed2VA（首尾帧与多模态参考自由组合），画面与声音同步生成。
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 ## 摘要
 
-**EverWorld-Omni-1.0** 是 EverWorld 迈向开源实时交互世界模型的首个大规模生成模型。我们在 MiniMax-H3 基础上训练了一个 33B Transformer，统一支持文本、首帧、首尾帧和多模态参考四种输入，同步生成 24 fps 视频与 32 kHz 立体声。
+**EverWorld-Omni-1.0** 是 EverWorld 迈向开源实时交互世界模型的首个大规模生成模型。我们在 MiniMax-H3 基础上训练了一个 33B Transformer，统一支持文本、首帧、首尾帧、多模态参考，**以及在单次请求中同时组合首尾帧与多模态参考（`COMPOSED2VA`，含首帧 + 纯音频音色参考）**，同步生成 24 fps 视频与 32 kHz 立体声。
 
 在我们的 [MultiRef-Compass](#multiref) B1–B3 对照中，50 步 Base 位列 **4 款开放模型第 1、8 款开闭源模型综合第 3**。在 300 组同题对照中，Base 有 **9/13 项**指标均分高于 MiniMax-H3 Ref2VA。
 
@@ -46,6 +46,7 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 ## 最新动态
 
+- **2026-12-25** · SDK、CLI 与本地 Gradio Studio 全面解锁 **Composed2VA**：同一请求可直接组合 `first_frame` / `last_frame` 首尾帧与图像、视频、音频参考（含首帧 + 纯音频音色克隆），零重训直接运行在统一的 33B Base 与 Turbo 权重上。
 - **2026-12-25** · 发布 [同步音频评测与进展报告](docs/AUDIO.zh-CN.md)，汇总 MultiRef-Compass 6 项音频指标（Base 与 Turbo）、VA20 首帧音频评测、音频提示词架构与演进路线。
 - **2026-12-25** · 发布 [OmniVBench 768P 评测报告](docs/OMNIVBENCH.zh-CN.md)，覆盖 813 个用例、7 类任务和 18 个子任务。
 - **2026-12-25** · [Turbo R5](docs/MULTIREF_TURBO.md) 完成 300 组同题复测，6 步与 50 步的九项均分相差 0.0008 分。
@@ -64,7 +65,7 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 ## 模型亮点
 
-- **四种输入，共用一个模型。** 从文本构思镜头，用首帧延续画面，用首尾帧控制转场，或组合图像、视频和音频参考。[查看架构对照](#h3-comparison)
+- **四种核心模式 + Composed2VA，共用一个 33B 模型。** 从文本构思镜头、首帧延续画面、首尾帧控制转场、组合图像/视频/音频参考，**还可在同一次生成中同时输入首尾帧与多模态参考**（如首帧锁定开场场景 + 参考图引入新角色/道具、参考视频迁移运动，或首帧人像 + 纯音频克隆音色）。[查看架构对照](#h3-comparison)
 - **32 kHz 立体声同步生成。** 角色对白、动作音效和环境声与画面一起生成；Base 在声源正确性（`SC` **4.9798**）与语音内容准确性（`SCA` **4.8861**）列总榜第 1，6 步 Turbo 在音频技术质量（`ATQ` **7.4923**）与口型同步（`SLS` **4.2895**）上同时显著领先 Base 与 H3。[音频报告](docs/AUDIO.zh-CN.md) · [查看对照样片](#showcase)
 - **6 步生成。** 在 300 组双卡 Ref2VA 测试中，复用预计算输入时，Turbo 的平均生成速度为 Base 的 **7.24 倍**。[实测条件与结果](docs/VRAM_BENCHMARK.md)
 
@@ -77,9 +78,9 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 | 模型 | 参数 | 输入 → 输出 | 状态 |
 |:---|:---|:---|:---|
-| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>可直接下载</sub> |
-| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步 · R5 step 60 EMA</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同上四种模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>[300 组评测](docs/MULTIREF_TURBO.md)</sub> |
-| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | 同一文件覆盖 FL2VA 与 Ref2VA<br>→ 附 4 套入门工作流 JSON | **权重已公开**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考 / **Composed2VA**<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>可直接下载</sub> |
+| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步 · R5 step 60 EMA</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 四种模式 + **Composed2VA**<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>[300 组评测](docs/MULTIREF_TURBO.md)</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | 同一文件覆盖 FL2VA、Ref2VA 与 **Composed2VA**<br>→ 附 4 套入门工作流 JSON | **权重已公开**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前改写可用任意兼容 VLM 替代</sub> |
 
 命令行首次运行可直接跳到[快速开始](#quickstart)，自动下载所选模型。以下是可选的离线预下载：安装 SDK 后在仓库根目录执行，只下载 Turbo，不含展示视频。离线运行还需[共享编码器和 VAE](docs/WEIGHTS.md#offline)，并传入 `--variant turbo --model-id "$OMNI_TURBO"`。遇到 HTTP 429 时，按提示等待后在同一目录重试；也可用 `hf auth login` 登录。
@@ -98,19 +99,19 @@ python scripts/verify_weights.py "$OMNI_TURBO"
 
 <a id="h3-comparison"></a>
 
-## 通用模型也能超越专用模型
+## 通用模型不仅超越专用模型，更直接解锁 Composed2VA
 
-**同一个 33B 生成主干覆盖四种模式。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用 FL2VA 处理文字、首帧和首尾帧，另用 Ref2VA 处理多模态参考。Omni 把四种任务统一在一个模型中，在多模态参考生成上取得了比专用 Ref2VA 更高的综合排名。
+**同一个 33B 生成主干统一四类任务，并零样本支持首尾帧 + 多模态参考共存。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 将文字/首尾帧（`FL2VA`）与多模态参考（`Ref2VA`）拆成两套独立的 33B 权重，物理上无法在同一次推理中混输首尾帧与参考素材。Omni 将全部条件统一到同一套 33B Transformer 与单流 3D RoPE 序列空间中：不仅在多模态参考榜单上反超原版专用 Ref2VA，还**无需重训即可在单次请求中同时输入首尾帧与图像/视频/音频参考（`COMPOSED2VA`）**——包括首帧人像 + 纯音频参考实现音色克隆（在 768P 零样本对照实测中，Base 与 Turbo 的首尾帧 PSNR 与纯 I2VA/FL2VA 误差在 ±0.2 dB 以内，新主体 ArcFace 人脸相似度最高达 0.88 且双人同框零串脸，首帧 + 纯音频参考的 CAM++ 声纹相似度由无参考对照的 0.27 提升至 0.73，语音转写 0% WER）。
 
 <img src="https://github.com/user-attachments/assets/94010f38-7718-40a7-ba99-bcd4358436f1" alt="架构对照：EverWorld-Omni-1.0 用同一个 33B Transformer 覆盖文本、首帧、首尾帧与多模态参考；MiniMax-H3 前三种用 FL2VA，多模态参考用 Ref2VA" width="900">
 
-| 模型 | 生成主干 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 额外 LoRA |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | 无需 |
-| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 无需 |
-| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 2 份专用 |
-| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 1 份共用 |
-| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | 无需 |
+| 模型 | 生成主干 | 文本 | 首帧 | 首尾帧 | 多模态参考 | 首尾帧 + 参考 (`COMPOSED2VA`) | 额外 LoRA |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **EverWorld-Omni-1.0** | **1** | Omni | Omni | Omni | Omni | **Omni（零样本直出）** | 无需 |
+| [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | — | 无需 |
+| [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | — | 2 份专用 |
+| [HyperFlow for MiniMax-H3](https://github.com/Video-Rebirth/hyperflow) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | — | 1 份共用 |
+| [HyperFlow H3 Flash (INT8)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash) | 2 | FL2VA | FL2VA | FL2VA | Ref2VA | — | 无需 |
 
 *生成主干数按覆盖四种模式所需的不同 Transformer 权重统计。LoRA 单独列出，文本编码器和 VAE 不计入主干数。*
 
@@ -275,7 +276,7 @@ everworld-omni --variant turbo --cpu-offload \
   --duration 5 --width 768 --height 448 --seed 42 --out "$HOME/omni-outputs/rain_turbo.mp4"
 ```
 
-首次建议用 6 步 Turbo。改成 `--variant base` 会切换到另一套 50 步权重。可按[离线说明](docs/WEIGHTS.md#offline)复用预下载组件。每次只用一种输入组合。SDK 接收 5–15 秒的目标时长，按模型帧数规则对齐，5 秒对应 124 帧，10 秒对应 243 帧。
+首次建议用 6 步 Turbo。改成 `--variant base` 会切换到另一套 50 步权重。可按[离线说明](docs/WEIGHTS.md#offline)复用预下载组件。首尾帧与多模态参考**不再互斥**，可在同一请求中自由组合为 `COMPOSED2VA`。SDK 接收 5–15 秒的目标时长，按模型帧数规则对齐，5 秒对应 124 帧，10 秒对应 243 帧。
 
 | 模式 | 输入 | 在示例命令中添加 |
 |---|---|---|
@@ -283,8 +284,10 @@ everworld-omni --variant turbo --cpu-offload \
 | I2VA | 首帧 | `--first-frame start.png` |
 | FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
 | REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
+| **COMPOSED2VA** | **首尾帧 + 多模态参考** | `--first-frame scene.png --ref image:cast.png --ref audio:voice.wav` |
+| **COMPOSED2VA（音色）** | **首帧 + 纯音频参考** | `--first-frame portrait.png --ref audio:voice.wav` |
 
-准备参考生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写脚本。启动本地界面可使用下方命令。
+准备参考或组合生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写脚本（`COMPOSED2VA` 中首尾帧占用 `<Picture 1>` / `<Picture 2>`，参考图顺延编号；高密度多参考 + 首尾帧组合建议优先使用 50 步 Base）。启动本地界面可使用下方命令。
 
 ```bash
 python -m pip install -e ".[ui]"
@@ -305,9 +308,9 @@ python app.py --variant turbo --cpu-offload --output-dir "$HOME/omni-outputs"
 | `--variant` | `base` | 模型版本：`base`（50 步）或 `turbo`（6 步） |
 | `--duration` | `10.0` | 目标时长（秒），5 到 15 |
 | `--height` · `--width` | 模型默认 | 输出尺寸（像素） |
-| `--first-frame` | — | 首帧图片，用于 I2VA 与 FL2VA |
-| `--last-frame` | — | 尾帧图片，用于 FL2VA |
-| `--ref` | — | 参考素材，可重复，按提示词中的顺序传入；加前缀 `image:` `video:` `av:` 或 `audio:`，否则按扩展名判断 |
+| `--first-frame` | — | 首帧图片（用于 I2VA、FL2VA，或与 `--ref` 组合成 COMPOSED2VA） |
+| `--last-frame` | — | 尾帧图片（用于 FL2VA，或与 `--ref` 组合成 COMPOSED2VA） |
+| `--ref` | — | 参考素材，可重复，按提示词中的顺序传入，支持与 `--first-frame`/`--last-frame` 组合；加前缀 `image:` `video:` `av:` 或 `audio:`，否则按扩展名判断 |
 | `--steps` | `50` / `6` | 采样步数（`base` 默认 50，`turbo` 默认 6） |
 | `--seed` | `42` | 随机种子 |
 | `--cpu-offload` | 关闭 | 整个组件按需移入显存，仍需容纳完整的 33B 主干 |

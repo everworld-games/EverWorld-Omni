@@ -39,5 +39,8 @@ No. If you already have the shared components from `Comfy-Org/MiniMax-H3` (`text
 ### Why does one Omni file work in both FL2VA and Ref2VA slots?
 Omni is trained jointly across T2VA, I2VA, FL2VA and REF2VA with one 33B transformer and exports the exact 535-key `minimax_h3` schema recognized by ComfyUI's `UNETLoader` for both `MiniMaxH3ImageToVideo` and `MiniMaxH3ReferenceToVideo` nodes.
 
+### Can I combine keyframes (first/last frame) with multimodal references in one request?
+Yes. Because EverWorld-Omni-1.0 unifies keyframes and references inside a single 33B transformer and one packed 3D RoPE sequence, **keyframes and references are not mutually exclusive**. In the SDK, CLI and Gradio Studio, passing `first_frame` (and optionally `last_frame`) together with `references` automatically runs `COMPOSED2VA` — including `first_frame` paired with a standalone `audio` voice reference. In ComfyUI, you can chain the core `MiniMaxH3AddGuide` node after `MiniMaxH3ReferenceToVideo` on the same single Omni checkpoint. Both 50-step Base and 6-step Turbo support zero-shot `COMPOSED2VA`; for dense multi-reference + paired-keyframe combinations, 50-step Base is recommended.
+
 ### How do I avoid downloading hundreds of gigabytes?
 For ComfyUI, download **one** file, not the repository. For the SDK, follow the [filtered download commands](WEIGHTS.md#offline) and reuse H3 components. Never fetch both original H3 transformers for Omni. For HTTP 429, wait for the server's retry interval and repeat the same command; `hf auth login` is optional. The mirror upload utility is not a download link.
