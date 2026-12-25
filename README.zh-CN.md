@@ -1,14 +1,13 @@
 <h2 align="center"><img src="https://github.com/user-attachments/assets/1eb05efa-4805-4b86-a899-7e7af19b984d" width="40" height="40" align="absmiddle" alt="EverWorld Omni">&nbsp;&nbsp;EverWorld-Omni-1.0</h2>
 
-<p align="center">
-  <strong>All-in-One 开源多模态视频生成基础模型</strong><br>
-  一个 33B 模型，统一四种核心模式 + Composed2VA（首尾帧与多模态参考自由组合），画面与声音同步生成。
-</p>
+**Compose2VA · 用关键帧定场，用参考图选角。** 首帧或首尾帧可以和图片、视频、音频参考一起输入。一个 33B 模型，一次生成 24 fps 视频和 32 kHz 立体声。
 
 <p align="center">
+  <a href="#compose2va">试拍双人镜头</a> ·
+  <a href="#quickstart">安装 SDK</a> ·
+  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Base</a> · <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo">Turbo</a> ·
+  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI#try-compose2va">ComfyUI</a> ·
   <a href="https://everworld.games/zh/omni/">项目主页</a> ·
-  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0" title="Hugging Face">模型权重</a> ·
-  <a href="#quickstart">快速开始</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -20,11 +19,38 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
   <a href="docs/FILM.md">字幕与署名</a>
 </p>
 
+<a id="compose2va"></a>
+
+## 用 Compose2VA 试拍双人镜头
+
+**两张人像，一个镜头。** 用她的特写作首帧，另一张照片指定出场人物。镜头拉远，他从左侧走进画面。
+
+[首帧](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass/resolve/fd20c0ce439399d8dd0e2fbd6fff9ab0cdda9b7d/images/board2/MultiOmni-board2-002/image_1.jpg) · [人物参考图](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass/resolve/fd20c0ce439399d8dd0e2fbd6fff9ab0cdda9b7d/images/board1/MultiOmni-board1-001/image_1.png) · [完整提示词](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/portraits.txt) · [Turbo 6 步生成画面](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/portraits.webp)
+
+输入图取自 [MultiRef-Compass](https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass)（2-002、1-001，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），生成前按画幅调整。
+
+安装[最新版 SDK](#quickstart) 后，在空目录里运行以下命令。首帧是 `<Picture 1>`，新角色来自 `<Picture 2>`。同时传入 `--first-frame` 和 `--ref`，SDK 会自动选择 `COMPOSED2VA`。
+
+```bash
+images=https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass/resolve/fd20c0ce439399d8dd0e2fbd6fff9ab0cdda9b7d/images
+curl -fL "$images/board2/MultiOmni-board2-002/image_1.jpg" -o opening.jpg
+curl -fL "$images/board1/MultiOmni-board1-001/image_1.png" -o guest.png
+curl -fL "https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/portraits.txt" -o portraits.txt
+everworld-omni --variant turbo --cpu-offload \
+  --first-frame opening.jpg --ref image:guest.png \
+  --prompt "$(cat portraits.txt)" --seed 42 --duration 5 \
+  --width 1344 --height 768 --out portraits.mp4
+```
+
+上面沿用双人示例的输入和种子，实际画面会随运行环境变化。再加 `--last-frame end.png` 时，尾帧占用 `<Picture 2>`，请把角色图改为 `<Picture 3>`。也可以只给首帧和有权使用的人声参考：`--first-frame portrait.png --ref audio:voice.wav`。
+
+**ComfyUI**　在 [Ref2VA 工作流](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_ref2va.json?download=true) 里，把角色图交给 `MiniMaxH3ReferenceToVideo`，再将它的条件输出接到 `MiniMaxH3AddGuide`，用后者指定首帧或尾帧。沿用同一份权重，无需另找第五个模板。[ComfyUI 指南](docs/COMFYUI.md)
+
 <a id="abstract"></a>
 
 ## 摘要
 
-**EverWorld-Omni-1.0** 是 EverWorld 迈向开源实时交互世界模型的首个大规模生成模型。我们在 MiniMax-H3 基础上训练了一个 33B Transformer，统一支持文本、首帧、首尾帧、多模态参考，**以及在单次请求中同时组合首尾帧与多模态参考（`COMPOSED2VA`，含首帧 + 纯音频音色参考）**，同步生成 24 fps 视频与 32 kHz 立体声。
+**EverWorld-Omni-1.0** 是 EverWorld 迈向开源实时交互世界模型的首个大规模生成模型。我们在 MiniMax-H3 基础上训练了一个 33B Transformer，不仅支持文本、首帧、首尾帧和多模态参考，还能用 **Compose2VA**（SDK 模式名 `COMPOSED2VA`）在单次请求中将关键帧和独立参考一起输入（含首帧 + 纯音频音色参考），同步生成 24 fps 视频与 32 kHz 立体声。下列榜单评测的是多参考生成，不是组合生成。
 
 在我们的 [MultiRef-Compass](#multiref) B1–B3 对照中，50 步 Base 位列 **4 款开放模型第 1、8 款开闭源模型综合第 3**。在 300 组同题对照中，Base 有 **9/13 项**指标均分高于 MiniMax-H3 Ref2VA。
 
@@ -35,7 +61,7 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 <details>
 <summary><b>目录</b></summary>
 
-- [摘要](#abstract) · [最新动态](#news) · [模型亮点](#highlights)
+- [Compose2VA](#compose2va) · [摘要](#abstract) · [最新动态](#news) · [模型亮点](#highlights)
 - [模型与权重](#weights) · [模型架构](#h3-comparison) · [MultiRef-Compass](#multiref) · [OmniVBench](#omnivbench) · [同步音频](#audio)
 - [快速开始](#quickstart) · [ComfyUI](docs/COMFYUI.md) · [显存与速度](docs/VRAM_BENCHMARK.md) · [样片](#showcase)
 - [技术路线](#roadmap) · [开源计划](#plan) · [社区](#community) · [致谢](#acknowledgements) · [Star 趋势](#star-history) · [地区与许可](#scope-and-license)
@@ -46,15 +72,15 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 ## 最新动态
 
-- **2026-12-25** · SDK、CLI 与本地 Gradio Studio 全面解锁 **Composed2VA**：同一请求可直接组合 `first_frame` / `last_frame` 首尾帧与图像、视频、音频参考（含首帧 + 纯音频音色克隆），零重训直接运行在统一的 33B Base 与 Turbo 权重上。
+- **2026-12-25** · [Compose2VA](#compose2va) 在 SDK、CLI 与本地 Gradio Studio 中全面上线：同一请求可直接组合 `first_frame` / `last_frame` 首尾帧与图像、视频、音频参考（含首帧 + 纯音频音色参考），直接运行在统一的 33B Base 与 Turbo 权重上。欢迎用两张人像的原图和提示词试拍双人镜头。
 - **2026-12-25** · 发布 [同步音频评测与进展报告](docs/AUDIO.zh-CN.md)，汇总 MultiRef-Compass 6 项音频指标（Base 与 Turbo）、VA20 首帧音频评测、音频提示词架构与演进路线。
 - **2026-12-25** · 发布 [OmniVBench 768P 评测报告](docs/OMNIVBENCH.zh-CN.md)，覆盖 813 个用例、7 类任务和 18 个子任务。
 - **2026-12-25** · [Turbo R5](docs/MULTIREF_TURBO.md) 完成 300 组同题复测，6 步与 50 步的九项均分相差 0.0008 分。
-- **2026-12-24** · 发布 [6 步 Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)、[ComfyUI 单文件与四种工作流](docs/COMFYUI.md)、[显存实测](docs/VRAM_BENCHMARK.md)和 [LoRA 训练指南](docs/LORA_TRAINING.md)。
 
 <details>
 <summary>更早的动态</summary>
 
+- **2026-12-24** · 发布 [6 步 Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)、[ComfyUI 单文件与四种工作流](docs/COMFYUI.md)、[显存实测](docs/VRAM_BENCHMARK.md)和 [LoRA 训练指南](docs/LORA_TRAINING.md)。
 - **2026-12-23** · 发布推理 SDK 与 [50 步 Base 权重](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)。
 - **2026-12-21** · [EverWorld-Omni 项目主页](https://everworld.games/zh/omni/)上线。
 - **2026-12-09** · EverWorld 1.0（1.5B）发布，在 [WBench Navi](https://everworld.games/zh/#wbench) 六款不超过 2B 的模型中综合与交互双第一。
@@ -65,7 +91,8 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 ## 模型亮点
 
-- **四种核心模式 + Composed2VA，共用一个 33B 模型。** 从文本构思镜头、首帧延续画面、首尾帧控制转场、组合图像/视频/音频参考，**还可在同一次生成中同时输入首尾帧与多模态参考**（如首帧锁定开场场景 + 参考图引入新角色/道具、参考视频迁移运动，或首帧人像 + 纯音频克隆音色）。[查看架构对照](#h3-comparison)
+- **[Compose2VA](#compose2va) 把关键帧与参考放进同一镜头。** 首帧或首尾帧决定构图，图像、视频或纯音频参考分别引导角色、动作或声音。
+- **四种基础模式，共用一个模型。** 从文本构思镜头，用首帧延续画面，用首尾帧控制转场，或组合图像、视频和音频参考。[查看架构对照](#h3-comparison)
 - **32 kHz 立体声同步生成。** 角色对白、动作音效和环境声与画面一起生成；Base 在声源正确性（`SC` **4.9798**）与语音内容准确性（`SCA` **4.8861**）列总榜第 1，6 步 Turbo 在音频技术质量（`ATQ` **7.4923**）与口型同步（`SLS` **4.2895**）上同时显著领先 Base 与 H3。[音频报告](docs/AUDIO.zh-CN.md) · [查看对照样片](#showcase)
 - **6 步生成。** 在 300 组双卡 Ref2VA 测试中，复用预计算输入时，Turbo 的平均生成速度为 Base 的 **7.24 倍**。[实测条件与结果](docs/VRAM_BENCHMARK.md)
 
@@ -78,9 +105,9 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 | 模型 | 参数 | 输入 → 输出 | 状态 |
 |:---|:---|:---|:---|
-| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 文本 / 首帧 / 首尾帧 / 多模态参考 / **Composed2VA**<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>可直接下载</sub> |
-| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步 · R5 step 60 EMA</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 四种模式 + **Composed2VA**<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>[300 组评测](docs/MULTIREF_TURBO.md)</sub> |
-| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | 同一文件覆盖 FL2VA、Ref2VA 与 **Composed2VA**<br>→ 附 4 套入门工作流 JSON | **权重已公开**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | Compose2VA + 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>可直接下载</sub> |
+| **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步 · R5 step 60 EMA</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同样支持 Compose2VA 与四种基础模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>[300 组评测](docs/MULTIREF_TURBO.md)</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | 同一文件覆盖 FL2VA、Ref2VA 与 Compose2VA<br>→ 附 4 套入门工作流 JSON | **权重已公开**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前改写可用任意兼容 VLM 替代</sub> |
 
 命令行首次运行可直接跳到[快速开始](#quickstart)，自动下载所选模型。以下是可选的离线预下载：安装 SDK 后在仓库根目录执行，只下载 Turbo，不含展示视频。离线运行还需[共享编码器和 VAE](docs/WEIGHTS.md#offline)，并传入 `--variant turbo --model-id "$OMNI_TURBO"`。遇到 HTTP 429 时，按提示等待后在同一目录重试；也可用 `hf auth login` 登录。
@@ -99,9 +126,9 @@ python scripts/verify_weights.py "$OMNI_TURBO"
 
 <a id="h3-comparison"></a>
 
-## 通用模型不仅超越专用模型，更直接解锁 Composed2VA
+## 为什么能在一次生成中组合关键帧和参考？
 
-**同一个 33B 生成主干统一四类任务，并零样本支持首尾帧 + 多模态参考共存。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 将文字/首尾帧（`FL2VA`）与多模态参考（`Ref2VA`）拆成两套独立的 33B 权重，物理上无法在同一次推理中混输首尾帧与参考素材。Omni 将全部条件统一到同一套 33B Transformer 与单流 3D RoPE 序列空间中：不仅在多模态参考榜单上反超原版专用 Ref2VA，还**无需重训即可在单次请求中同时输入首尾帧与图像/视频/音频参考（`COMPOSED2VA`）**——包括首帧人像 + 纯音频参考实现音色克隆（在 768P 零样本对照实测中，Base 与 Turbo 的首尾帧 PSNR 与纯 I2VA/FL2VA 误差在 ±0.2 dB 以内，新主体 ArcFace 人脸相似度最高达 0.88 且双人同框零串脸，首帧 + 纯音频参考的 CAM++ 声纹相似度由无参考对照的 0.27 提升至 0.73，语音转写 0% WER）。
+**同一个 33B 生成主干统一四类任务，并零样本支持 Compose2VA（首尾帧 + 多模态参考共存）。** 原版 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 将文字/首尾帧（`FL2VA`）与多模态参考（`Ref2VA`）拆成两套独立的 33B 权重，物理上无法在同一次推理中混输首尾帧与参考素材。Omni 将全部条件统一到同一套 33B Transformer 与单流 3D RoPE 序列空间中：不仅在多模态参考榜单上反超原版专用 Ref2VA，还**无需重训即可在单次请求中同时输入首尾帧与图像/视频/音频参考（`COMPOSED2VA`）**——包括首帧人像 + 纯音频参考实现音色克隆（在 768P 零样本对照实测中，Base 与 Turbo 的首尾帧 PSNR 与纯 I2VA/FL2VA 误差在 ±0.2 dB 以内，新主体 ArcFace 人脸相似度最高达 0.88 且双人同框零串脸，首帧 + 纯音频参考的 CAM++ 声纹相似度由无参考对照的 0.27 提升至 0.73，语音转写 0% WER）。
 
 <img src="https://github.com/user-attachments/assets/94010f38-7718-40a7-ba99-bcd4358436f1" alt="架构对照：EverWorld-Omni-1.0 用同一个 33B Transformer 覆盖文本、首帧、首尾帧与多模态参考；MiniMax-H3 前三种用 FL2VA，多模态参考用 Ref2VA" width="900">
 
@@ -188,7 +215,7 @@ Seedance 2.0 在这三款模型中画质和实体保真最高。Omni 在 5 项�
 
 [查看 13 项分数与配对置信区间](docs/MULTIREF.md) · [下载 Base CSV](pages/data/multiref.csv)
 
-### 6 步 Turbo · 单条生成速度为 Base 的 7.24 倍
+### Ref2VA 实测 · 6 步 Turbo 单条生成速度为 Base 的 7.24 倍
 
 在 MultiRef-Compass B1–B3 的 **300 组 Ref2VA** 对比中，**R5 step 60 EMA** 用 6 步取得 **4.5406/5** 的九项评审均分，距 50 步 Base 的 **4.5414/5** 仅 **0.0008** 分。MiniMax-H3 Ref 的均分为 4.4941/5。
 
@@ -280,12 +307,12 @@ everworld-omni --variant turbo --cpu-offload \
 
 | 模式 | 输入 | 在示例命令中添加 |
 |---|---|---|
+| **COMPOSED2VA** | **首尾帧 + 多模态参考** | `--first-frame opening.jpg --ref image:guest.png` |
+| **COMPOSED2VA（音色）** | **首帧 + 纯音频参考** | `--first-frame portrait.png --ref audio:voice.wav` |
 | T2VA | 文本 | 无需额外参数 |
 | I2VA | 首帧 | `--first-frame start.png` |
 | FL2VA | 首尾帧 | `--first-frame start.png --last-frame end.png` |
 | REF2VA | 多模态参考 | `--ref image:cast.png --ref audio:voice.wav` |
-| **COMPOSED2VA** | **首尾帧 + 多模态参考** | `--first-frame scene.png --ref image:cast.png --ref audio:voice.wav` |
-| **COMPOSED2VA（音色）** | **首帧 + 纯音频参考** | `--first-frame portrait.png --ref audio:voice.wav` |
 
 准备参考或组合生成时，请按 [提示词格式](docs/TECHNICAL_NOTES.md) 编写脚本（`COMPOSED2VA` 中首尾帧占用 `<Picture 1>` / `<Picture 2>`，参考图顺延编号；高密度多参考 + 首尾帧组合建议优先使用 50 步 Base）。启动本地界面可使用下方命令。
 
@@ -570,7 +597,7 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 ## 开源计划
 
 - EverWorld-Omni-1.0（50 步 Base）
-  - [x] 推理 SDK 与 `everworld-omni` 命令行
+  - [x] 推理 SDK 与 `everworld-omni` 命令行（含 Compose2VA）
   - [x] Hugging Face 上的 Diffusers 权重
   - [x] 本地 Gradio 界面
   - [x] 权重校验、原生转 Diffusers 与 ComfyUI 单文件转换脚本
