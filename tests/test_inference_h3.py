@@ -169,6 +169,32 @@ def test_real_h3_inference(tiny_packages, tmp_path, variant, steps):
     generate("COMPOSED2VA", first_frame=image, references=[ReferenceAsset("audio", str(sound))])
     assert calls[0] == (video_rows + 1, audio_rows + 40)
 
+    # Arbitrary interior mid-frame anchors (single & multi-anchor) with endpoints + references.
+    generate(
+        "COMPOSED2VA",
+        first_frame=image,
+        last_frame=image,
+        mid_frames=[(31, str(image)), (93, str(image))],
+        references=[ReferenceAsset("image", str(image)), ReferenceAsset("audio", str(sound))],
+    )
+    assert calls[0] == (video_rows + 5, audio_rows + 40)  # 1 ref + 2 endpoints + 2 mid-frames + 0.5s audio
+    mpos = last_layout["position_ids"]
+    mv = last_layout["video_indices"]
+    m_origin = float(mpos[mv[1], 0])  # first keyframe sits at target_origin
+    assert float(mpos[mv[0], 0]) == pytest.approx(float(last_layout["text_indices"].numel()))
+    assert float(mpos[mv[3], 0]) == pytest.approx(m_origin + 31.0 * (5.0 / 3.0))
+    assert float(mpos[mv[4], 0]) == pytest.approx(m_origin + 93.0 * (5.0 / 3.0))
+    assert float(mpos[mv[5], 0]) == pytest.approx(m_origin)  # target video origin unaffected by mid-frames
+
+    # Mid-frame anchor with keyframe-only interpolation (no references -> FL2VA mode routed via unified RoPE).
+    generate("FL2VA", first_frame=image, last_frame=image, mid_frames=[(62, str(image))])
+    assert calls[0] == (video_rows + 3, audio_rows)
+
+    # Invalid mid-frame indices are rejected before model forward.
+    for bad in ([(-1, str(image))], [(0, str(image))], [(123, str(image))], [(124, str(image))], [(31, str(image)), (31, str(image))], [(True, str(image))]):
+        with pytest.raises(ValueError):
+            sdk.generate("Rain", duration_s=5, height=32, width=32, first_frame=image, mid_frames=bad)
+
     if variant == "turbo":
         repeat = generate(
             "COMPOSED2VA",
@@ -179,10 +205,12 @@ def test_real_h3_inference(tiny_packages, tmp_path, variant, steps):
         np.testing.assert_array_equal(composed.audio, repeat.audio)
         assert composed.frames == repeat.frames
     if shutil.which("ffmpeg"):
-        from diffusers.modular_pipelines.minimax_h3 import MiniMaxH3VideoReference
         mp4 = save_av_mp4(text.frames, text.audio, text.sampling_rate, tmp_path/f"{variant}.mp4")
-        decoded = MiniMaxH3VideoReference.from_file(mp4)
-        assert len(decoded.frames) == len(text.frames) and decoded.has_audio
+        assert mp4.is_file() and mp4.stat().st_size > 0
+        if d.utils.is_av_available():
+            from diffusers.modular_pipelines.minimax_h3 import MiniMaxH3VideoReference
+            decoded = MiniMaxH3VideoReference.from_file(mp4)
+            assert len(decoded.frames) == len(text.frames) and decoded.has_audio
     sdk.unload()
     assert sdk._pipe is None
 
@@ -209,7 +237,7 @@ def test_h3_duration_limits():
             EverWorldOmniPipeline(device="cpu").generate("Rain", duration_s=duration)
 
 
-@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="FFmpeg is not installed")
+@pytest.mark.skipif(not shutil.which("ffmpeg") or not d.utils.is_av_available(), reason="FFmpeg + PyAV required")
 def test_ffmpeg_reference_roundtrip(tmp_path):
     from diffusers.modular_pipelines.minimax_h3 import MiniMaxH3VideoReference
 

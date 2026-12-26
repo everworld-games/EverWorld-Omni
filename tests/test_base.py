@@ -180,3 +180,39 @@ def test_cli_uses_base_without_director(monkeypatch, tmp_path):
     monkeypatch.setattr(cli, "save_av_mp4", lambda *args: None)
     monkeypatch.setattr("sys.argv", ["everworld-omni", "--prompt", "Rain", "--out", str(tmp_path / "a.mp4")])
     cli.main()
+
+
+def test_cli_parse_mid_frames():
+    assert cli.parse_mid_frames(None) == []
+    assert cli.parse_mid_frames(["31:a.png", "93:/tmp/b.jpg"]) == [(31, "a.png"), (93, "/tmp/b.jpg")]
+    for bad in (["31"], ["abc:a.png"], ["31:"]):
+        with pytest.raises(ValueError):
+            cli.parse_mid_frames(bad)
+
+
+def test_clean_solid_cutout_image_neutralizes_cutouts_and_preserves_scenes():
+    from everworld_omni.pipeline import clean_solid_cutout_image
+
+    # 1) Pure-black cutout with small centered subject -> cropped + neutral mid-grey backdrop
+    black = np.zeros((256, 256, 3), dtype=np.uint8)
+    black[100:156, 100:156] = (180, 160, 140)
+    cleaned_b = clean_solid_cutout_image(Image.fromarray(black))
+    cb = np.asarray(cleaned_b)
+    assert cleaned_b.size[0] < 120 and cleaned_b.size[1] < 120
+    assert abs(float(cb[0, 0].mean()) - 128.0) < 3.0
+    assert float(cb[cb.shape[0] // 2, cb.shape[1] // 2, 0]) > 170.0
+
+    # 2) Pure-white cutout -> cropped + neutral mid-grey backdrop
+    white = np.full((256, 256, 3), 255, dtype=np.uint8)
+    white[96:160, 96:160] = (60, 90, 120)
+    cleaned_w = clean_solid_cutout_image(Image.fromarray(white))
+    cw = np.asarray(cleaned_w)
+    assert cleaned_w.size[0] < 130 and abs(float(cw[0, 0].mean()) - 128.0) < 3.0
+
+    # 3) Natural textured scene -> bit-for-bit untouched
+    rng = np.random.default_rng(7)
+    scene = rng.integers(40, 200, size=(128, 160, 3), dtype=np.uint8)
+    cleaned_s = clean_solid_cutout_image(Image.fromarray(scene))
+    assert cleaned_s.size == (160, 128)
+    assert np.array_equal(np.asarray(cleaned_s), scene)
+

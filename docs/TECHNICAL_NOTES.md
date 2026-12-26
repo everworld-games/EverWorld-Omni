@@ -12,7 +12,13 @@ For an installation covering all four modes, transformer tensors occupy 61.73 Gi
 
 Both variants accept a finished prompt. Keep dialogue in its original language. Describe a sound next to the action that produces it. Give music its own section so the model can distinguish the score from events in the scene.
 
-For a small first render, request `--duration 5 --width 768 --height 448`. Specify both dimensions as positive multiples of 32, or omit both. The SDK accepts targets of 5–15 s at 24 fps. It aligns them to the model’s frame grid: 5, 10 and 15 seconds give 124, 243 and 345 frames respectively. For standalone audio guidance, supply a keyframe, an image reference or a video reference. You may also combine keyframes (`first_frame` / `last_frame`) with multimodal `references` in one request (`COMPOSED2VA`): keyframes occupy `<Picture 1>` (and `<Picture 2>` when `last_frame` is set), and image references continue numbering after them. Composed conditioning works zero-shot on the unified 33B backbone; for dense combinations (e.g. paired keyframes plus multiple visual and audio references), 50-step Base is more stable than 6-step Turbo.
+For a small first render, request `--duration 5 --width 768 --height 448`. Specify both dimensions as positive multiples of 32, or omit both. The SDK accepts targets of 5–15 s at 24 fps. It aligns them to the model’s frame grid: 5, 10 and 15 seconds give 124, 243 and 345 frames respectively. For standalone audio guidance, supply a keyframe, an image reference or a video reference. You may also combine keyframes (`first_frame` / `last_frame`, plus optional interior `mid_frames=[(frame_index, path), ...]` or `--mid-frame FRAME_INDEX:PATH`) with multimodal `references` in one request (`COMPOSED2VA`): endpoint keyframes occupy `<Picture 1>` (and `<Picture 2>` when `last_frame` is set), image references continue numbering after them, and interior `mid_frames` anchor directly onto the target 3D RoPE timeline at `target_origin + frame_index * (5/3)` without altering `<Picture>` numbering or reference clock. Composed and mid-frame conditioning work zero-shot on the unified 33B backbone; for dense combinations (e.g. paired keyframes plus multiple visual and audio references), 50-step Base is more stable than 6-step Turbo.
+
+Best practices for `COMPOSED2VA` and multimodal speech:
+
+- **Explicit `<d>[Language] ...</d>` speech tags**: wrap every spoken line as `<Subject i> (S1) says, <d>[English] ...</d>` inside `[Shot 1]` (or let `PromptDirector` expand it automatically). Plain quotation marks without `<d>` can cause the audio stream to read earlier prompt text aloud when combined with long visual references.
+- **Audio before long Video references**: when combining a voice reference with a motion/video reference (`AudioRef` + `VideoRef`), place the `AudioRef` before the `VideoRef` in `references` (and keep full target-length audio rather than truncating below 3 s) to preserve higher speaker timbre similarity (`CAM++`).
+- **Solid-backdrop cutout neutralization**: pure-black or pure-white studio cutout image references are automatically detected, tightly cropped around the subject, and neutralized onto studio mid-grey (`clean_solid_cutout_refs=True`, disable with `--no-clean-cutout-refs`) to prevent mid-shot blackout card pasting while leaving real-scene photos untouched.
 
 For T2VA, I2VA and FL2VA, a structured prompt has three sections in order.
 
@@ -75,8 +81,8 @@ composed = pipe.generate(
         "<Subject 1> is the speaker shown in <Picture 2>. <Audio 1> is the voice of <Subject 1>.\n\n"
         "summary:\n[reference generation] Starting from <Picture 1>, <Subject 1> enters and speaks warmly.\n\n"
         "retention_analysis:\n<Subject 1> fully_preserved — match appearance from <Picture 2> and voice from <Audio 1>.\n\n"
-        "detailed_description:\nStarting from <Picture 1>, <Subject 1> walks into frame and says clearly: "
-        "\"What a lovely afternoon in the park.\"\n\n"
+        "detailed_description:\nNatural outdoor afternoon realism. [Shot 1] Starting from <Picture 1>, <Subject 1> walks into "
+        "a clear medium close-up facing the camera and <Subject 1> (S1) says, <d>[English] What a lovely afternoon in the park.</d>\n\n"
         "overall_soundscape:\nClear foreground speech over quiet outdoor park ambience.\n\n"
         "non_diegetic_music:\nN/A"
     ),

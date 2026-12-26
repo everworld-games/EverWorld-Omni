@@ -10,7 +10,7 @@ import wave
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Union
+from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import torch
@@ -107,6 +107,79 @@ def duration_to_num_frames(duration_s: float, fps: int = 24) -> int:
     # H3 validates the aligned duration: 362 frames would exceed 15 seconds at 24 fps.
     n = round((round(duration_s * fps) - 5) / 17)
     return 17 * min(n, (15 * fps - 5) // 17) + 5
+
+
+def clean_solid_cutout_image(im: Image.Image, *, pad_ratio: float = 0.14) -> Image.Image:
+    """Tight-crop and neutralize extreme uniform pure-black/white cutout backdrops to studio mid-grey.
+
+    Real-scene photos and non-extreme backdrops pass through untouched; only border-connected pure-black
+    (luma <= 18) or pure-white (luma >= 237) cutouts occupying >= 35% of the frame are cleaned so the video
+    VAE/DiT does not copy-paste an empty black/white card mid-shot.
+    """
+    from collections import deque
+
+    rgb = im.convert("RGB")
+    arr = np.asarray(rgb, dtype=np.uint8)
+    h, w, _ = arr.shape
+    bw = max(2, min(6, h // 40, w // 40))
+    border = np.concatenate(
+        [
+            arr[:bw, :, :].reshape(-1, 3),
+            arr[-bw:, :, :].reshape(-1, 3),
+            arr[:, :bw, :].reshape(-1, 3),
+            arr[:, -bw:, :].reshape(-1, 3),
+        ],
+        axis=0,
+    ).astype(np.float32)
+    bg_color = np.median(border, axis=0)
+    border_uniform = float((np.abs(border - bg_color).max(axis=1) <= 16.0).mean())
+    bg_luma = float(bg_color.mean())
+    if not (((bg_luma <= 18.0) or (bg_luma >= 237.0)) and border_uniform >= 0.85):
+        return rgb
+
+    ds = max(1, max(h, w) // 512)
+    small = arr[::ds, ::ds, :].astype(np.float32)
+    sh, sw, _ = small.shape
+    cand = np.abs(small - bg_color.reshape(1, 1, 3)).max(axis=-1) <= 22.0
+    vis = np.zeros((sh, sw), dtype=bool)
+    q: deque[Tuple[int, int]] = deque()
+    for x in range(sw):
+        if cand[0, x] and not vis[0, x]:
+            vis[0, x] = True
+            q.append((0, x))
+        if cand[sh - 1, x] and not vis[sh - 1, x]:
+            vis[sh - 1, x] = True
+            q.append((sh - 1, x))
+    for y in range(sh):
+        if cand[y, 0] and not vis[y, 0]:
+            vis[y, 0] = True
+            q.append((y, 0))
+        if cand[y, sw - 1] and not vis[y, sw - 1]:
+            vis[y, sw - 1] = True
+            q.append((y, sw - 1))
+    while q:
+        cy, cx = q.popleft()
+        for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+            if 0 <= ny < sh and 0 <= nx < sw and not vis[ny, nx] and cand[ny, nx]:
+                vis[ny, nx] = True
+                q.append((ny, nx))
+    if float(vis.mean()) < 0.35 or vis.all():
+        return rgb
+
+    bg_alpha = np.asarray(
+        Image.fromarray((vis.astype(np.uint8) * 255), mode="L").resize((w, h), Image.Resampling.BILINEAR),
+        dtype=np.float32,
+    ) / 255.0
+    ys, xs = np.where(bg_alpha < 0.5)
+    y0, y1 = int(ys.min()), int(ys.max()) + 1
+    x0, x1 = int(xs.min()), int(xs.max()) + 1
+    py = int(round((y1 - y0) * pad_ratio))
+    px = int(round((x1 - x0) * pad_ratio))
+    cy0, cy1 = max(0, y0 - py), min(h, y1 + py)
+    cx0, cx1 = max(0, x0 - px), min(w, x1 + px)
+
+    out_arr = arr.astype(np.float32) * (1.0 - bg_alpha[..., None]) + 128.0 * bg_alpha[..., None]
+    return Image.fromarray(np.clip(np.round(out_arr), 0, 255).astype(np.uint8)).crop((cx0, cy0, cx1, cy1))
 
 
 def save_av_mp4(
@@ -294,12 +367,13 @@ class EverWorldOmniPipeline:
         steps: int,
         height: Optional[int],
         width: Optional[int],
-        first_frame: str,
+        first_frame: Optional[str],
         last_frame: Optional[str],
+        mid_frames: Sequence[Tuple[int, str]],
         h3_refs: List[Any],
         generator: Optional[torch.Generator],
     ) -> Any:
-        """Run simultaneous keyframe + multimodal-reference conditioning over one packed H3 sequence."""
+        """Run simultaneous keyframe (including arbitrary mid-frame) + multimodal-reference conditioning."""
         from diffusers.modular_pipelines.modular_pipeline import PipelineState
         from diffusers.modular_pipelines.minimax_h3 import (
             MiniMaxH3ImageReference,
@@ -335,6 +409,7 @@ class EverWorldOmniPipeline:
         from diffusers.modular_pipelines.minimax_h3.modular_pipeline import (
             align_num_frames,
             audio_latent_num_frames,
+            resolve_canvas_size,
             video_latent_num_frames,
         )
         from diffusers.utils.torch_utils import maybe_adjust_dtype_for_device
@@ -342,8 +417,9 @@ class EverWorldOmniPipeline:
         pipe = self._pipe
         device = pipe._execution_device
         multiple = pipe.canvas_multiple
+        sorted_mids = sorted(((int(fi), str(p)) for fi, p in mid_frames), key=lambda x: x[0])
 
-        # 1. Validate reference modality counts (audio-only is permitted here because keyframes anchor the visual canvas).
+        # 1. Validate reference modality counts (audio-only is permitted here because keyframes/mid-frames anchor canvas).
         kinds = [entry.kind for entry in h3_refs]
         for kind, limit in (("image", 9), ("video", 3), ("audio", 3)):
             if kinds.count(kind) > limit:
@@ -351,11 +427,9 @@ class EverWorldOmniPipeline:
         if len(kinds) > 12:
             raise ValueError(f"MiniMax-H3 accepts at most 12 references in total, got {len(kinds)}.")
 
-        # 2. Resolve target canvas & resize keyframes using Diffusers' exact H3 keyframe rules.
+        # 2. Resolve target canvas & resize endpoint keyframes using Diffusers' exact H3 keyframe rules.
         state = PipelineState()
         state.set("prompt", prompt)
-        state.set("image", Image.open(first_frame).convert("RGB"))
-        state.set("last_image", Image.open(last_frame).convert("RGB") if last_frame else None)
         state.set("height", int(height) if height is not None else None)
         state.set("width", int(width) if width is not None else None)
         state.set("num_frames", int(num_frames))
@@ -363,16 +437,44 @@ class EverWorldOmniPipeline:
         state.set("generator", generator)
         state.set("output_type", "pil")
 
-        pipe, state = MiniMaxH3ResizeStep()(pipe, state)
-        resolved_h = int(state.values["height"])
-        resolved_w = int(state.values["width"])
-        aligned_frames = align_num_frames(num_frames, pipe.vae_frames_per_chunk, pipe.vae_latents_per_chunk)
-        state.set("num_frames", aligned_frames)
-
-        # 3. Normalize references onto H3 rates & resolutions (respecting pipeline config for ref short edge).
         ref_short_edge = int(getattr(pipe.config, "reference_image_short_edge", 2048))
         canvas_short_edge = int(getattr(pipe.config, "canvas_short_edge", 768))
         canvas_max_pixels = int(getattr(pipe.config, "canvas_max_pixels", 768 * 1344))
+
+        if first_frame is not None:
+            state.set("image", Image.open(first_frame).convert("RGB"))
+            state.set("last_image", Image.open(last_frame).convert("RGB") if last_frame else None)
+            pipe, state = MiniMaxH3ResizeStep()(pipe, state)
+            resolved_h = int(state.values["height"])
+            resolved_w = int(state.values["width"])
+            endpoint_keyframes = list(state.values["keyframes"])
+            endpoint_anchors = list(state.values["keyframe_anchors"])
+        else:
+            if height is not None and width is not None:
+                resolved_h, resolved_w = int(height), int(width)
+            else:
+                mw, mh = Image.open(sorted_mids[0][1]).convert("RGB").size
+                resolved_h, resolved_w = resolve_canvas_size(mw, mh, multiple, canvas_short_edge, canvas_max_pixels)
+            state.set("height", resolved_h)
+            state.set("width", resolved_w)
+            endpoint_keyframes = []
+            endpoint_anchors = []
+
+        aligned_frames = align_num_frames(num_frames, pipe.vae_frames_per_chunk, pipe.vae_latents_per_chunk)
+        state.set("num_frames", aligned_frames)
+
+        # Aspect-preserving cover-crop mid-frame anchors onto (resolved_w, resolved_h), matching last_frame behavior.
+        mid_images: List[Image.Image] = []
+        for _fi, mpath in sorted_mids:
+            mim = Image.open(mpath).convert("RGB")
+            if mim.size != (resolved_w, resolved_h):
+                scale = max(resolved_w / mim.size[0], resolved_h / mim.size[1])
+                rw, rh = max(resolved_w, round(mim.size[0] * scale)), max(resolved_h, round(mim.size[1] * scale))
+                left, top = max(0, (rw - resolved_w) // 2), max(0, (rh - resolved_h) // 2)
+                mim = mim.resize((rw, rh), Image.Resampling.LANCZOS).crop((left, top, left + resolved_w, top + resolved_h))
+            mid_images.append(mim)
+
+        # 3. Normalize references onto H3 rates & resolutions (respecting pipeline config for ref short edge).
         normalized_refs: List[Any] = []
         for entry in h3_refs:
             waveform = None
@@ -413,27 +515,35 @@ class EverWorldOmniPipeline:
                 normalized_refs.append(MiniMaxH3AudioReference(audio=waveform, sample_rate=pipe.audio_sampling_rate))
         state.set("normalized_references", normalized_refs)
 
-        # 4. Qwen3-VL presentation: keyframes as <Picture 1..K>, followed by references.
+        # 4. Qwen3-VL presentation: endpoint keyframes as <Picture 1..K>, followed by references.
+        #    Mid-frame anchors stay out of Qwen3-VL so <Picture> numbering and prompt embeddings are invariant.
         pres_state = PipelineState()
         pres_state.set("prompt", prompt)
         pres_state.set(
             "normalized_references",
-            [MiniMaxH3ImageReference(image=kf) for kf in state.values["keyframes"]] + normalized_refs,
+            [MiniMaxH3ImageReference(image=kf) for kf in endpoint_keyframes] + normalized_refs,
         )
         pipe, pres_state = MiniMaxH3Ref2VATextEncoderStep()(pipe, pres_state)
         state.set("prompt_embeds", pres_state.values["prompt_embeds"])
         state.set("text_token_tags", pres_state.values["text_token_tags"])
 
-        # 5. Encode independent references and keyframes into VAE conditioning latents.
-        pipe, state = MiniMaxH3Ref2VAReferenceEncoderStep()(pipe, state)
-        ref_v_latents = list(state.values["condition_latents"])
-        ref_a_latents = list(state.values["audio_condition_latents"])
+        # 5. Encode independent references and all keyframes (endpoints + mid-frames) into VAE conditioning latents.
+        if normalized_refs:
+            pipe, state = MiniMaxH3Ref2VAReferenceEncoderStep()(pipe, state)
+            ref_v_latents = list(state.values["condition_latents"])
+            ref_a_latents = list(state.values["audio_condition_latents"])
+        else:
+            ref_v_latents, ref_a_latents = [], []
+
+        all_kf_images = endpoint_keyframes + mid_images
+        anchor_specs: List[Any] = endpoint_anchors + [fi for fi, _ in sorted_mids]
+        state.set("keyframes", all_kf_images)
         pipe, state = MiniMaxH3KeyframeVaeEncoderStep()(pipe, state)
         kf_v_latents = list(state.values["condition_latents"])
         state.set("condition_latents", ref_v_latents + kf_v_latents)
         state.set("audio_condition_latents", ref_a_latents)
 
-        # 6. Build unified [text | ref blocks | keyframe blocks | target audio | target video] RoPE layout.
+        # 6. Build unified [text | ref blocks | keyframe/mid-anchor blocks | target audio | target video] RoPE layout.
         _, patch_h, patch_w = pipe.patch_size
         ratio = pipe.vae_spatial_compression_ratio
         num_latent_frames = video_latent_num_frames(aligned_frames, pipe.vae_frames_per_chunk, pipe.vae_latents_per_chunk)
@@ -451,8 +561,7 @@ class EverWorldOmniPipeline:
             int(z.shape[2]) * (int(z.shape[3]) // patch_h) * (int(z.shape[4]) // patch_w) for z in ref_v_latents
         )
         num_ref_a_rows = sum(int(rows.shape[0]) for rows in ref_a_latents)
-        keyframe_anchors = state.values["keyframe_anchors"]
-        num_kf_rows = len(keyframe_anchors) * rows_per_target_frame
+        num_kf_rows = len(anchor_specs) * rows_per_target_frame
         num_target_a_rows = num_audio_latents * pipe.audio_channels
         num_target_v_rows = num_latent_frames * rows_per_target_frame
         seq_len = num_text + num_ref_v_rows + num_ref_a_rows + num_kf_rows + num_target_a_rows + num_target_v_rows
@@ -513,8 +622,13 @@ class EverWorldOmniPipeline:
             spans_np[off :: len(_ROPE_FRAMES_PER_LATENT)] *= _ROPE_FRAMES_PER_LATENT[off]
         last_offset = float(spans_np.sum()) - _ROPE_FRAME_RESCALE
 
-        for anchor in keyframe_anchors:
-            anchor_t = target_origin if anchor == "first" else (target_origin + last_offset)
+        for anchor in anchor_specs:
+            if anchor == "first":
+                anchor_t = target_origin
+            elif anchor == "last":
+                anchor_t = target_origin + last_offset
+            else:
+                anchor_t = target_origin + float(anchor) * _ROPE_FRAME_RESCALE
             sl = slice(cursor, cursor + rows_per_target_frame)
             cursor = sl.stop
             v_idx_parts.append(torch.arange(sl.start, sl.stop))
@@ -575,12 +689,14 @@ class EverWorldOmniPipeline:
         width: Optional[int] = None,
         first_frame: Optional[str] = None,
         last_frame: Optional[str] = None,
+        mid_frames: Optional[Sequence[Tuple[int, Union[str, Path]]]] = None,
         references: Optional[Sequence[ReferenceAsset]] = None,
         subject_groups: Optional[Dict[int, List[int]]] = None,
         num_inference_steps: Optional[int] = None,
         seed: Optional[int] = 42,
         auto_direct: bool = True,
         unload_director_after_prompt: bool = True,
+        clean_solid_cutout_refs: bool = True,
     ) -> GenerationOutput:
         """Run unified T2VA / I2VA / FL2VA / REF2VA / COMPOSED2VA audio-video generation."""
         refs = list(references or [])
@@ -594,9 +710,31 @@ class EverWorldOmniPipeline:
             n is not None and (n <= 0 or n % 32) for n in (height, width)
         ):
             raise ValueError("Pass height and width together as positive multiples of 32.")
-        if refs and not (first_frame or last_frame) and all(ref.kind.lower() == "audio" for ref in refs):
+
+        parsed_mids: List[Tuple[int, str]] = []
+        seen_mids = set()
+        for entry in mid_frames or ():
+            if not isinstance(entry, (tuple, list)) or len(entry) != 2:
+                raise ValueError(f"Each mid_frames item must be a (frame_index, image_path) pair, got {entry!r}.")
+            fi, mpath = entry
+            if isinstance(fi, bool) or not isinstance(fi, int):
+                raise ValueError(f"mid_frames frame_index must be an int (not bool), got {fi!r}.")
+            if fi == 0 or fi == num_frames - 1:
+                raise ValueError(
+                    f"Use first_frame / last_frame for endpoints 0 and {num_frames - 1}; mid_frames expects interior frames (0 < frame_index < {num_frames - 1})."
+                )
+            if fi < 0 or fi >= num_frames:
+                raise ValueError(f"mid_frames frame_index {fi} out of bounds (0 < frame_index < {num_frames - 1}).")
+            if fi in seen_mids:
+                raise ValueError(f"Duplicate mid_frames frame_index {fi}.")
+            seen_mids.add(fi)
+            parsed_mids.append((fi, str(mpath)))
+        parsed_mids.sort(key=lambda x: x[0])
+
+        has_any_keyframe = bool(first_frame or last_frame or parsed_mids)
+        if refs and not has_any_keyframe and all(ref.kind.lower() == "audio" for ref in refs):
             raise ValueError("An audio reference needs a keyframe, image reference, or video reference as well.")
-        for path in [first_frame, last_frame, *(ref.path for ref in refs)]:
+        for path in [first_frame, last_frame, *(p for _, p in parsed_mids), *(ref.path for ref in refs)]:
             if path and not Path(path).is_file():
                 raise FileNotFoundError(f"Input media not found: {path}")
 
@@ -613,15 +751,15 @@ class EverWorldOmniPipeline:
             )
             dir_result = self.prompt_director.direct(dir_req)
             final_prompt = dir_result.prompt
-            task_mode = dir_result.task_mode
+            task_mode = "COMPOSED2VA" if (refs and has_any_keyframe) else dir_result.task_mode
             if unload_director_after_prompt and isinstance(self.prompt_director.backend, LocalTransformersBackend):
                 self.prompt_director.backend.unload()
         else:
-            if refs and (first_frame or last_frame):
+            if refs and has_any_keyframe:
                 task_mode = "COMPOSED2VA"
             elif refs:
                 task_mode = "REF2VA"
-            elif first_frame and last_frame:
+            elif (first_frame and last_frame) or parsed_mids:
                 task_mode = "FL2VA"
             elif first_frame:
                 task_mode = "I2VA"
@@ -654,14 +792,37 @@ class EverWorldOmniPipeline:
             for asset in refs:
                 kind = asset.kind.strip().lower()
                 if kind == "image":
-                    h3_refs.append(MiniMaxH3ImageReference(Image.open(asset.path).convert("RGB")))
+                    ref_img = Image.open(asset.path).convert("RGB")
+                    if clean_solid_cutout_refs:
+                        ref_img = clean_solid_cutout_image(ref_img)
+                    h3_refs.append(MiniMaxH3ImageReference(ref_img))
                 elif kind in {"video", "av"}:
                     ref = MiniMaxH3VideoReference.from_file(asset.path)
                     if kind == "video":
                         ref = MiniMaxH3VideoReference(frames=ref.frames, fps=ref.fps)
                     h3_refs.append(ref)
                 elif kind == "audio":
-                    h3_refs.append(MiniMaxH3AudioReference.from_file(asset.path))
+                    try:
+                        h3_refs.append(MiniMaxH3AudioReference.from_file(asset.path))
+                    except ImportError:
+                        ff = shutil.which("ffmpeg")
+                        if ff:
+                            raw = subprocess.check_output([
+                                ff, "-v", "error", "-i", asset.path,
+                                "-ac", "2", "-ar", "32000", "-f", "f32le", "-",
+                            ])
+                            wav_arr = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).T.copy()
+                            h3_refs.append(MiniMaxH3AudioReference(audio=torch.from_numpy(wav_arr), sample_rate=32000))
+                        elif Path(asset.path).suffix.lower() == ".wav":
+                            with wave.open(asset.path, "rb") as wf:
+                                sr, ch, sw = wf.getframerate(), wf.getnchannels(), wf.getsampwidth()
+                                pcm = wf.readframes(wf.getnframes())
+                            if sw != 2:
+                                raise RuntimeError(f"Unsupported WAV sample width {sw} without PyAV/ffmpeg")
+                            wav_arr = (np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0).reshape(-1, ch).T.copy()
+                            h3_refs.append(MiniMaxH3AudioReference(audio=torch.from_numpy(wav_arr), sample_rate=sr))
+                        else:
+                            raise RuntimeError("Audio reference decoding requires PyAV (`av`) or `ffmpeg` on PATH.")
                 else:
                     raise ValueError(f"Unsupported reference kind: {asset.kind!r}")
             kwargs["references"] = h3_refs
@@ -678,15 +839,16 @@ class EverWorldOmniPipeline:
                 for scheduler in (self._pipe.scheduler, self._pipe.audio_scheduler):
                     restore.append((scheduler, scheduler.step))
                     scheduler.step = partial(scheduler.step, generator=generator)
-            if task_mode == "COMPOSED2VA" and hasattr(self._pipe, "transformer"):
+            if (task_mode == "COMPOSED2VA" or parsed_mids) and hasattr(self._pipe, "transformer"):
                 state = self._run_composed(
                     prompt=final_prompt,
                     num_frames=num_frames,
                     steps=steps,
                     height=height,
                     width=width,
-                    first_frame=str(first_frame),
+                    first_frame=str(first_frame) if first_frame else None,
                     last_frame=str(last_frame) if last_frame else None,
+                    mid_frames=parsed_mids,
                     h3_refs=h3_refs,
                     generator=generator,
                 )
