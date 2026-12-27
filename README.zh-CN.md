@@ -1,13 +1,15 @@
 <h2 align="center"><img src="https://github.com/user-attachments/assets/1eb05efa-4805-4b86-a899-7e7af19b984d" width="40" height="40" align="absmiddle" alt="EverWorld Omni">&nbsp;&nbsp;EverWorld-Omni-1.0</h2>
 
-**Compose2VA · 用关键帧定场，用参考图选角。** 首帧或首尾帧可以和图片、视频、音频参考一起输入。一个 33B 模型，一次生成 24 fps 视频和 32 kHz 立体声。
+**全面解锁 Compose2VA · 首尾帧 + 任意中间锚帧 + 抠图去背景 + 多模态参考，无需重下模型权重。** 基于已发布的同一套 33B Base / Turbo 权重，更新 SDK 即可零样本组合所有视觉与音频条件，同步生成 24 fps 视频与 32 kHz 立体声。
 
 <p align="center">
-  <a href="#compose2va">试拍双人镜头</a> ·
+  <a href="#compose2va-unlock">解锁 Compose2VA 与样片</a> ·
+  <a href="#compose2va-benchmark">8 模型横评</a> ·
   <a href="#quickstart">安装 SDK</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Base</a> · <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo">Turbo</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI#try-compose2va">ComfyUI</a> ·
   <a href="https://everworld.games/zh/omni/">项目主页</a> ·
+  <a href="https://github.com/everworld-games/EverWorld-Omni/issues">试用反馈</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -18,6 +20,65 @@ https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
   <a href="https://everworld.games/media/omni-film-v3/omni.en.mp4">English MP4</a> ·
   <a href="docs/FILM.md">字幕与署名</a>
 </p>
+
+<a id="compose2va-unlock"></a>
+
+## 重要更新（2026-12-27）· 全面解锁 Compose2VA（无需更新模型权重）
+
+我们现已在 SDK、CLI 与本地 Gradio Studio 中全面解锁**视觉与音频多条件自由组合（Compose2VA）**——直接运行在**已发布的 33B Base 与 Turbo 权重**上，**无需重训、无需重新下载权重**（只需 `git pull && pip install -e .`）：
+
+1. **首尾帧 + 多模态参考共存**：在同一个 33B 主干内同时用首/尾帧锁定构图，并传入人物/道具图片、动作视频与纯音频音色参考。
+2. **任意中间帧精准锚定（`--mid-frame FRAME_INDEX:PATH`）**：通过 3D RoPE 在任意 24 fps 像素帧位固定 1–2 个中间关键帧，且不改变 `<Picture>` 编号（**0 帧误差**、单锚 **18/18**、双锚 **12/12** 全命中，在 8 款开源 H3 家族模型中保真度包揽**第 1 / 第 2**）。
+3. **纯色抠图参考自动去背景中和（`clean_solid_cutout_refs=True`，默认开启）**：自动识别纯黑/纯白底抠图参考并紧裁中和为棚拍中灰，将抠图贴屏黑帧从 **`1/6` 直接压到 `0/6`**（Base 与 Turbo 双双归零），实景照片不受影响。
+
+> **欢迎大家立刻试用并给出反馈！** 直接在现有权重上跑下面的命令即可体验，欢迎在 [GitHub Issues](https://github.com/everworld-games/EverWorld-Omni/issues) 或 [Hugging Face 讨论区](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/discussions) 分享作品、边界 case 与建议。
+
+### Compose2VA 精选效果视频（原声 32 kHz 立体声）
+
+| 精选案例 | 组合条件 | 核心实测亮点 | 高清 MP4（官网） | 预览 MP4（HF） |
+|:---|:---|:---|:---:|:---:|
+| **双中间锚帧 · 白色跑车 Miata** | 首帧 + `f31` + `f93` + 尾帧 + 旁白配音 | 0 帧误差 · 首尾 35.96 / 39.18 dB · 中间帧 32.89 / 38.45 dB | [高清 MP4](https://everworld.games/media/omni-compose2va/miata_dual_midframe.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/miata_dual_midframe.mp4) |
+| **双中间锚帧 · 双人演播室揭盖** | 首帧 + `f31` + `f93` + 尾帧 + 同步人声 | `f31` 与 `f93` 两处手臂揭盖姿态精准卡帧，口型与人声自然同步 | [高清 MP4](https://everworld.games/media/omni-compose2va/cloche_dual_midframe.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/cloche_dual_midframe.mp4) |
+| **抠图去黑底 · 公园首尾帧 + 黑底灰猫** | 公园首尾帧 + 纯黑底灰猫抠图 | 自动中灰去背中和后，6/6 种子零贴屏，灰猫自然走过阳光草地 | [高清 MP4](https://everworld.games/media/omni-compose2va/park_cat_cutout_clean.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/park_cat_cutout_clean.mp4) |
+| **5 条件重压 · 公园人物猫与音色** | 首尾帧 + 粉头巾人物 + 黑底猫 + 音色参考 | 124 帧全程稳锁公园场景与双主体，对比原版 H3 Ref2VA 中段黑屏 | [高清 MP4](https://everworld.games/media/omni-compose2va/park_5cond_stress.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/park_5cond_stress.mp4) |
+| **三模态重压 · 废墟首帧 + 动作视频 + 教练音色** | 首帧 + 深蹲跳跃视频 + 教练画外音 | 配合 `<d>` 对白标签与音频优先排序，实现 `0.000` WER 与 `0.748` CAM++ | [高清 MP4](https://everworld.games/media/omni-compose2va/ruins_3modality_coach.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/ruins_3modality_coach.mp4) |
+
+![Miata 任意中间帧精准移位对比图](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/grid_midshift_miata.jpg)
+*任意中间帧锚定（`m1_miata`）：仅改动 `--mid-frame` 帧号（`31 → 62 → 93` 及双锚 `31 + 93`），跑车到达位置精确跟随目标帧、0 帧误差，首尾帧全程锁定。*
+
+![纯黑底抠图自动中和前后对比图](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/grid_cutout_neutralization.jpg)
+*抠图去背景中和前后对比（`b01`，种子 42）：第 1 行为原始黑底抠图（中段黑底贴屏），第 3 行为 SDK 默认开启中灰中和后的结果（6/6 种子零贴屏）。*
+
+![8 模型 5 条件重压横评对照图](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/grid_compare8_5cond.jpg)
+*8 模型 5 条件重压横评（`b18`）：第 1 行 EverWorld-Omni Base 全程稳锁阳光公园与双主体；第 4 行 MiniMax-H3 Ref2VA 在 `f62` 发生整帧黑屏。*
+
+<a id="compose2va-benchmark"></a>
+
+### 8 款开源模型 Compose2VA 与任意中间帧横评（688 组同噪声对照）
+
+在统一规格（`1344×768`、124 帧 / 24 fps、`CFG=1`、跨模型同种子初始噪声）下，对 8 套开源 H3 家族模型完成 240 条任意中间帧对照 + 448 条 20 组 Compose2VA 横评：
+
+| 模型 | 单一统一 33B 主干？ | 中间锚帧 PSNR（0 帧误差） | 20 组首 / 尾帧 PSNR | 外环场景锁定 PSNR | 8 音频组 CAM++ | 英文 WER / 中文 CER |
+|:---|:---:|---:|---:|---:|---:|---:|
+| **EverWorld-Omni-1.0 Base**（50 步） | **单权重 · 零 LoRA** | **33.77 dB（第 1）** | 25.91 / 22.19 | **15.12 dB** | 0.692 | 0.214（加 `<d>` 为 `0.000`）/ 0.079 |
+| **EverWorld-Omni-1.0 Turbo**（6 步） | **单权重 · 零 LoRA** | **33.60 dB（第 2）** | **26.05 / 22.42（第 1）** | 14.16 dB | 0.701 | **0.000 / 0.000（第 1）** |
+| MiniMax-H3 FL2VA（50 步） | 双权重分裂 | 33.26 dB | 25.37 / 21.83 | 14.81 dB | 0.558 | 0.000 / 0.000 |
+| MiniMax-H3 Ref2VA（50 步） | 双权重分裂 | 32.92 dB | 24.56 / 22.09 | 11.98 dB（漂移/黑屏） | 0.709 | 0.237 / 0.079（误读提示词） |
+| Pika H3 Flex FL2VA（6 步） | 双权重 + 双 LoRA | 32.68 dB | 25.80 / 22.18 | 15.61 dB | 0.471 | 0.000 / 0.000 |
+| Pika H3 Flex Ref2VA（6 步） | 双权重 + 双 LoRA | 32.48 dB | 25.48 / 22.13 | 14.57 dB | 0.730 | 0.232 / 0.105（误读提示词） |
+| HyperFlow-H3 FL2VA（8 步） | 双权重 + 双 LoRA | 32.45 dB | 25.42 / 22.03 | 15.39 dB | 0.500 | 0.000 / 0.000 |
+| HyperFlow-H3 Ref2VA（8 步） | 双权重 + 双 LoRA | 31.42 dB | 24.20 / 21.66 | 13.60 dB | 0.679 | 0.141 / 0.105 |
+
+**相比其它开源模型的核心优势：** 原版 MiniMax-H3 及 Pika / HyperFlow 均将首尾帧（`FL2VA`）与多参考（`Ref2VA`）拆成两套独立 33B 权重（且需外挂多套 LoRA），导致“选 FL2VA 音色弱（CAM++ 仅 0.47–0.56），选 Ref2VA 场景易漂移黑屏且乱念英文提示词（WER 0.14–0.24、外环 PSNR 跌至 11.98 dB）”。**EverWorld-Omni-1.0 用单一 33B 主干无损统一所有能力**：任意中间帧保真度包揽**前二**、抠图去背中和后 **0/6 贴屏**、5 条件重压场景稳锁，在三模态语音任务上配合 `<d>` 对白标签达到 `0.000` WER / `0.748` CAM++。
+
+```bash
+# 立即体验完整 Compose2VA：首尾帧 + 双中间锚帧 + 抠图自动去背 + 音色克隆（沿用现有权重，无需重下）
+everworld-omni --variant base --cpu-offload \
+  --first-frame start.png --mid-frame 31:beat1.png --mid-frame 93:beat2.png --last-frame end.png \
+  --ref audio:voice.wav --ref image:character_cutout.png \
+  --prompt "<Picture 1> opens the shot as <Picture 3> steps into the scene and says, <d>[English] Keep your balance steady.</d>" \
+  --seed 42 --duration 5 --width 1344 --height 768 --out compose2va_demo.mp4
+```
 
 <a id="compose2va"></a>
 
@@ -72,6 +133,7 @@ everworld-omni --variant turbo --cpu-offload \
 
 ## 最新动态
 
+- **2026-12-27** · 在已发布的 33B Base 与 Turbo 权重上[全面解锁 Compose2VA](#compose2va-unlock)（无需重下模型权重）：新增任意中间帧精准锚定（`--mid-frame`）、纯黑/白底抠图自动中灰去背（贴屏率 `1/6 → 0/6`）、Gradio 界面支持、5 组高清样片及 8 款开源模型 688 组同噪声横评，欢迎试用并反馈！
 - **2026-12-25** · [Compose2VA](#compose2va) 在 SDK、CLI 与本地 Gradio Studio 中全面上线：同一请求可直接组合 `first_frame` / `last_frame` 首尾帧与图像、视频、音频参考（含首帧 + 纯音频音色参考），直接运行在统一的 33B Base 与 Turbo 权重上。欢迎用两张人像的原图和提示词试拍双人镜头。
 - **2026-12-25** · 发布 [同步音频评测与进展报告](docs/AUDIO.zh-CN.md)，汇总 MultiRef-Compass 6 项音频指标（Base 与 Turbo）、VA20 首帧音频评测、音频提示词架构与演进路线。
 - **2026-12-25** · 发布 [OmniVBench 768P 评测报告](docs/OMNIVBENCH.zh-CN.md)，覆盖 813 个用例、7 类任务和 18 个子任务。

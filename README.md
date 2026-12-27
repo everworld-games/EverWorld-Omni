@@ -1,13 +1,15 @@
 <h2 align="center"><img src="https://github.com/user-attachments/assets/1eb05efa-4805-4b86-a899-7e7af19b984d" width="40" height="40" align="absmiddle" alt="EverWorld Omni">&nbsp;&nbsp;EverWorld-Omni-1.0</h2>
 
-**Compose2VA · Set the frame. Cast the scene.** Combine a first frame or a pair of keyframes with image, video or audio references. One 33B model generates 24 fps video and 32 kHz stereo sound together.
+**Unlocked Compose2VA · Set any frame. Cast any scene. Zero weight update required.** Combine first/last keyframes, **arbitrary interior mid-frame anchors (`--mid-frame`)**, **automatic solid-cutout background neutralization**, and image/video/audio references — all on the **existing released 33B Base & Turbo weights**. One unified model generates 24 fps video and 32 kHz stereo sound together.
 
 <p align="center">
-  <a href="#compose2va">Try Compose2VA</a> ·
+  <a href="#compose2va-unlock">Unlocked Compose2VA & Demos</a> ·
+  <a href="#compose2va-benchmark">8-Model Comparison</a> ·
   <a href="#quickstart">Install the SDK</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Base</a> · <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo">Turbo</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI#try-compose2va">ComfyUI</a> ·
   <a href="https://everworld.games/en/omni/">Website</a> ·
+  <a href="https://github.com/everworld-games/EverWorld-Omni/issues">Feedback</a> ·
   <a href="README.zh-CN.md">中文</a>
 </p>
 
@@ -18,6 +20,65 @@ https://github.com/user-attachments/assets/947b3912-a095-4384-8982-e758b5c081fc
   <a href="https://everworld.games/media/omni-film-v3/omni.zh.mp4">中文 MP4</a> ·
   <a href="docs/FILM.md">Credits</a>
 </p>
+
+<a id="compose2va-unlock"></a>
+
+## Update (2026-12-27) · Full Compose2VA Unlocked on Existing Weights
+
+We have unlocked **full visual + audio multi-condition Compose2VA** directly in the SDK, CLI, and Gradio Studio — **no model weight re-download or retraining needed** (just `git pull && pip install -e .` on the released 33B Base and Turbo weights):
+
+1. **First + Last Keyframes + Multimodal References together** — lock the scene with keyframes while casting characters, props, motion videos, and standalone voice audio in one pass.
+2. **Arbitrary Interior Mid-Frame Anchoring (`--mid-frame FRAME_INDEX:PATH`)** — pin 1–2 interior beats at exact 24 fps pixel frames via 3D RoPE without shifting `<Picture>` indices (**0.0-frame error**, **18/18** single-anchor and **12/12** dual-anchor hits, **#1 / #2 across 8 open-source models**).
+3. **Automatic Solid-Cutout Background Neutralization (`clean_solid_cutout_refs=True`, on by default)** — tight-crops pure-black/white studio cutout images onto studio mid-grey so subjects blend into the scene instead of pasting a black card mid-shot (**`1/6 -> 0/6`** blackout across both Base and Turbo; real-scene photos pass through untouched).
+
+> **Try it & tell us what you build!** Run the commands below on your existing weights and share showcases, edge cases, or suggestions in [GitHub Issues](https://github.com/everworld-games/EverWorld-Omni/issues) or [Hugging Face Discussions](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/discussions).
+
+### Best Compose2VA Showcases (Original 32 kHz Stereo Audio)
+
+| Showcase | Conditions Combined | Highlight Result | Watch HD MP4 (Website) | Preview MP4 (HF) |
+|:---|:---|:---|:---:|:---:|
+| **Dual Mid-Frame · White Miata** | `f0` + `f31` + `f93` + `f123` + voice narration | 0-frame error · 35.96 / 39.18 dB endpoints · 32.89 / 38.45 dB mid-anchors | [HD MP4](https://everworld.games/media/omni-compose2va/miata_dual_midframe.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/miata_dual_midframe.mp4) |
+| **Dual Mid-Frame · Studio Hosts** | `f0` + `f31` + `f93` + `f123` + voice narration | Both interior cloche poses locked cleanly on frame with synced speech | [HD MP4](https://everworld.games/media/omni-compose2va/cloche_dual_midframe.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/cloche_dual_midframe.mp4) |
+| **Cutout Fix · Park + Black-BG Cat** | First + last park frames + pure-black cat cutout | Automatic cutout neutralization eliminates blackout (`1/6 -> 0/6`) | [HD MP4](https://everworld.games/media/omni-compose2va/park_cat_cutout_clean.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/park_cat_cutout_clean.mp4) |
+| **5-Condition Stress · Park Scene** | First + last + pink-turban man + cat cutout + voice | Complete scene lock across all 124 frames where H3 Ref2VA blacks out | [HD MP4](https://everworld.games/media/omni-compose2va/park_5cond_stress.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/park_5cond_stress.mp4) |
+| **3-Modality · Ruins + Motion + Voice** | First frame + squat-jump motion video + coach voice | `0.000` WER & `0.748` CAM++ with `<d>` dialogue tag + audio-first ref order | [HD MP4](https://everworld.games/media/omni-compose2va/ruins_3modality_coach.mp4) | [HF MP4](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/ruins_3modality_coach.mp4) |
+
+![Arbitrary mid-frame anchoring shift grid on Miata](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/grid_midshift_miata.jpg)
+*Arbitrary mid-frame anchoring (`m1_miata`): changing only the `--mid-frame` index (`31 -> 62 -> 93` and dual `31 + 93`) shifts the Miata's arrival to the exact target frame with 0-frame error while keeping `f0` and `f123` locked.*
+
+![Solid-cutout background neutralization before vs after](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/grid_cutout_neutralization.jpg)
+*Solid-cutout neutralization (`b01`, seed 42): raw black-bg cutout (row 1) pastes a black card mid-shot; built-in SDK neutralization (row 3) removes blackout across all 6/6 seeds.*
+
+![8-model 5-condition Compose2VA comparison](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/compose2va/grid_compare8_5cond.jpg)
+*8-model 5-condition comparison (`b18`): EverWorld-Omni Base (row 1) locks the sunlit park and both subjects cleanly across all 124 frames, whereas MiniMax-H3 Ref2VA (row 4) suffers full-frame blackout at `f62`.*
+
+<a id="compose2va-benchmark"></a>
+
+### 8-Model Open-Source Compose2VA & Mid-Frame Comparison (688 Matched Runs)
+
+Controlled comparison at `1344×768`, 124 frames (24 fps), `CFG=1` with identical per-seed target noise across 8 open-source H3-family checkpoints (240 mid-frame runs + 448 20-group Compose2VA runs):
+
+| Model | Unified 33B? | Mid-Anchor PSNR (0-frame err) | 20-Group First / Last PSNR | Scene-Lock Outer PSNR | 8-Group Voice CAM++ | EN WER / ZH CER |
+|:---|:---:|---:|---:|---:|---:|---:|
+| **EverWorld-Omni-1.0 Base** (50 steps) | **1 ckpt · No LoRA** | **33.77 dB (#1)** | 25.91 / 22.19 | **15.12 dB** | 0.692 | 0.214 (`0.000` w/ `<d>`) / 0.079 |
+| **EverWorld-Omni-1.0 Turbo** (6 steps) | **1 ckpt · No LoRA** | **33.60 dB (#2)** | **26.05 / 22.42 (#1)** | 14.16 dB | 0.701 | **0.000 / 0.000 (#1)** |
+| MiniMax-H3 FL2VA (50 steps) | 2 ckpts split | 33.26 dB | 25.37 / 21.83 | 14.81 dB | 0.558 | 0.000 / 0.000 |
+| MiniMax-H3 Ref2VA (50 steps) | 2 ckpts split | 32.92 dB | 24.56 / 22.09 | 11.98 dB (drift/blackout) | 0.709 | 0.237 / 0.079 (prompt bleed) |
+| Pika H3 Flex FL2VA (6 steps) | 2 ckpts + 2 LoRAs | 32.68 dB | 25.80 / 22.18 | 15.61 dB | 0.471 | 0.000 / 0.000 |
+| Pika H3 Flex Ref2VA (6 steps) | 2 ckpts + 2 LoRAs | 32.48 dB | 25.48 / 22.13 | 14.57 dB | 0.730 | 0.232 / 0.105 (prompt bleed) |
+| HyperFlow-H3 FL2VA (8 steps) | 2 ckpts + 2 LoRAs | 32.45 dB | 25.42 / 22.03 | 15.39 dB | 0.500 | 0.000 / 0.000 |
+| HyperFlow-H3 Ref2VA (8 steps) | 2 ckpts + 2 LoRAs | 31.42 dB | 24.20 / 21.66 | 13.60 dB | 0.679 | 0.141 / 0.105 |
+
+**Clear advantage over open-source baselines:** Every baseline splits keyframes (`FL2VA`) and references (`Ref2VA`) across two 33B models (plus extra LoRAs for Pika/HyperFlow), forcing a trade-off between weak voice fidelity (`FL2VA` CAM++ 0.47–0.56) or scene drift / blackout / prompt-bleeding speech (`Ref2VA` outer PSNR 11.98 dB, WER 0.14–0.24). **EverWorld-Omni-1.0 unifies all modes in a single 33B checkpoint**, ranking **#1/#2 on mid-frame anchoring**, eliminating cutout blackout (`0/6`), and achieving `0.000` WER / `0.748` CAM++ on 3-modality stress.
+
+```bash
+# Try full Compose2VA with mid-frame anchors + cutout neutralization + voice audio (no new weights needed)
+everworld-omni --variant base --cpu-offload \
+  --first-frame start.png --mid-frame 31:beat1.png --mid-frame 93:beat2.png --last-frame end.png \
+  --ref audio:voice.wav --ref image:character_cutout.png \
+  --prompt "<Picture 1> opens the shot as <Picture 3> steps into the scene and says, <d>[English] Keep your balance steady.</d>" \
+  --seed 42 --duration 5 --width 1344 --height 768 --out compose2va_demo.mp4
+```
 
 <a id="compose2va"></a>
 
@@ -72,6 +133,7 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 
 ## News
 
+- **2026-12-27** · [Unlocked full Compose2VA](#compose2va-unlock) on the existing released 33B Base & Turbo weights (no weight re-download): added arbitrary interior mid-frame anchoring (`--mid-frame`), automatic solid-cutout background neutralization (`1/6 -> 0/6` blackout), Gradio Studio controls, five HD demo showcases, and an 8-model open-source comparison (688 matched runs). Try it and share feedback!
 - **2026-12-25** · [Compose2VA](#compose2va) combines `first_frame` / `last_frame` keyframes with image, video and audio references (including keyframe + standalone audio voice reference) in the SDK, CLI and Gradio Studio on the same 33B Base and Turbo weights. Try the two-portrait shot with the original images and prompt.
 - **2026-12-25** · Published the [Synchronized Audio report](docs/AUDIO.md) covering all six MultiRef-Compass audio metrics (Base & Turbo), VA20 I2VA audio evaluation, audio prompting and roadmap.
 - **2026-12-25** · Published the [OmniVBench 768P report](docs/OMNIVBENCH.md) covering 813 cases, seven families and 18 tasks.
