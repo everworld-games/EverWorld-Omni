@@ -54,24 +54,16 @@ def build_app(
         use_director: bool,
         first_frame: Optional[str],
         last_frame: Optional[str],
-        mid_frame_index: Optional[float],
-        mid_frame_image: Optional[str],
         ref_images: Optional[List[str]],
         ref_audio: Optional[str],
-        clean_cutout_refs: bool,
     ) -> Tuple[str, str, str]:
         refs: List[ReferenceAsset] = []
-        if ref_audio:
-            refs.append(ReferenceAsset("audio", str(ref_audio)))
         for img in ref_images or []:
             path = img[0] if isinstance(img, (list, tuple)) else img
             if path:
                 refs.append(ReferenceAsset("image", str(path)))
-        mid_frames = (
-            [(int(mid_frame_index), str(mid_frame_image))]
-            if mid_frame_image and mid_frame_index is not None and int(mid_frame_index) > 0
-            else None
-        )
+        if ref_audio:
+            refs.append(ReferenceAsset("audio", str(ref_audio)))
 
         key = "turbo" if variant == "turbo" else "base"
         pipes["base" if key == "turbo" else "turbo"].unload()
@@ -81,11 +73,9 @@ def build_app(
             duration_s=float(duration_s),
             first_frame=first_frame,
             last_frame=last_frame,
-            mid_frames=mid_frames,
             references=refs if refs else None,
             seed=int(seed),
             auto_direct=bool(use_director),
-            clean_solid_cutout_refs=bool(clean_cutout_refs),
         )
         out_mp4 = output_dir / f"{key}_{res.task_mode}_{uuid.uuid4().hex}.mp4"
         save_av_mp4(res.frames, res.audio, res.sampling_rate, out_mp4)
@@ -119,21 +109,14 @@ def build_app(
                     seed = gr.Number(value=42, precision=0, label="Seed")
                     use_director = gr.Checkbox(value=False, visible=bool(director), label="Use configured prompt director")
 
-                with gr.Accordion("Keyframes & Mid-Frame Anchors (I2VA / FL2VA / COMPOSED2VA)", open=False):
+                with gr.Accordion("Keyframes (I2VA / FL2VA)", open=False):
                     with gr.Row():
                         first_frame = gr.Image(type="filepath", label="First Frame")
                         last_frame = gr.Image(type="filepath", label="Last Frame (Optional)")
-                    with gr.Row():
-                        mid_frame_index = gr.Number(value=62, precision=0, label="Mid-Frame Index (optional, 0-based @ 24fps)")
-                        mid_frame_image = gr.Image(type="filepath", label="Mid-Frame Anchor Image (Optional)")
 
-                with gr.Accordion("Multimodal References (REF2VA / COMPOSED2VA)", open=True):
+                with gr.Accordion("Multimodal References (REF2VA)", open=True):
                     ref_images = gr.Gallery(label="Reference images in prompt order", type="filepath", columns=3)
                     ref_audio = gr.Audio(type="filepath", label="Reference audio (requires a keyframe or visual reference)")
-                    clean_cutout_refs = gr.Checkbox(
-                        value=True,
-                        label="Auto-clean pure black/white studio cutout reference backdrops",
-                    )
 
                 btn = gr.Button("Generate Audio-Video", variant="primary")
 
@@ -145,20 +128,7 @@ def build_app(
 
         btn.click(
             run_generation,
-            inputs=[
-                variant_choice,
-                prompt,
-                duration_s,
-                seed,
-                use_director,
-                first_frame,
-                last_frame,
-                mid_frame_index,
-                mid_frame_image,
-                ref_images,
-                ref_audio,
-                clean_cutout_refs,
-            ],
+            inputs=[variant_choice, prompt, duration_s, seed, use_director, first_frame, last_frame, ref_images, ref_audio],
             outputs=[out_video, expanded_prompt, status_box],
             concurrency_limit=1,
         )
