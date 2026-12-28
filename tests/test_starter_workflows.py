@@ -1,4 +1,4 @@
-"""Check the distributed graph, not just the default name in the model loader."""
+"""Check the distributed graphs, not just the default name in the model loader."""
 import json
 from pathlib import Path
 import sys
@@ -14,8 +14,9 @@ def read(mode):
     return json.loads((ROOT / "comfyui/workflows" / f"everworld_omni_{mode}.json").read_text())
 
 
-def test_four_distinct_workflows():
-    assert len({read(mode)["id"] for mode in flows.PROMPTS}) == 4
+def test_five_distinct_workflows():
+    assert len({read(mode)["id"] for mode in flows.PROMPTS}) == 5
+    assert set(flows.PROMPTS) == {"t2va", "i2va", "fl2va", "ref2va", "compose2va"}
 
 
 @pytest.mark.parametrize("mode", flows.PROMPTS)
@@ -51,14 +52,46 @@ def test_starter_graph(mode):
     assert upstream(audio, "samples") is sample
     assert upstream(upstream(sample, "guider"), "model")["widgets_values_named"]["unet_name"] == flows.MODEL
     cond = upstream(sample, "latent_image")
-    assert upstream(upstream(sample, "guider"), "conditioning") is cond
+    guider_cond = upstream(upstream(sample, "guider"), "conditioning")
+    if mode == "compose2va":
+        # MiniMaxH3ReferenceToVideo -> active first-frame AddGuide (frame_idx=0) -> bypassed last-frame AddGuide (frame_idx=-1) -> BasicGuider
+        assert guider_cond["type"] == "MiniMaxH3AddGuide"
+        assert guider_cond["mode"] == 4
+        assert guider_cond["widgets_values_named"]["frame_idx"] == -1
+        assert upstream(guider_cond, "latent") is cond
+        assert upstream(guider_cond, "vae") is upstream(video, "vae")
+        assert upstream(guider_cond, "image")["mode"] == 4
+
+        first_guide = upstream(guider_cond, "positive")
+        assert first_guide["type"] == "MiniMaxH3AddGuide"
+        assert first_guide["mode"] == 0
+        assert first_guide["widgets_values_named"]["frame_idx"] == 0
+        assert upstream(first_guide, "positive") is cond
+        assert upstream(first_guide, "latent") is cond
+        assert upstream(first_guide, "vae") is upstream(video, "vae")
+        first_img = upstream(first_guide, "image")
+        assert first_img["type"] == "LoadImage" and first_img["mode"] == 0
+        # ComfyUI ref_image_0 is <Picture 1> (MiniMaxH3AddGuide does NOT consume a <Picture> tag).
+        prompt = cond["widgets_values_named"]["prompt"]
+        assert "<Picture 1>" in prompt and "<Picture 2>" not in prompt
+        # Voice reference LoadAudio is pre-wired bypassed (mode=4) to ref_audio_0.
+        voice_node = upstream(cond, "ref_audios.ref_audio_0")
+        assert voice_node["type"] == "LoadAudio" and voice_node["mode"] == 4
+    else:
+        assert guider_cond is cond
+
     assert cond["widgets_values_named"]["length"] % 17 == 5
     names = [p["name"] for p in cond["inputs"] if p["type"] == "IMAGE" and p["link"] is not None]
-    assert names == {"t2va": [], "i2va": ["first_frame"], "fl2va": ["first_frame", "last_frame"],
-                     "ref2va": ["ref_images.ref_image_0", "ref_images.ref_image_1"]}[mode]
+    assert names == {
+        "t2va": [],
+        "i2va": ["first_frame"],
+        "fl2va": ["first_frame", "last_frame"],
+        "ref2va": ["ref_images.ref_image_0", "ref_images.ref_image_1"],
+        "compose2va": ["ref_images.ref_image_0"],
+    }[mode]
     assert len({upstream(cond, n)["id"] for n in names}) == len(names)
     assert upstream(cond, "vae") is upstream(video, "vae")
-    if mode == "ref2va":
+    if mode in ("ref2va", "compose2va"):
         assert upstream(cond, "audio_vae") is upstream(audio, "vae")
     sigma, sampler = upstream(sample, "sigmas"), upstream(sample, "sampler")
     assert upstream(sigma, "switch") is upstream(sampler, "switch")
@@ -68,4 +101,4 @@ def test_starter_graph(mode):
     assert upstream(sigma, "on_true")["widgets_values"] == ["simple", 50, 1.0]
     grid = list(map(float, upstream(sigma, "on_false")["widgets_values"][0].split(",")))
     assert len(grid) == 7 and grid[-1] == 0
-    assert [s/(12-11*s) for s in grid] == pytest.approx([1., .75, .5, .25, .10, .04, 0.])
+    assert [s / (12 - 11 * s) for s in grid] == pytest.approx([1., .75, .5, .25, .10, .04, 0.])

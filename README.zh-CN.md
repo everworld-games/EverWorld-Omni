@@ -4,9 +4,10 @@
 
 <p align="center">
   <a href="#compose2va">试拍双人镜头</a> ·
+  <a href="https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0">在线试玩</a> ·
   <a href="#quickstart">安装 SDK</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Base</a> · <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo">Turbo</a> ·
-  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI#try-compose2va">ComfyUI</a> ·
+  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI">ComfyUI (19.68 GiB)</a> ·
   <a href="https://everworld.games/zh/omni/">项目主页</a> ·
   <a href="README.md">English</a>
 </p>
@@ -44,7 +45,7 @@ everworld-omni --variant turbo --cpu-offload \
 
 上面沿用双人示例的输入和种子，实际画面会随运行环境变化。再加 `--last-frame end.png` 时，尾帧占用 `<Picture 2>`，请把角色图改为 `<Picture 3>`。也可以只给首帧和有权使用的人声参考：`--first-frame portrait.png --ref audio:voice.wav`。
 
-**ComfyUI**　在 [Ref2VA 工作流](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/workflows/everworld_omni_ref2va.json?download=true) 里，把角色图交给 `MiniMaxH3ReferenceToVideo`，再将它的条件输出接到 `MiniMaxH3AddGuide`，用后者指定首帧或尾帧。沿用同一份权重，无需另找第五个模板。[ComfyUI 指南](docs/COMFYUI.md)
+**ComfyUI**　直接将独立的 [Compose2VA 入门工作流 JSON](comfyui/workflows/everworld_omni_compose2va.json) 拖入画布即可运行（默认加载约 19.68 GiB 剪枝版 Turbo INT8 单文件，画布已预置默认静音的可选尾帧与人声参考节点，按 `Ctrl+B` 一键开启）。注意：ComfyUI 中 `MiniMaxH3AddGuide` 仅在潜空间锚定首帧、不占用 `<Picture>` 编号，因此 `ref_image_0` 对应 **`<Picture 1>`**（与上方 CLI 编号不同）。[ComfyUI 指南与 16–24 GB 配方](docs/COMFYUI.md)
 
 <a id="abstract"></a>
 
@@ -72,6 +73,7 @@ everworld-omni --variant turbo --cpu-offload \
 
 ## 最新动态
 
+- **2026-12-28** · **v1.0.1 创作者热更新**：正式发布独立 [Compose2VA ComfyUI 工作流 JSON](comfyui/workflows/everworld_omni_compose2va.json)、零重训 AdaLN-Curve 无损剪枝版 6 步 Turbo 权重（**约 19.68 GiB** `INT8 ConvRot` / `FP8 scaled`，较未剪枝 INT8 直降 **~12.2 GiB**、全区间 AdaLN 误差仅 `2.3e-6`），同步补齐 [16–24 GB 消费卡组合配方与 H3 插件兼容清单](docs/COMFYUI.md) 及[在线 Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0) 入口。
 - **2026-12-25** · [Compose2VA](#compose2va) 在 SDK、CLI 与本地 Gradio Studio 中全面上线：同一请求可直接组合 `first_frame` / `last_frame` 首尾帧与图像、视频、音频参考（含首帧 + 纯音频音色参考），直接运行在统一的 33B Base 与 Turbo 权重上。欢迎用两张人像的原图和提示词试拍双人镜头。
 - **2026-12-25** · 发布 [同步音频评测与进展报告](docs/AUDIO.zh-CN.md)，汇总 MultiRef-Compass 6 项音频指标（Base 与 Turbo）、VA20 首帧音频评测、音频提示词架构与演进路线。
 - **2026-12-25** · 发布 [OmniVBench 768P 评测报告](docs/OMNIVBENCH.zh-CN.md)，覆盖 813 个用例、7 类任务和 18 个子任务。
@@ -101,14 +103,14 @@ everworld-omni --variant turbo --cpu-offload \
 
 ## 模型与权重
 
-第一次使用，推荐 [ComfyUI 6 步 Turbo](docs/COMFYUI.md)。已经有 H3 编码器和两个 VAE 的用户只需下载一个 Omni 文件，即可替代原有的 FL2VA 与 Ref2VA。全新安装时，Turbo INT8 加三份共享组件约需 49.5 GiB 磁盘空间；Diffusers 版加 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 共享组件约需 134 GiB。另留缓存空间，文件大小不等于显存需求。
+第一次使用，推荐 [ComfyUI 6 步 Turbo 剪枝版](docs/COMFYUI.md)。已经有 H3 编码器和两个 VAE 的用户只需下载一个 **约 19.68 GiB 的 AdaLN 剪枝单文件**，即可替代原有的 FL2VA 与 Ref2VA。全新安装时，剪枝版 Turbo INT8 加三份共享组件约需 **37.5 GiB** 磁盘空间（较未剪枝版减少 12.0 GiB）；Diffusers 版加 [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 共享组件约需 134 GiB。另留缓存空间，文件大小不等于显存需求。
 
 | 模型 | 参数 | 输入 → 输出 | 状态 |
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | Compose2VA + 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>可直接下载</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步 · R5 step 60 EMA</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同样支持 Compose2VA 与四种基础模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>[300 组评测](docs/MULTIREF_TURBO.md)</sub> |
-| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | 同一文件覆盖 FL2VA、Ref2VA 与 Compose2VA<br>→ 附 4 套入门工作流 JSON | **权重已公开**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
-| **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前改写可用任意兼容 VLM 替代</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · **剪枝 INT8 / FP8** + 原版</sub> | **约 19.68 GiB 剪枝 Turbo**<br><sub>原版 31.67–61.73 GiB</sub> | 同一文件覆盖 T2VA / I2VA / FL2VA / Ref2VA / Compose2VA<br>→ **附 5 套入门工作流 JSON**（含独立 Compose2VA） | **v1.0.1 已更新**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
+| **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前可用[Compose2VA 导演 Prompt](docs/COMFYUI.md#compose2va-director-prompt)替代</sub> |
 
 命令行首次运行可直接跳到[快速开始](#quickstart)，自动下载所选模型。以下是可选的离线预下载：安装 SDK 后在仓库根目录执行，只下载 Turbo，不含展示视频。离线运行还需[共享编码器和 VAE](docs/WEIGHTS.md#offline)，并传入 `--variant turbo --model-id "$OMNI_TURBO"`。遇到 HTTP 429 时，按提示等待后在同一目录重试；也可用 `hf auth login` 登录。
 
@@ -605,8 +607,10 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 - EverWorld-Omni-1.0-Turbo（6 步）
   - [x] 权重、6 步 `renoise` SDK 支持与 MultiRef-Compass 300 题评测报告
 - ComfyUI 与社区生态
-  - [x] ComfyUI 单文件格式（`bf16` / `fp8_scaled` / `int8_convrot`）与四模式官方工作流 JSON
+  - [x] ComfyUI 单文件格式（`bf16` / `fp8_scaled` / `int8_convrot`）、无损 AdaLN-Curve 剪枝版 Turbo 权重（约 19.68 GiB）与五套官方工作流 JSON（含独立 Compose2VA）
   - [x] LoRA 训练脚本与三套入门配置
+  - [ ] 剪枝版 GGUF（`Q8_0` / `Q6_K` / `Q4_K_M`），直通 `ComfyUI-GGUF`、`stable-diffusion.cpp` 与 `WanGP`
+  - [ ] Omni 1.5 生态：反 CFG `CFGGuider` 高稳档位、RTX 5090 `NVFP4`、`vllm-omni` 适配与全球无地域限制路线
 - EverWorld-Omni-PE-1.0（提示词模型）
   - [ ] 权重
 
@@ -615,10 +619,11 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 
 ## 社区与衍生生态
 
-- **ComfyUI 单文件与工作流**：[ComfyUI 指南](docs/COMFYUI.md) · [`comfyui/workflows/`](comfyui/workflows/)（T2VA / I2VA / FL2VA / REF2VA 四个官方模板，单文件替代 FL2VA + Ref2VA）
-- **LoRA 训练与示例**：Omni 与 MiniMax-H3 主干完全同构，一套 LoRA 跨四模式通用；提供独立训练脚本 `scripts/train_lora.py`（支持导出 PEFT 与 ComfyUI 单文件 LoRA）与三套入门配置，见 [LoRA 训练指南](docs/LORA_TRAINING.md)
-- **常见问题与商用说明**：[FAQ](docs/FAQ.md)（商用门槛、地区适用范围、4090/5090 显存与 ComfyUI 配置）
-- **社区作品与交流**：欢迎在 [GitHub Discussions](https://github.com/everworld-games/EverWorld-Omni/discussions) 分享量化、LoRA、工作流与短片，优秀作品将收录至 [社区作品墙](docs/COMMUNITY.md)
+- **ComfyUI 单文件与 5 套工作流**：[ComfyUI 指南](docs/COMFYUI.md) · [`comfyui/workflows/`](comfyui/workflows/)（T2VA / I2VA / FL2VA / REF2VA / **COMPOSE2VA**，默认单文件约 19.68 GiB，直接兼容 `TAE` / `LatentUpscaler` / `ResCascade` / `Motion-Context` 等 H3 插件）
+- **零门槛在线试玩**：[Hugging Face Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0) · [评测浏览空间](https://huggingface.co/spaces/EverWorld/EverWorld-Omni-1.0-Evaluation-Explorer)
+- **LoRA 训练与示例**：Omni 与 MiniMax-H3 主干完全同构，一套 LoRA 跨五模式通用；提供独立训练脚本 `scripts/train_lora.py`（支持导出 PEFT 与 ComfyUI 单文件 LoRA）与三套入门配置，见 [LoRA 训练指南](docs/LORA_TRAINING.md)
+- **常见问题与商用说明**：[FAQ](docs/FAQ.md)（三层授权口径、欧美/英/韩合规路径、16–24 GB 消费卡配方）
+- **社区作品与消费卡实测征集**：欢迎在 [GitHub Discussions](https://github.com/everworld-games/EverWorld-Omni/discussions) 提交 GGUF 量化、RTX 4070/4090/5090 实测数据、LoRA 与短片，优秀作品将收录至 [社区作品墙](docs/COMMUNITY.md)
 
 
 ### 引用
@@ -658,8 +663,8 @@ EverWorld-Omni-1.0 建立在以下项目之上。
 
 ## 地区与许可声明
 
-Base 和 Turbo 均基于 MiniMax-H3 微调。模型权重遵循 MiniMax H3 Community License Agreement，仅限协议允许的地区下载与使用（**不含欧盟、英国、韩国与美国**）。
-
-推理 SDK 和脚本采用 [Apache-2.0](LICENSE) 许可。详见 [NOTICE](NOTICE) 和 [常见问题](docs/FAQ.md)。
+1. **代码、SDK、5 套 ComfyUI 工作流与剪枝/转换工具——全球 [Apache-2.0](LICENSE)**：本仓库全部代码无任何地域限制。
+2. **Omni 1.0 Base 与 Turbo 权重——继承 MiniMax H3 Community License Agreement**：由于 Omni 1.0 基于 `MiniMaxAI/MiniMax-H3` 微调，模型权重依法遵循上游协议，仅限协议允许的地区下载与使用（**不含欧盟、英国、韩国与美国**），并非 EverWorld 主动限制。
+3. **欧美/英/韩创作者路径与长期规划**：协议排除地区或年收入 ≥ 2,000 万美元的商业使用，可向 **MiniMax** 或授权分发商（如 **Comfy**）申请商业授权，或先通过托管 [Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0) 在线体验；我们也在技术路线中同步推进上游授权协商与无地域限制底模评估。详见 [NOTICE](NOTICE) 和 [常见问题](docs/FAQ.md)。
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.

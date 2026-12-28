@@ -85,13 +85,54 @@ def test_comfy_qkv_and_swiglu_roundtrip():
     assert torch.equal(comfy_qkv, expected)
 
 
-def test_four_comfyui_workflows_valid_and_unified():
+def test_adaln_curve_basis_and_pruned_metadata():
+    torch.manual_seed(7)
+    te = {
+        "time_embedder.proj_in.weight": torch.randn(64, 256) * 0.02,
+        "time_embedder.proj_in.bias": torch.randn(64) * 0.01,
+        "time_embedder.proj_out.weight": torch.randn(32, 64) * 0.02,
+        "time_embedder.proj_out.bias": torch.randn(32) * 0.01,
+    }
+    table, basis_vh, rel_l2 = c2c.compute_adaln_curve_basis(te, grid=1025, rank=12)
+    assert table.shape == (1025, 12) and table.dtype == torch.float32
+    assert basis_vh.shape == (12, 32) and basis_vh.dtype == torch.float32
+    assert rel_l2 < 1e-4
+
+    # Verify projected adaln linear matches unpruned forward pass at off-grid timesteps
+    w_adaln = torch.randn(48, 32) * 0.05
+    w_pruned = w_adaln @ basis_vh.T
+    t_off = torch.tensor([0.073, 0.314, 0.888], dtype=torch.float32)
+    e_true = c2c.evaluate_minimax_time_embedder(
+        t_off,
+        te["time_embedder.proj_in.weight"],
+        te["time_embedder.proj_in.bias"],
+        te["time_embedder.proj_out.weight"],
+        te["time_embedder.proj_out.bias"],
+    )
+    y_true = e_true @ w_adaln.T
+    pos = t_off * (1025 - 1)
+    i0 = pos.floor().long()
+    coords = torch.lerp(table[i0], table[i0 + 1], (pos - i0.float())[:, None])
+    y_pruned = coords @ w_pruned.T
+    assert (y_pruned - y_true).norm() / y_true.norm() < 1e-4
+
+    meta = c2c.build_comfy_metadata(prune_adaln=True, adaln_grid=1025, adaln_rank=12)
+    tr_cfg = json.loads(meta["config"])["transformer"]
+    assert tr_cfg["time_embed_dim"] == 12
+    assert tr_cfg["adaln_curve_grid"] == 1025
+    assert c2c._quant_group_size("blocks.0.adaln_proj.linear.weight", prune_adaln=True) is None
+    assert c2c._quant_group_size("blocks.0.adaln_proj.linear.weight", prune_adaln=False) == 64
+    assert c2c._quant_group_size("blocks.0.attn.qkv_proj.weight", prune_adaln=True) == 256
+
+
+def test_five_comfyui_workflows_valid_and_unified():
     wf_dir = ROOT / "comfyui/workflows"
     expected_files = {
         "everworld_omni_t2va.json": "FL2VA",
         "everworld_omni_i2va.json": "FL2VA",
         "everworld_omni_fl2va.json": "FL2VA",
         "everworld_omni_ref2va.json": "Ref2VA",
+        "everworld_omni_compose2va.json": "FL2VA+Ref2VA",
     }
     loaded_unets = set()
     for fname, expected_slot in expected_files.items():
@@ -105,13 +146,13 @@ def test_four_comfyui_workflows_valid_and_unified():
             nodes.extend(sg.get("nodes", []))
         unets = [n["widgets_values"][0] for n in nodes if n.get("type") == "UNETLoader"]
         assert len(unets) == 1
-        assert unets[0].startswith("everworld_omni_1.0") and unets[0].endswith(".safetensors")
+        assert unets[0] == "everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors"
         loaded_unets.add(unets[0])
         # External Turbo LoRA toggle must default OFF when using Omni Turbo natively
         for n in nodes:
             if n.get("type") == "PrimitiveBoolean" and "Turbo" in str(n.get("title", "")):
                 assert n["widgets_values"][0] is False
-    # All 4 workflows (both FL2VA and Ref2VA slots) load the exact same single unified Omni file!
+    # All 5 workflows load the exact same single pruned unified Omni file!
     assert len(loaded_unets) == 1
 
 

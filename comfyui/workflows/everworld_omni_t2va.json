@@ -26,10 +26,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "## Omni 1.0 · T2VA\n1. Select **one** Omni file and your H3 encoder and VAEs. No external LoRA or upscaler.\n2. **Use Base schedule**: off for Turbo (6 steps), on for Base (50 steps). Change BOTH the model and this switch when changing versions.\n3. Replace the prompt and any example images. Length is frames at 24 fps: 124 = about 5 s, 243 = about 10 s. Start small.\n\n[Guide](https://github.com/everworld-games/EverWorld-Omni/blob/main/docs/COMFYUI.md)"
+        "## Omni 1.0 · T2VA\n1. Select **one** Omni file (default: 19.68 GiB pruned Turbo INT8) and your H3 encoder and VAEs. Do **NOT** stack external LightX2V/PDD Turbo LoRAs.\n2. **Use Base schedule**: off for Turbo (6 steps), on for Base (50 steps). Change BOTH the model and this switch when changing versions.\n3. Replace the prompt and any example images. Length is frames at 24 fps: 124 = about 5 s, 243 = about 10 s. Start small.\n\n[ComfyUI Guide & 16-24 GB Recipe](https://github.com/everworld-games/EverWorld-Omni/blob/main/docs/COMFYUI.md)"
       ],
       "widgets_values_named": {
-        "text": "## Omni 1.0 · T2VA\n1. Select **one** Omni file and your H3 encoder and VAEs. No external LoRA or upscaler.\n2. **Use Base schedule**: off for Turbo (6 steps), on for Base (50 steps). Change BOTH the model and this switch when changing versions.\n3. Replace the prompt and any example images. Length is frames at 24 fps: 124 = about 5 s, 243 = about 10 s. Start small.\n\n[Guide](https://github.com/everworld-games/EverWorld-Omni/blob/main/docs/COMFYUI.md)"
+        "text": "## Omni 1.0 · T2VA\n1. Select **one** Omni file (default: 19.68 GiB pruned Turbo INT8) and your H3 encoder and VAEs. Do **NOT** stack external LightX2V/PDD Turbo LoRAs.\n2. **Use Base schedule**: off for Turbo (6 steps), on for Base (50 steps). Change BOTH the model and this switch when changing versions.\n3. Replace the prompt and any example images. Length is frames at 24 fps: 124 = about 5 s, 243 = about 10 s. Start small.\n\n[ComfyUI Guide & 16-24 GB Recipe](https://github.com/everworld-games/EverWorld-Omni/blob/main/docs/COMFYUI.md)"
       }
     },
     {
@@ -38,7 +38,7 @@
       "title": "Omni · select one diffusion model",
       "pos": [
         0,
-        350
+        360
       ],
       "size": [
         500,
@@ -52,9 +52,9 @@
         "cnr_id": "comfy-core",
         "models": [
           {
-            "name": "everworld_omni_1.0_turbo_int8_convrot.safetensors",
+            "name": "everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors",
             "directory": "diffusion_models",
-            "url": "https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_turbo_int8_convrot.safetensors"
+            "url": "https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors"
           }
         ]
       },
@@ -70,11 +70,11 @@
         }
       ],
       "widgets_values": [
-        "everworld_omni_1.0_turbo_int8_convrot.safetensors",
+        "everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors",
         "default"
       ],
       "widgets_values_named": {
-        "unet_name": "everworld_omni_1.0_turbo_int8_convrot.safetensors",
+        "unet_name": "everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors",
         "weight_dtype": "default"
       }
     },
@@ -84,7 +84,7 @@
       "title": "H3 · text encoder",
       "pos": [
         0,
-        525
+        535
       ],
       "size": [
         500,
@@ -131,7 +131,7 @@
       "title": "H3 · video VAE",
       "pos": [
         0,
-        720
+        730
       ],
       "size": [
         500,
@@ -175,7 +175,7 @@
       "title": "H3 · audio VAE",
       "pos": [
         0,
-        860
+        870
       ],
       "size": [
         500,
@@ -1111,8 +1111,10 @@
       "model": "EverWorld-Omni-1.0",
       "mode": "T2VA",
       "replaced_h3_slot": "FL2VA",
-      "default_checkpoint": "everworld_omni_1.0_turbo_int8_convrot.safetensors",
+      "default_checkpoint": "everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors",
       "compatible_checkpoints": [
+        "everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors",
+        "everworld_omni_1.0_turbo_pruned_fp8_scaled.safetensors",
         "everworld_omni_1.0_turbo_int8_convrot.safetensors",
         "everworld_omni_1.0_turbo_fp8_scaled.safetensors",
         "everworld_omni_1.0_turbo_bf16.safetensors",

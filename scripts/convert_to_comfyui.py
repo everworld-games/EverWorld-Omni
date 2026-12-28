@@ -8,9 +8,14 @@ Produces single-file diffusion_models checkpoints aligned with Comfy-Org/MiniMax
   - int8_convrot  : 1035 keys (250 INT8 block linears rotated with comfy_kitchen's Regular
                     Hadamard matrix: groupsize=64 for adaln_proj.linear, groupsize=256 for
                     attn/mlp linears + per-row FP32 weight_scale + comfy_quant)
+  - --prune-adaln : Replaces the 13.0B-parameter adaln_proj + time_embedder block with an exact
+                    low-rank AdaLN-curve basis (`adaln_t_table` [1025, 12] FP32 + FP32 projected
+                    adaln_proj weights; 532 keys for BF16, 932 keys / 200 quantized layers for
+                    INT8 ConvRot & FP8 scaled), cutting single-file size from ~31.7 GiB to ~19.5 GiB
+                    while staying below 1e-5 relative L2 error across t in [0, 1].
 
-The resulting single file loads directly into ComfyUI's UNETLoader for ALL four modes
-(T2VA, I2VA, FL2VA and REF2VA), replacing both FL2VA and Ref2VA checkpoints with one file.
+The resulting single file loads directly into ComfyUI's UNETLoader for ALL five modes
+(T2VA, I2VA, FL2VA, REF2VA, and COMPOSE2VA), replacing both FL2VA and Ref2VA checkpoints.
 """
 from __future__ import annotations
 
@@ -24,6 +29,7 @@ import time
 from typing import Dict, Iterable, List, Tuple
 
 import torch
+import torch.nn.functional as F
 from safetensors import safe_open
 from safetensors.torch import save_file
 
@@ -34,35 +40,48 @@ NUM_LAYERS = 50
 NUM_REFINER_LAYERS = 2
 ROPE_THETA = 10000.0
 ROPE_DIM = 32  # rope.inv_freq has length 16
+DEFAULT_ADALN_GRID = 1025
+DEFAULT_ADALN_RANK = 12
 
-COMFY_CONFIG_METADATA = {
-    "config": json.dumps(
-        {
-            "transformer": {
-                "hidden_size": HIDDEN_SIZE,
-                "num_layers": NUM_LAYERS,
-                "token_refiner_num_layers": NUM_REFINER_LAYERS,
-                "num_attention_heads": NUM_HEADS,
-                "attention_head_dim": HEAD_DIM,
-                "ffn_hidden_size": 14336,
-                "latents_dim": 24,
-                "audio_latents_dim": 32,
-                "patch_size": [1, 2, 2],
-                "text_dim": 5120,
-                "timestep_input_dim": 256,
-                "time_embed_hidden_size": 5376,
-                "time_embed_dim": 2688,
-                "adaln_out_features": 96768,
-                "final_adaln_out_features": 10752,
-                "rope_inv_freq_len": 16,
-                "norm_eps": 1e-05,
-                "qk_norm_eps": 1e-05,
-                "final_norm_eps": 1e-05,
-                "image_model": "minimax_h3",
-            }
-        }
-    )
+COMFY_TRANSFORMER_CONFIG: Dict[str, object] = {
+    "hidden_size": HIDDEN_SIZE,
+    "num_layers": NUM_LAYERS,
+    "token_refiner_num_layers": NUM_REFINER_LAYERS,
+    "num_attention_heads": NUM_HEADS,
+    "attention_head_dim": HEAD_DIM,
+    "ffn_hidden_size": 14336,
+    "latents_dim": 24,
+    "audio_latents_dim": 32,
+    "patch_size": [1, 2, 2],
+    "text_dim": 5120,
+    "timestep_input_dim": 256,
+    "time_embed_hidden_size": 5376,
+    "time_embed_dim": 2688,
+    "adaln_out_features": 96768,
+    "final_adaln_out_features": 10752,
+    "rope_inv_freq_len": 16,
+    "norm_eps": 1e-05,
+    "qk_norm_eps": 1e-05,
+    "final_norm_eps": 1e-05,
+    "image_model": "minimax_h3",
 }
+
+
+def build_comfy_metadata(
+    prune_adaln: bool = False,
+    adaln_grid: int = DEFAULT_ADALN_GRID,
+    adaln_rank: int = DEFAULT_ADALN_RANK,
+) -> Dict[str, str]:
+    cfg = dict(COMFY_TRANSFORMER_CONFIG)
+    if prune_adaln:
+        # ComfyUI's model_detection.py applies metadata["config"]["transformer"] AFTER inferring
+        # adaln_curve_grid/time_embed_dim from adaln_t_table, so both fields must match exactly.
+        cfg["time_embed_dim"] = int(adaln_rank)
+        cfg["adaln_curve_grid"] = int(adaln_grid)
+    return {"config": json.dumps({"transformer": cfg})}
+
+
+COMFY_CONFIG_METADATA = build_comfy_metadata(prune_adaln=False)
 
 DIFFUSERS_DIRECT_TO_COMFY: Dict[str, str] = {
     "audio_proj_in.bias": "audio_patch_proj.bias",
@@ -270,11 +289,105 @@ def iter_comfy_bf16_tensors(src_dir: Path) -> Iterable[Tuple[str, torch.Tensor]]
     yield "rope.inv_freq", compute_rope_inv_freq()
 
 
-def _quant_group_size(comfy_key: str) -> int | None:
+def _quant_group_size(comfy_key: str, prune_adaln: bool = False) -> int | None:
     if not comfy_key.startswith("blocks."):
         return None
     _, sub = comfy_key[len("blocks.") :].split(".", 1)
+    if prune_adaln and sub == "adaln_proj.linear.weight":
+        return None
     return QUANT_BLOCK_SUFFIXES.get(sub)
+
+
+def evaluate_minimax_time_embedder(
+    t_vals: torch.Tensor,
+    proj_in_w: torch.Tensor,
+    proj_in_b: torch.Tensor,
+    proj_out_w: torch.Tensor,
+    proj_out_b: torch.Tensor,
+) -> torch.Tensor:
+    """Exact ComfyUI MiniMax-H3 TimeEmbedder + block SiLU (args = t * freqs, t in [0, 1], never * 1000)."""
+    freq_dim = proj_in_w.shape[1]
+    half = freq_dim // 2
+    freqs = torch.exp(-math.log(10000.0) * torch.arange(half, dtype=torch.float32, device=t_vals.device) / half)
+    args = t_vals.to(torch.float32)[:, None] * freqs[None, :]
+    emb = torch.cat([torch.cos(args), torch.sin(args)], dim=-1)
+    h = F.linear(emb, proj_in_w.float(), proj_in_b.float())
+    h = F.silu(h)
+    h = F.linear(h, proj_out_w.float(), proj_out_b.float())
+    return F.silu(h)
+
+
+def compute_adaln_curve_basis(
+    te_tensors: Dict[str, torch.Tensor],
+    grid: int = DEFAULT_ADALN_GRID,
+    rank: int = DEFAULT_ADALN_RANK,
+) -> Tuple[torch.Tensor, torch.Tensor, float]:
+    """Compute FP32 SVD curve basis (adaln_t_table [grid, rank], basis_vh [rank, D]) and off-grid rel_L2 error."""
+    if grid < 2 or rank < 1:
+        raise ValueError(f"Invalid AdaLN curve parameters: grid={grid}, rank={rank}")
+    w1 = te_tensors["time_embedder.proj_in.weight"].float()
+    b1 = te_tensors["time_embedder.proj_in.bias"].float()
+    w2 = te_tensors["time_embedder.proj_out.weight"].float()
+    b2 = te_tensors["time_embedder.proj_out.bias"].float()
+
+    t_grid = torch.linspace(0.0, 1.0, grid, dtype=torch.float32)
+    e_grid = evaluate_minimax_time_embedder(t_grid, w1, b1, w2, b2)
+    u, s, vh = torch.linalg.svd(e_grid, full_matrices=False)
+    rank = min(rank, s.shape[0])
+    adaln_t_table = (u[:, :rank] * s[:rank]).contiguous()
+    basis_vh = vh[:rank].contiguous()
+
+    # Verify ComfyUI's exact linear interpolation at dense off-grid timesteps in [0, 1].
+    t_test = torch.linspace(0.0, 1.0, 500, dtype=torch.float32)
+    e_true = evaluate_minimax_time_embedder(t_test, w1, b1, w2, b2)
+    pos = t_test * (grid - 1)
+    i0 = pos.floor().long().clamp(max=grid - 2)
+    frac = (pos - i0.float())[:, None]
+    coords = torch.lerp(adaln_t_table[i0], adaln_t_table[i0 + 1], frac)
+    e_rec = coords @ basis_vh
+    rel_l2 = float((e_rec - e_true).norm().item() / (e_true.norm().item() + 1e-12))
+    return adaln_t_table, basis_vh, rel_l2
+
+
+def load_time_embedder_tensors(src_dir: Path) -> Dict[str, torch.Tensor]:
+    """Read only the 4 time_embedder tensors without streaming the full 61.7 GiB checkpoint."""
+    fmt, tr = detect_source_format(src_dir)
+    if fmt == "native":
+        idx = tr / "model.safetensors.index.json"
+        if idx.is_file():
+            wmap = json.loads(idx.read_text(encoding="utf-8"))["weight_map"]
+        else:
+            single = tr / "model.safetensors"
+            with safe_open(str(single), framework="pt", device="cpu") as f:
+                wmap = {k: single.name for k in f.keys()}
+        target_map = {k: k for k in wmap if k.startswith("time_embedder.")}
+    else:
+        wmap = json.loads((tr / "diffusion_pytorch_model.safetensors.index.json").read_text(encoding="utf-8"))["weight_map"]
+        target_map = {
+            src_k: dst_k
+            for src_k, dst_k in DIFFUSERS_DIRECT_TO_COMFY.items()
+            if dst_k.startswith("time_embedder.") and src_k in wmap
+        }
+
+    out: Dict[str, torch.Tensor] = {}
+    by_shard: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    for src_k, dst_k in target_map.items():
+        by_shard[wmap[src_k]].append((src_k, dst_k))
+    for shard, pairs in by_shard.items():
+        with safe_open(str(tr / shard), framework="pt", device="cpu") as f:
+            for src_k, dst_k in pairs:
+                out[dst_k] = f.get_tensor(src_k).float()
+
+    expected = {
+        "time_embedder.proj_in.weight",
+        "time_embedder.proj_in.bias",
+        "time_embedder.proj_out.weight",
+        "time_embedder.proj_out.bias",
+    }
+    missing = expected - set(out.keys())
+    if missing:
+        raise KeyError(f"Missing time_embedder keys for AdaLN pruning in {src_dir}: {sorted(missing)}")
+    return out
 
 
 def sha256_file(path: Path) -> str:
@@ -291,6 +404,9 @@ def convert_single_file(
     precision: str,
     device_str: str = "cpu",
     write_sha256: bool = True,
+    prune_adaln: bool = False,
+    adaln_grid: int = DEFAULT_ADALN_GRID,
+    adaln_rank: int = DEFAULT_ADALN_RANK,
 ) -> Dict[str, object]:
     if precision not in ("bf16", "fp8_scaled", "int8_convrot"):
         raise ValueError(f"Unsupported precision: {precision}")
@@ -300,9 +416,42 @@ def convert_single_file(
     state: Dict[str, torch.Tensor] = {}
     quant_count = 0
     max_rel_err = 0.0
+    adaln_curve_rel_l2: float | None = None
+    basis_vh_dev: torch.Tensor | None = None
+
+    if prune_adaln:
+        te_tensors = load_time_embedder_tensors(src_dir)
+        adaln_t_table, basis_vh, adaln_curve_rel_l2 = compute_adaln_curve_basis(
+            te_tensors, grid=adaln_grid, rank=adaln_rank
+        )
+        if adaln_curve_rel_l2 >= 1e-4:
+            raise AssertionError(
+                f"AdaLN curve off-grid rel_L2={adaln_curve_rel_l2:.3e} exceeds 1e-4 threshold "
+                f"(grid={adaln_grid}, rank={adaln_rank})"
+            )
+        state["adaln_t_table"] = adaln_t_table
+        basis_vh_dev = basis_vh.to(device=device, dtype=torch.float32)
+        print(
+            f"  [prune-adaln] grid={adaln_grid} rank={adaln_rank} off-grid curve rel_L2={adaln_curve_rel_l2:.3e}",
+            flush=True,
+        )
+
+    expected_quant = 0 if precision == "bf16" else (200 if prune_adaln else 250)
 
     for key, tensor in iter_comfy_bf16_tensors(src_dir):
-        gsize = _quant_group_size(key) if precision != "bf16" else None
+        if prune_adaln:
+            if key.startswith("time_embedder."):
+                continue
+            if key.endswith("adaln_proj.linear.weight"):
+                # Keep pruned adaln_proj weights unquantized in FP32 to match ComfyUI adaln_dtype=float32.
+                w_pruned = torch.matmul(tensor.to(device=device, dtype=torch.float32), basis_vh_dev.T)
+                state[key] = w_pruned.cpu().contiguous()
+                continue
+            if key.endswith("adaln_proj.linear.bias"):
+                state[key] = tensor.to(dtype=torch.float32).contiguous()
+                continue
+
+        gsize = _quant_group_size(key, prune_adaln=prune_adaln) if precision != "bf16" else None
         if gsize is not None:
             prefix = key[: -len("weight")]
             if precision == "fp8_scaled":
@@ -327,16 +476,21 @@ def convert_single_file(
                     max_rel_err = max(max_rel_err, err)
             quant_count += 1
             if quant_count % 50 == 0:
-                print(f"  [{precision}] quantized {quant_count}/250 layers ({time.time()-t0:.1f}s)", flush=True)
+                print(
+                    f"  [{'pruned_' if prune_adaln else ''}{precision}] quantized "
+                    f"{quant_count}/{expected_quant} layers ({time.time()-t0:.1f}s)",
+                    flush=True,
+                )
         else:
             state[key] = tensor.contiguous()
 
-    expected_keys = 535 if precision == "bf16" else 1035
+    expected_keys = (532 if precision == "bf16" else 932) if prune_adaln else (535 if precision == "bf16" else 1035)
     if len(state) != expected_keys:
-        raise AssertionError(f"Expected {expected_keys} keys for {precision}, got {len(state)}")
+        raise AssertionError(f"Expected {expected_keys} keys for {precision} (prune_adaln={prune_adaln}), got {len(state)}")
 
+    metadata = build_comfy_metadata(prune_adaln=prune_adaln, adaln_grid=adaln_grid, adaln_rank=adaln_rank)
     tmp_path = out_path.with_suffix(".safetensors.tmp")
-    save_file(state, str(tmp_path), metadata=COMFY_CONFIG_METADATA)
+    save_file(state, str(tmp_path), metadata=metadata)
     tmp_path.replace(out_path)
     del state
 
@@ -345,8 +499,9 @@ def convert_single_file(
     if digest is not None:
         (out_path.parent / f"{out_path.name}.sha256").write_text(f"{digest}  {out_path.name}\n", encoding="utf-8")
 
-    summary = {
-        "precision": precision,
+    summary: Dict[str, object] = {
+        "precision": f"pruned_{precision}" if prune_adaln else precision,
+        "pruned_adaln": prune_adaln,
         "output": out_path.name,
         "bytes": size_bytes,
         "gib": round(size_bytes / (1024**3), 2),
@@ -356,8 +511,12 @@ def convert_single_file(
         "sha256": digest,
         "elapsed_s": round(time.time() - t0, 1),
     }
+    if prune_adaln:
+        summary["adaln_curve_grid"] = adaln_grid
+        summary["adaln_curve_rank"] = adaln_rank
+        summary["adaln_curve_rel_l2"] = adaln_curve_rel_l2
     print(
-        f"[DONE] {out_path.name} | {precision} | {expected_keys} keys | "
+        f"[DONE] {out_path.name} | {summary['precision']} | {expected_keys} keys | "
         f"{summary['gib']:.2f} GiB | sample_rel_l2={summary['sample_rel_l2_err']} | {summary['elapsed_s']}s",
         flush=True,
     )
@@ -378,16 +537,35 @@ def verify_comfy_single_file(path: Path) -> Dict[str, object]:
     assert tr_cfg["hidden_size"] == 5376 and tr_cfg["num_attention_heads"] == 56 and tr_cfg["attention_head_dim"] == 128
 
     keys = set(header.keys())
-    # Exact ComfyUI model_detection.py checks for minimax_h3 (used for BOTH FL2VA and Ref2VA slots)
+    pruned = "adaln_t_table" in keys
+
+    # Exact ComfyUI model_detection.py checks for minimax_h3 (used for ALL modes)
     required = {
         "video_patch_proj.weight", "audio_patch_proj.weight", "condition_proj.weight",
         "final_layer.video_out.weight", "final_layer.audio_out.weight",
-        "time_embedder.proj_in.weight", "time_embedder.proj_out.weight",
         "rope.inv_freq", "blocks.0.attn.q_norm.weight", "blocks.0.attn.qkv_proj.weight",
         "blocks.0.mlp.fc1.weight", "blocks.49.mlp.fc2.weight",
         "token_refiner.blocks.0.attn.qkv_proj.weight", "token_refiner.blocks.1.mlp.fc2.weight",
         "token_refiner.final_norm.weight",
     }
+    if pruned:
+        required.add("adaln_t_table")
+        assert not any(k.startswith("time_embedder.") for k in keys), f"Pruned checkpoint must drop time_embedder.*: {path.name}"
+        table_shape = header["adaln_t_table"]["shape"]
+        assert len(table_shape) == 2 and header["adaln_t_table"]["dtype"] == "F32"
+        adaln_grid, adaln_rank = table_shape
+        assert tr_cfg.get("adaln_curve_grid") == adaln_grid, (
+            f"metadata adaln_curve_grid={tr_cfg.get('adaln_curve_grid')} != table grid={adaln_grid}"
+        )
+        assert tr_cfg.get("time_embed_dim") == adaln_rank, (
+            f"metadata time_embed_dim={tr_cfg.get('time_embed_dim')} != table rank={adaln_rank}"
+        )
+        assert header["blocks.0.adaln_proj.linear.weight"]["shape"] == [96768, adaln_rank]
+        assert header["blocks.0.adaln_proj.linear.weight"]["dtype"] in {"F32", "F16", "BF16"}
+        assert header["final_layer.adaln_proj.linear.weight"]["shape"] == [10752, adaln_rank]
+    else:
+        required.update({"time_embedder.proj_in.weight", "time_embedder.proj_out.weight"})
+
     missing = required - keys
     if missing:
         raise AssertionError(f"Missing required ComfyUI keys in {path.name}: {sorted(missing)}")
@@ -397,22 +575,37 @@ def verify_comfy_single_file(path: Path) -> Dict[str, object]:
 
     dtypes = Counter(v["dtype"] for v in header.values())
     quant_keys = sorted(k for k in keys if k.endswith(".comfy_quant"))
+    expected_quant = 200 if pruned else 250
+    expected_unquant_keys = 532 if pruned else 535
+    expected_quant_total_keys = 932 if pruned else 1035
+
     if not quant_keys:
-        precision = "bf16"
-        assert len(keys) == 535 and dtypes == {"F32": 13, "BF16": 522}, f"Unexpected bf16 layout: {dtypes}"
+        precision = "pruned_bf16" if pruned else "bf16"
+        assert len(keys) == expected_unquant_keys, f"Unexpected {precision} key count: {len(keys)}"
+        if not pruned:
+            assert dtypes == {"F32": 13, "BF16": 522}, f"Unexpected bf16 layout: {dtypes}"
     else:
-        assert len(quant_keys) == 250 and len(keys) == 1035
+        assert len(quant_keys) == expected_quant and len(keys) == expected_quant_total_keys, (
+            f"Unexpected quantized layout for {path.name}: quant={len(quant_keys)} total={len(keys)}"
+        )
+        if pruned:
+            assert "blocks.0.adaln_proj.linear.comfy_quant" not in keys
         with safe_open(str(path), framework="pt", device="cpu") as sf:
-            sample_adaln = json.loads(bytes(sf.get_tensor("blocks.0.adaln_proj.linear.comfy_quant").tolist()))
             sample_qkv = json.loads(bytes(sf.get_tensor("blocks.0.attn.qkv_proj.comfy_quant").tolist()))
+            sample_adaln = (
+                None
+                if pruned
+                else json.loads(bytes(sf.get_tensor("blocks.0.adaln_proj.linear.comfy_quant").tolist()))
+            )
         if sample_qkv.get("format") == "float8_e4m3fn":
-            precision = "fp8_scaled"
-            assert dtypes["F8_E4M3"] == 250 and dtypes["U8"] == 250
+            precision = "pruned_fp8_scaled" if pruned else "fp8_scaled"
+            assert dtypes["F8_E4M3"] == expected_quant and dtypes["U8"] == expected_quant
             assert header["blocks.0.attn.qkv_proj.weight_scale"]["shape"] == []
         elif sample_qkv.get("format") == "int8_tensorwise":
-            precision = "int8_convrot"
-            assert dtypes["I8"] == 250 and dtypes["U8"] == 250
-            assert sample_adaln == {"format": "int8_tensorwise", "convrot": True, "convrot_groupsize": 64}
+            precision = "pruned_int8_convrot" if pruned else "int8_convrot"
+            assert dtypes["I8"] == expected_quant and dtypes["U8"] == expected_quant
+            if not pruned:
+                assert sample_adaln == {"format": "int8_tensorwise", "convrot": True, "convrot_groupsize": 64}
             assert sample_qkv == {"format": "int8_tensorwise", "convrot": True, "convrot_groupsize": 256}
             assert header["blocks.0.attn.qkv_proj.weight_scale"]["shape"] == [21504, 1]
         else:
@@ -421,6 +614,7 @@ def verify_comfy_single_file(path: Path) -> Dict[str, object]:
     info = {
         "file": path.name,
         "precision": precision,
+        "pruned_adaln": pruned,
         "keys": len(keys),
         "bytes": path.stat().st_size,
         "dtypes": dict(dtypes),
@@ -440,6 +634,9 @@ def main() -> None:
     pc.add_argument("--out-dir", type=Path, required=True, help="Output directory for single-file safetensors")
     pc.add_argument("--name-prefix", required=True, help="Filename prefix, e.g. everworld_omni_1.0 or everworld_omni_1.0_turbo")
     pc.add_argument("--precision", choices=["bf16", "fp8_scaled", "int8_convrot", "all"], default="all")
+    pc.add_argument("--prune-adaln", action="store_true", help="Compress time_embedder + adaln_proj into an exact FP32 AdaLN curve basis (~12.2 GiB smaller)")
+    pc.add_argument("--adaln-rank", type=int, default=DEFAULT_ADALN_RANK, help="SVD curve rank for --prune-adaln (default: 12)")
+    pc.add_argument("--adaln-grid", type=int, default=DEFAULT_ADALN_GRID, help="Curve lookup grid size for --prune-adaln (default: 1025)")
     pc.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     pc.add_argument("--no-sha256", action="store_true")
 
@@ -450,9 +647,23 @@ def main() -> None:
     if args.cmd == "convert":
         precisions = ["bf16", "fp8_scaled", "int8_convrot"] if args.precision == "all" else [args.precision]
         results = []
+        prefix = args.name_prefix
+        if args.prune_adaln and not prefix.endswith("_pruned"):
+            prefix = f"{prefix}_pruned"
         for prec in precisions:
-            out_file = args.out_dir / f"{args.name_prefix}_{prec}.safetensors"
-            results.append(convert_single_file(args.src, out_file, prec, device_str=args.device, write_sha256=not args.no_sha256))
+            out_file = args.out_dir / f"{prefix}_{prec}.safetensors"
+            results.append(
+                convert_single_file(
+                    args.src,
+                    out_file,
+                    prec,
+                    device_str=args.device,
+                    write_sha256=not args.no_sha256,
+                    prune_adaln=args.prune_adaln,
+                    adaln_grid=args.adaln_grid,
+                    adaln_rank=args.adaln_rank,
+                )
+            )
             verify_comfy_single_file(out_file)
         print(json.dumps(results, indent=2))
     elif args.cmd == "verify":

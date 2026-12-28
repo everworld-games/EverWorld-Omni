@@ -4,9 +4,10 @@
 
 <p align="center">
   <a href="#compose2va">Try Compose2VA</a> ·
+  <a href="https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0">Demo Space</a> ·
   <a href="#quickstart">Install the SDK</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Base</a> · <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo">Turbo</a> ·
-  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI#try-compose2va">ComfyUI</a> ·
+  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI">ComfyUI (19.68 GiB)</a> ·
   <a href="https://everworld.games/en/omni/">Website</a> ·
   <a href="README.zh-CN.md">中文</a>
 </p>
@@ -44,7 +45,7 @@ everworld-omni --variant turbo --cpu-offload \
 
 The inputs and seed match the Turbo still; results can vary by runtime. Add `--last-frame end.png` to set the ending too: the last frame becomes `<Picture 2>` and the guest moves to `<Picture 3>` in your prompt. For a portrait and a voice reference alone, use `--first-frame portrait.png --ref audio:voice.wav` with audio you have permission to use.
 
-**ComfyUI** · Add `MiniMaxH3AddGuide` after `MiniMaxH3ReferenceToVideo` in the Ref2VA starter graph. [Graph instructions](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI#try-compose2va) · [Setup guide](docs/COMFYUI.md)
+**ComfyUI** · Drop the standalone [Compose2VA starter workflow JSON](comfyui/workflows/everworld_omni_compose2va.json) straight onto the canvas (defaults to the ~19.68 GiB AdaLN-pruned Turbo INT8 single file, with muted `Ctrl+B` nodes for optional last frame and voice reference). Note: in ComfyUI, `MiniMaxH3AddGuide` anchors the first frame in latent space without consuming a `<Picture>` tag, so `ref_image_0` is **`<Picture 1>`** (unlike the CLI above). [Setup guide & 16–24 GB recipe](docs/COMFYUI.md)
 
 <a id="abstract"></a>
 
@@ -72,6 +73,7 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 
 ## News
 
+- **2026-12-28** · **v1.0.1 Creator Patch**: Shipped the standalone [Compose2VA ComfyUI workflow JSON](comfyui/workflows/everworld_omni_compose2va.json), lossless AdaLN-curve pruned 6-step Turbo checkpoints (**~19.68 GiB** INT8 ConvRot & FP8 scaled, **-12.2 GiB** smaller than unpruned INT8 with `2.3e-6` AdaLN rel_L2), a [16–24 GB ComfyUI recipe + compatible H3 plugin list](docs/COMFYUI.md), and direct links to the [online Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0).
 - **2026-12-25** · [Compose2VA](#compose2va) combines `first_frame` / `last_frame` keyframes with image, video and audio references (including keyframe + standalone audio voice reference) in the SDK, CLI and Gradio Studio on the same 33B Base and Turbo weights. Try the two-portrait shot with the original images and prompt.
 - **2026-12-25** · Published the [Synchronized Audio report](docs/AUDIO.md) covering all six MultiRef-Compass audio metrics (Base & Turbo), VA20 I2VA audio evaluation, audio prompting and roadmap.
 - **2026-12-25** · Published the [OmniVBench 768P report](docs/OMNIVBENCH.md) covering 813 cases, seven families and 18 tasks.
@@ -101,14 +103,14 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 
 ## Models and weights
 
-For a first render, start with [6-step Turbo in ComfyUI](docs/COMFYUI.md). Existing H3 users keep their encoder and both VAEs and need just one Omni file to replace FL2VA and Ref2VA. On a fresh install, plan for about 49.5 GiB on disk for Turbo INT8 and the three shared files, or 134 GiB for a Diffusers checkpoint and its [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) components. Allow extra cache space. These are not VRAM estimates.
+For a first render, start with [6-step Turbo in ComfyUI](docs/COMFYUI.md). Existing H3 users keep their encoder and both VAEs and need just one **~19.68 GiB AdaLN-pruned Omni file** to replace both FL2VA and Ref2VA. On a fresh install, plan for about **37.5 GiB** on disk for Pruned Turbo INT8 and the three shared files (down from 49.5 GiB unpruned), or 134 GiB for a Diffusers checkpoint and its [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) components. Allow extra cache space. These are not VRAM estimates.
 
 | Model | Parameters | Input → Output | Status |
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Compose2VA + text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Open download</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 steps · R5 step 60 EMA</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Compose2VA and all four core modes<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>[300-case report](docs/MULTIREF_TURBO.md)</sub> |
-| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · `bf16` / `fp8_scaled` / `int8_convrot`</sub> | Base & Turbo<br><sub>31.67 / 31.70 / 61.73 GiB</sub> | One file for FL2VA, Ref2VA &amp; Compose2VA<br>→ 4 starter workflow JSONs included | **Weights public**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
-| **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>Any compatible VLM can rewrite prompts today</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · **pruned INT8 / FP8** + unpruned</sub> | **~19.68 GiB pruned Turbo**<br><sub>Unpruned 31.67–61.73 GiB</sub> | One file for T2VA, I2VA, FL2VA, Ref2VA &amp; Compose2VA<br>→ **5 starter workflow JSONs** (incl. standalone Compose2VA) | **v1.0.1 Updated**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
+| **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>See [Compose2VA Director Prompt](docs/COMFYUI.md#compose2va-director-prompt) today</sub> |
 
 For automatic downloads, go straight to the [quickstart](#quickstart). The optional commands below run from the SDK checkout after installation and skip showcase media. Offline inference also requires the [shared components](docs/WEIGHTS.md#offline) and `--variant turbo --model-id "$OMNI_TURBO"`. For HTTP 429, wait for the indicated time and resume in the same directory. You can also sign in with `hf auth login`.
 
@@ -605,8 +607,10 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 - EverWorld-Omni-1.0-Turbo (6-step)
   - [x] Weights, 6-step renoise SDK support and 300-case MultiRef-Compass report
 - ComfyUI & ecosystem
-  - [x] ComfyUI single-file packaging (`bf16` / `fp8_scaled` / `int8_convrot`) and four workflow JSONs
+  - [x] ComfyUI single-file packaging (`bf16` / `fp8_scaled` / `int8_convrot`), lossless AdaLN-curve pruned Turbo weights (~19.68 GiB), and five starter workflow JSONs (including standalone Compose2VA)
   - [x] LoRA training script and three starter recipes
+  - [ ] Pruned GGUF (`Q8_0` / `Q6_K` / `Q4_K_M`) for `ComfyUI-GGUF`, `stable-diffusion.cpp` & `WanGP`
+  - [ ] Omni 1.5 ecosystem: Anti-CFG `CFGGuider` stability tiers, RTX 5090 `NVFP4`, `vllm-omni` adapter, and global territory-free weight roadmap
 - EverWorld-Omni-PE-1.0 (prompt model)
   - [ ] Weights
 
@@ -615,10 +619,11 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 
 ## Community & Ecosystem
 
-- **ComfyUI single-file & workflows**: [ComfyUI Guide](docs/COMFYUI.md) · [`comfyui/workflows/`](comfyui/workflows/) (T2VA / I2VA / FL2VA / REF2VA templates loading one unified Omni file in both FL2VA and Ref2VA slots)
-- **LoRA training & starter recipes**: Because Omni matches the MiniMax-H3 transformer geometry, one LoRA applies across all four modes. Use `scripts/train_lora.py` (dual PEFT + ComfyUI LoRA export) and three starter configs in [`configs/lora_examples/`](configs/lora_examples/); see [LoRA Training Guide](docs/LORA_TRAINING.md)
-- **FAQ & commercial eligibility**: [FAQ](docs/FAQ.md) (MiniMax H3 Community License commercial terms, territory scope, RTX 4090/5090 VRAM setup)
-- **Community works & discussion**: Share quantizations, LoRAs, workflows and clips in [GitHub Discussions](https://github.com/everworld-games/EverWorld-Omni/discussions) to be featured in [Community Works](docs/COMMUNITY.md)
+- **ComfyUI single-file & 5 workflows**: [ComfyUI Guide](docs/COMFYUI.md) · [`comfyui/workflows/`](comfyui/workflows/) (T2VA / I2VA / FL2VA / REF2VA / **COMPOSE2VA** templates loading one ~19.68 GiB pruned Omni file, compatible with H3 plugins like `TAE`, `LatentUpscaler`, `ResCascade`, and `Motion-Context`)
+- **Hosted try-out**: [Hugging Face Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0) · [Evaluation Explorer](https://huggingface.co/spaces/EverWorld/EverWorld-Omni-1.0-Evaluation-Explorer)
+- **LoRA training & starter recipes**: Because Omni matches the MiniMax-H3 transformer geometry, one LoRA applies across all five modes. Use `scripts/train_lora.py` (dual PEFT + ComfyUI LoRA export) and three starter configs in [`configs/lora_examples/`](configs/lora_examples/); see [LoRA Training Guide](docs/LORA_TRAINING.md)
+- **FAQ & commercial eligibility**: [FAQ](docs/FAQ.md) (three-tier licence scope, EU/UK/KR/US licensing paths, 16–24 GB ComfyUI recipe)
+- **Community works & consumer GPU benchmarks**: Share GGUF quants, RTX 4070/4090/5090 timings, LoRAs, workflows and clips in [GitHub Discussions](https://github.com/everworld-games/EverWorld-Omni/discussions) to be featured in [Community Works](docs/COMMUNITY.md)
 
 
 ### Citation
@@ -658,8 +663,8 @@ EverWorld-Omni-1.0 builds on these projects.
 
 ## Territory & Licence Notice
 
-Base and Turbo are fine-tuned from MiniMax-H3. Model weights are governed by the MiniMax H3 Community License Agreement and are available only in the Applicable Territory (**excluding the EU, UK, Republic of Korea, and USA**).
-
-The SDK and scripts are licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) and the [FAQ](docs/FAQ.md).
+1. **Code, SDK, ComfyUI workflows & pruning/conversion tools — Global [Apache-2.0](LICENSE)**: Everything in this repository has no territorial restriction worldwide.
+2. **Omni 1.0 Base & Turbo weights — MiniMax H3 Community License Agreement**: Because Omni 1.0 is fine-tuned from `MiniMaxAI/MiniMax-H3`, its weights inherit the upstream MiniMax H3 Community License Agreement and are available only in the Applicable Territory (**excluding the EU, UK, Republic of Korea, and USA**).
+3. **Paths for EU / UK / KR / US creators & global roadmap**: For weight access outside the Applicable Territory (or commercial revenue ≥ USD $20M), request a commercial licence from **MiniMax** or an authorized distributor (such as **Comfy**), or try the hosted [Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0). We are also tracking upstream licensing pathways and territory-free base architectures on our future Roadmap. See [NOTICE](NOTICE) and the [FAQ](docs/FAQ.md).
 
 > MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
