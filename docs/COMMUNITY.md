@@ -29,6 +29,8 @@ We actively feature community-built quantizations (GGUF / NVFP4 / FP8 / INT8), c
 | Category | Project | Author | Notes |
 |---|---|---|---|
 | Workflows | Official 5-Mode ComfyUI Templates (`T2VA` / `I2VA` / `FL2VA` / `REF2VA` / `COMPOSE2VA`) | EverWorld Team | [`comfyui/workflows/`](../comfyui/workflows/) |
+| GGUF / Edge | Official AdaLN-Pruned GGUF Quants (`sd.cpp` & `ComfyUI-GGUF`, 11.97–20.12 GiB) | EverWorld Team | [EverWorld/EverWorld-Omni-1.0-GGUF](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF) · [Guide](SERVING_AND_GGUF.md) |
+| High-Throughput Serving | `vllm-omni` 5-Mode Integration & Minimal Patch (1×FP8 / 4×BF16 USP4) | EverWorld Team | [`patches/everworld_vllm_omni.patch`](../patches/everworld_vllm_omni.patch) · [Guide](SERVING_AND_GGUF.md) |
 | LoRA Recipes | Starter LoRA configs (Ink Style · Character ID · Camera Motion) | EverWorld Team | [`configs/lora_examples/`](../configs/lora_examples/) |
 | Hosted Demo | Interactive Gradio Space | Hugging Face / Community | [hugging-apps/everworld-omni-1-0](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0) |
 | *Your work here* | *Submit via PR or GitHub Discussions* | *Community* | *GGUF/NVFP4 quants, 4090/5090 timings, LoRAs, custom nodes, demos* |

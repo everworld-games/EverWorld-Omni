@@ -8,6 +8,8 @@
   <a href="#quickstart">Install the SDK</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Base</a> · <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo">Turbo</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI">ComfyUI (19.68 GiB)</a> ·
+  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF">GGUF (11.97 GiB)</a> ·
+  <a href="docs/SERVING_AND_GGUF.md">sd.cpp &amp; vllm-omni</a> ·
   <a href="https://everworld.games/en/omni/">Website</a> ·
   <a href="README.zh-CN.md">中文</a>
 </p>
@@ -73,6 +75,7 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 
 ## News
 
+- **2026-12-29** · **Official GGUF (`stable-diffusion.cpp` & `ComfyUI-GGUF`) + `vllm-omni` Serving**: Published **[EverWorld/EverWorld-Omni-1.0-GGUF](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF)** with 8 AdaLN-pruned GGUF checkpoints (Turbo & Base `Q4_K_M`–`Q8_0`, starting at **11.97 GiB** / **13.94–15.68 GiB** peak VRAM in `sd-cli` with synchronized 32 kHz stereo audio), plus end-to-end verified **[`vllm-omni` serving & minimal patch](docs/SERVING_AND_GGUF.md)** covering all 5 modes (including Compose2VA) on one 33B DiT (**43.1 s** warm 768p 5 s on 4×H20 BF16 USP4).
 - **2026-12-28** · **v1.0.1 Creator Patch**: Shipped the standalone [Compose2VA ComfyUI workflow JSON](comfyui/workflows/everworld_omni_compose2va.json), lossless AdaLN-curve pruned 6-step Turbo checkpoints (**~19.68 GiB** INT8 ConvRot & FP8 scaled, **-12.2 GiB** smaller than unpruned INT8 with `2.3e-6` AdaLN rel_L2), a [16–24 GB ComfyUI recipe + compatible H3 plugin list](docs/COMFYUI.md), and direct links to the [online Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0).
 - **2026-12-25** · [Compose2VA](#compose2va) combines `first_frame` / `last_frame` keyframes with image, video and audio references (including keyframe + standalone audio voice reference) in the SDK, CLI and Gradio Studio on the same 33B Base and Turbo weights. Try the two-portrait shot with the original images and prompt.
 - **2026-12-25** · Published the [Synchronized Audio report](docs/AUDIO.md) covering all six MultiRef-Compass audio metrics (Base & Turbo), VA20 I2VA audio evaluation, audio prompting and roadmap.
@@ -110,6 +113,7 @@ For a first render, start with [6-step Turbo in ComfyUI](docs/COMFYUI.md). Exist
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Compose2VA + text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Open download</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 steps · R5 step 60 EMA</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Compose2VA and all four core modes<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>[300-case report](docs/MULTIREF_TURBO.md)</sub> |
 | **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · **pruned INT8 / FP8** + unpruned</sub> | **~19.68 GiB pruned Turbo**<br><sub>Unpruned 31.67–61.73 GiB</sub> | One file for T2VA, I2VA, FL2VA, Ref2VA &amp; Compose2VA<br>→ **5 starter workflow JSONs** (incl. standalone Compose2VA) | **v1.0.1 Updated**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0-GGUF](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF)**<br><sub>AdaLN-pruned GGUF · `sd.cpp` &amp; `ComfyUI-GGUF`</sub> | **11.97–20.12 GiB**<br><sub>Turbo &amp; Base · `Q4_K_M`–`Q8_0`</sub> | Single-pass BF16→GGUF quants (13.9–22.1 GiB peak VRAM)<br>→ Runs on 16–24 GB consumer GPUs | **Available**<br><sub>See [sd.cpp &amp; vllm-omni Guide](docs/SERVING_AND_GGUF.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>See [Compose2VA Director Prompt](docs/COMFYUI.md#compose2va-director-prompt) today</sub> |
 
 For automatic downloads, go straight to the [quickstart](#quickstart). The optional commands below run from the SDK checkout after installation and skip showcase media. Offline inference also requires the [shared components](docs/WEIGHTS.md#offline) and `--variant turbo --model-id "$OMNI_TURBO"`. For HTTP 429, wait for the indicated time and resume in the same directory. You can also sign in with `hf auth login`.
@@ -122,7 +126,7 @@ python scripts/verify_weights.py "$OMNI_TURBO"
 
 `verify_weights.py` checks configuration, routing, names, headers, precision and manifest coverage. Add `--sha256` to read all 66,280,504,248 bytes and compare every shard against its checksum.
 
-[ComfyUI single-file & 4 workflows](docs/COMFYUI.md)　·　[VRAM & speed table](docs/VRAM_BENCHMARK.md)　·　[SHA-256 manifest](docs/SHA256SUMS)　·　[Shard layout](docs/WEIGHTS.md)　·　[Conversion notes](docs/TECHNICAL_NOTES.md)
+[ComfyUI single-file & 5 workflows](docs/COMFYUI.md)　·　[GGUF (`sd.cpp`) & `vllm-omni` serving](docs/SERVING_AND_GGUF.md)　·　[VRAM & speed table](docs/VRAM_BENCHMARK.md)　·　[SHA-256 manifest](docs/SHA256SUMS)　·　[Shard layout](docs/WEIGHTS.md)　·　[Conversion notes](docs/TECHNICAL_NOTES.md)
 
 
 

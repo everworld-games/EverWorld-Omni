@@ -8,6 +8,8 @@
   <a href="#quickstart">安装 SDK</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0">Base</a> · <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo">Turbo</a> ·
   <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI">ComfyUI (19.68 GiB)</a> ·
+  <a href="https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF">GGUF (11.97 GiB)</a> ·
+  <a href="docs/SERVING_AND_GGUF.md">sd.cpp 与 vllm-omni</a> ·
   <a href="https://everworld.games/zh/omni/">项目主页</a> ·
   <a href="README.md">English</a>
 </p>
@@ -73,6 +75,7 @@ everworld-omni --variant turbo --cpu-offload \
 
 ## 最新动态
 
+- **2026-12-29** · **官方 GGUF 仓（`stable-diffusion.cpp` 与 `ComfyUI-GGUF`）+ `vllm-omni` 高吞吐服务端实测上线**：正式发布 **[EverWorld/EverWorld-Omni-1.0-GGUF](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF)**（8 档 AdaLN-Pruned GGUF，覆盖 Turbo 与 Base `Q4_K_M`–`Q8_0`，最小仅 **11.97 GiB**、端侧 `sd-cli` 实测峰值显存 **13.94–15.68 GiB** 即可 16 GB 消费卡出片）；同步发布 **[`vllm-omni` 服务端指南与单文件最小补丁](docs/SERVING_AND_GGUF.md)**，单份 33B DiT 零权重转换跑通全部 5 模态（含 Compose2VA），4×H20 BF16 USP4 热态 768p 5 秒仅 **43.1 秒**。
 - **2026-12-28** · **v1.0.1 创作者热更新**：正式发布独立 [Compose2VA ComfyUI 工作流 JSON](comfyui/workflows/everworld_omni_compose2va.json)、零重训 AdaLN-Curve 无损剪枝版 6 步 Turbo 权重（**约 19.68 GiB** `INT8 ConvRot` / `FP8 scaled`，较未剪枝 INT8 直降 **~12.2 GiB**、全区间 AdaLN 误差仅 `2.3e-6`），同步补齐 [16–24 GB 消费卡组合配方与 H3 插件兼容清单](docs/COMFYUI.md) 及[在线 Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0) 入口。
 - **2026-12-25** · [Compose2VA](#compose2va) 在 SDK、CLI 与本地 Gradio Studio 中全面上线：同一请求可直接组合 `first_frame` / `last_frame` 首尾帧与图像、视频、音频参考（含首帧 + 纯音频音色参考），直接运行在统一的 33B Base 与 Turbo 权重上。欢迎用两张人像的原图和提示词试拍双人镜头。
 - **2026-12-25** · 发布 [同步音频评测与进展报告](docs/AUDIO.zh-CN.md)，汇总 MultiRef-Compass 6 项音频指标（Base 与 Turbo）、VA20 首帧音频评测、音频提示词架构与演进路线。
@@ -110,6 +113,7 @@ everworld-omni --variant turbo --cpu-offload \
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | Compose2VA + 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>可直接下载</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步 · R5 step 60 EMA</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同样支持 Compose2VA 与四种基础模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>[300 组评测](docs/MULTIREF_TURBO.md)</sub> |
 | **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · **剪枝 INT8 / FP8** + 原版</sub> | **约 19.68 GiB 剪枝 Turbo**<br><sub>原版 31.67–61.73 GiB</sub> | 同一文件覆盖 T2VA / I2VA / FL2VA / Ref2VA / Compose2VA<br>→ **附 5 套入门工作流 JSON**（含独立 Compose2VA） | **v1.0.1 已更新**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0-GGUF](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF)**<br><sub>AdaLN 剪枝版 GGUF · `sd.cpp` 与 `ComfyUI-GGUF`</sub> | **11.97–20.12 GiB**<br><sub>Turbo 与 Base · `Q4_K_M`–`Q8_0`</sub> | 无损 BF16 单次量化（实测峰值显存 13.9–22.1 GiB）<br>→ 16–24 GB 消费级显卡直出音视频 | **已发布**<br><sub>见 [sd.cpp 与 vllm-omni 指南](docs/SERVING_AND_GGUF.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前可用[Compose2VA 导演 Prompt](docs/COMFYUI.md#compose2va-director-prompt)替代</sub> |
 
 命令行首次运行可直接跳到[快速开始](#quickstart)，自动下载所选模型。以下是可选的离线预下载：安装 SDK 后在仓库根目录执行，只下载 Turbo，不含展示视频。离线运行还需[共享编码器和 VAE](docs/WEIGHTS.md#offline)，并传入 `--variant turbo --model-id "$OMNI_TURBO"`。遇到 HTTP 429 时，按提示等待后在同一目录重试；也可用 `hf auth login` 登录。
@@ -122,7 +126,7 @@ python scripts/verify_weights.py "$OMNI_TURBO"
 
 `verify_weights.py` 核对配置、路由、名称、文件头、精度与清单覆盖；加 `--sha256` 读取全部 66,280,504,248 字节逐分片比对。
 
-[ComfyUI 单文件与 4 套工作流](docs/COMFYUI.md)　·　[显存与速度实测](docs/VRAM_BENCHMARK.md)　·　[SHA-256 清单](docs/SHA256SUMS)　·　[分片结构](docs/WEIGHTS.md)　·　[转换与推理说明](docs/TECHNICAL_NOTES.md)
+[ComfyUI 单文件与 5 套工作流](docs/COMFYUI.md)　·　[GGUF (`sd.cpp`) 与 `vllm-omni` 服务端指南](docs/SERVING_AND_GGUF.md)　·　[显存与速度实测](docs/VRAM_BENCHMARK.md)　·　[SHA-256 清单](docs/SHA256SUMS)　·　[分片结构](docs/WEIGHTS.md)　·　[转换与推理说明](docs/TECHNICAL_NOTES.md)
 
 
 
