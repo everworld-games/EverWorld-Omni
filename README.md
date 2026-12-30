@@ -112,7 +112,7 @@ For a first render, start with [6-step Turbo in ComfyUI](docs/COMFYUI.md). Exist
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50-step Base · unified backbone</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Compose2VA + text / first frame / keyframe pair / references<br>→ 24 fps video + 32 kHz stereo | **Weights public**<br><sub>Open download</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 steps · R5 step 60 EMA</sub> | 33B dense<br><sub>15 shards · 61.73 GiB</sub> | Compose2VA and all four core modes<br>→ 6-step renoise sampling, no extra LoRA | **Available**<br><sub>[300-case report](docs/MULTIREF_TURBO.md)</sub> |
-| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · **pruned INT8 / FP8** + unpruned</sub> | **~19.68 GiB pruned Turbo**<br><sub>Unpruned 31.67–61.73 GiB</sub> | One file for T2VA, I2VA, FL2VA, Ref2VA &amp; Compose2VA<br>→ **5 starter workflow JSONs** (incl. standalone Compose2VA) | **v1.0.1 Updated**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI single-file · **pruned INT8 / FP8** + unpruned</sub> | **~19.68 GiB pruned (Turbo &amp; Base)**<br><sub>Unpruned 31.67–61.73 GiB</sub> | One file for T2VA, I2VA, FL2VA, Ref2VA &amp; Compose2VA<br>→ **5 starter workflow JSONs** (incl. standalone Compose2VA) | **v1.0.1 Updated**<br><sub>See [ComfyUI Guide](docs/COMFYUI.md)</sub> |
 | **[EverWorld-Omni-1.0-GGUF](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF)**<br><sub>AdaLN-pruned GGUF · `sd.cpp` &amp; `ComfyUI-GGUF`</sub> | **11.97–20.12 GiB**<br><sub>Turbo &amp; Base · `Q4_K_M`–`Q8_0`</sub> | Single-pass BF16→GGUF quants (13.9–22.1 GiB peak VRAM)<br>→ Runs on 16–24 GB consumer GPUs | **Available**<br><sub>See [sd.cpp &amp; vllm-omni Guide](docs/SERVING_AND_GGUF.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>prompt engineering model · optional front end</sub> | 35B-A3B MoE<br><sub>3B active per token</sub> | Short instruction (EN/ZH) + image / video / audio<br>→ Director-IR shared by Base and Turbo | Training in progress<br><sub>See [Compose2VA Director Prompt](docs/COMFYUI.md#compose2va-director-prompt) today</sub> |
 
@@ -611,7 +611,7 @@ Play from 4.50 seconds on each track. Listen for the rising and falling pitch ju
 - EverWorld-Omni-1.0-Turbo (6-step)
   - [x] Weights, 6-step renoise SDK support and 300-case MultiRef-Compass report
 - ComfyUI & ecosystem
-  - [x] ComfyUI single-file packaging (`bf16` / `fp8_scaled` / `int8_convrot`), lossless AdaLN-curve pruned Turbo weights (~19.68 GiB), and five starter workflow JSONs (including standalone Compose2VA)
+  - [x] ComfyUI single-file packaging (`bf16` / `fp8_scaled` / `int8_convrot`), lossless AdaLN-curve pruned Turbo & Base weights (~19.68 GiB), and five starter workflow JSONs (including standalone Compose2VA)
   - [x] LoRA training script and three starter recipes
   - [ ] Pruned GGUF (`Q8_0` / `Q6_K` / `Q4_K_M`) for `ComfyUI-GGUF`, `stable-diffusion.cpp` & `WanGP`
   - [ ] Omni 1.5 ecosystem: Anti-CFG `CFGGuider` stability tiers, RTX 5090 `NVFP4`, `vllm-omni` adapter, and global territory-free weight roadmap

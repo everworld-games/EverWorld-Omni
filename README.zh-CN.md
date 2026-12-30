@@ -112,7 +112,7 @@ everworld-omni --variant turbo --cpu-offload \
 |:---|:---|:---|:---|
 | **[EverWorld-Omni-1.0](https://huggingface.co/EverWorld/EverWorld-Omni-1.0)**<br><sub>50 步 Base · 统一生成主干</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | Compose2VA + 文本 / 首帧 / 首尾帧 / 多模态参考<br>→ 24 fps 视频 + 32 kHz 立体声 | **权重已公开**<br><sub>可直接下载</sub> |
 | **[EverWorld-Omni-1.0-Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo)**<br><sub>6 步 · R5 step 60 EMA</sub> | 33B 稠密<br><sub>15 分片 · 61.73 GiB</sub> | 同样支持 Compose2VA 与四种基础模式<br>→ 6 步 `renoise` 出片，无需额外 LoRA | **已发布**<br><sub>[300 组评测](docs/MULTIREF_TURBO.md)</sub> |
-| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · **剪枝 INT8 / FP8** + 原版</sub> | **约 19.68 GiB 剪枝 Turbo**<br><sub>原版 31.67–61.73 GiB</sub> | 同一文件覆盖 T2VA / I2VA / FL2VA / Ref2VA / Compose2VA<br>→ **附 5 套入门工作流 JSON**（含独立 Compose2VA） | **v1.0.1 已更新**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
+| **[EverWorld-Omni-1.0-ComfyUI](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI)**<br><sub>ComfyUI 单文件 · **剪枝 INT8 / FP8** + 原版</sub> | **约 19.68 GiB 剪枝版（Turbo 与 Base）**<br><sub>原版 31.67–61.73 GiB</sub> | 同一文件覆盖 T2VA / I2VA / FL2VA / Ref2VA / Compose2VA<br>→ **附 5 套入门工作流 JSON**（含独立 Compose2VA） | **v1.0.1 已更新**<br><sub>见 [ComfyUI 指南](docs/COMFYUI.md)</sub> |
 | **[EverWorld-Omni-1.0-GGUF](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF)**<br><sub>AdaLN 剪枝版 GGUF · `sd.cpp` 与 `ComfyUI-GGUF`</sub> | **11.97–20.12 GiB**<br><sub>Turbo 与 Base · `Q4_K_M`–`Q8_0`</sub> | 无损 BF16 单次量化（实测峰值显存 13.9–22.1 GiB）<br>→ 16–24 GB 消费级显卡直出音视频 | **已发布**<br><sub>见 [sd.cpp 与 vllm-omni 指南](docs/SERVING_AND_GGUF.md)</sub> |
 | **EverWorld-Omni-PE-1.0**<br><sub>提示词工程模型 · 可选前置</sub> | 35B-A3B MoE<br><sub>稀疏激活 3B</sub> | 中英文短指令 + 图像 / 视频 / 音频<br>→ Director-IR，供 Base 与 Turbo 共用 | 训练中<br><sub>当前可用[Compose2VA 导演 Prompt](docs/COMFYUI.md#compose2va-director-prompt)替代</sub> |
 
@@ -611,7 +611,7 @@ Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平
 - EverWorld-Omni-1.0-Turbo（6 步）
   - [x] 权重、6 步 `renoise` SDK 支持与 MultiRef-Compass 300 题评测报告
 - ComfyUI 与社区生态
-  - [x] ComfyUI 单文件格式（`bf16` / `fp8_scaled` / `int8_convrot`）、无损 AdaLN-Curve 剪枝版 Turbo 权重（约 19.68 GiB）与五套官方工作流 JSON（含独立 Compose2VA）
+  - [x] ComfyUI 单文件格式（`bf16` / `fp8_scaled` / `int8_convrot`）、无损 AdaLN-Curve 剪枝版 Turbo 与 Base 权重（约 19.68 GiB）与五套官方工作流 JSON（含独立 Compose2VA）
   - [x] LoRA 训练脚本与三套入门配置
   - [ ] 剪枝版 GGUF（`Q8_0` / `Q6_K` / `Q4_K_M`），直通 `ComfyUI-GGUF`、`stable-diffusion.cpp` 与 `WanGP`
   - [ ] Omni 1.5 生态：反 CFG `CFGGuider` 高稳档位、RTX 5090 `NVFP4`、`vllm-omni` 适配与全球无地域限制路线

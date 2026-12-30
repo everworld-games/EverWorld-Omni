@@ -8,12 +8,14 @@ Measured directly in ComfyUI core (`comfy.sd.load_diffusion_model` -> `MiniMaxH3
 
 | Checkpoint | File Size | Resident GPU VRAM | Peak Forward VRAM (smoke) | Quantized Layers | AdaLN Precision (`rel_L2`) | Notes |
 |:---|---:|---:|---:|---:|---:|:---|
-| **`everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors`** | **19.68 GiB** | **19.64 GiB** | **19.68 GiB** | 200 (INT8 ConvRot) | **FP32 (`2.27 × 10⁻⁶`)** | **Default Recommended** · `-12.02 GiB (-37.9%)` vs. unpruned INT8; fits 100% in 32 GB RTX 5090 VRAM |
-| `everworld_omni_1.0_turbo_pruned_fp8_scaled.safetensors` | **19.67 GiB** | **19.66 GiB** | **19.67 GiB** | 200 (FP8 E4M3) | **FP32 (`2.27 × 10⁻⁶`)** | Non-cu130 fallback · `-12.00 GiB (-37.9%)` vs. unpruned FP8 |
+| **`everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors`** | **19.68 GiB** | **19.64 GiB** | **19.68 GiB** | 200 (INT8 ConvRot) | **FP32 (`2.27 × 10⁻⁶`)** | **Default Recommended (Turbo)** · `-12.02 GiB (-37.9%)` vs. unpruned INT8; fits 100% in 32 GB RTX 5090 VRAM |
+| `everworld_omni_1.0_turbo_pruned_fp8_scaled.safetensors` | **19.67 GiB** | **19.66 GiB** | **19.67 GiB** | 200 (FP8 E4M3) | **FP32 (`2.27 × 10⁻⁶`)** | Non-cu130 fallback (Turbo) · `-12.00 GiB (-37.9%)` vs. unpruned FP8 |
+| **`everworld_omni_1.0_pruned_int8_convrot.safetensors`** | **19.68 GiB** | **19.64 GiB** | **19.68 GiB** | 200 (INT8 ConvRot) | **FP32 (`2.41 × 10⁻⁶`)** | **Recommended 50-step Base** · `-12.02 GiB (-37.9%)` vs. unpruned INT8; fits 100% in 32 GB RTX 5090 VRAM |
+| `everworld_omni_1.0_pruned_fp8_scaled.safetensors` | **19.67 GiB** | **19.66 GiB** | **19.67 GiB** | 200 (FP8 E4M3) | **FP32 (`2.41 × 10⁻⁶`)** | Non-cu130 fallback (50-step Base) · `-12.00 GiB (-37.9%)` vs. unpruned FP8 |
 | `everworld_omni_1.0_turbo_int8_convrot.safetensors` (unpruned) | 31.70 GiB | ~31.7 GiB | — | 250 (INT8 ConvRot) | INT8 (`~1e-2`) | Original v1.0 release |
 | `everworld_omni_1.0_turbo_bf16.safetensors` (unpruned) | 61.73 GiB | ~61.7 GiB | 68–70 GiB (768P 243f) | 0 (BF16) | BF16 (`1.8 × 10⁻³`) | Full-precision reference |
 
-**Why AdaLN pruning is lossless (and cleaner than unpruned INT8):** On `EverWorld-Omni-1.0-Turbo`, the `adaln_t_table` `[1025, 12]` FP32 basis reproduces all 50 blocks' AdaLN modulation vectors across `t ∈ [0, 1]` to `rel_L2 = 1.15e-6 ~ 2.27e-6` (~1,500× tighter than BF16 rounding) while leaving all 200 attention/MLP weights identical to unpruned INT8/FP8.
+**Why AdaLN pruning is lossless (and cleaner than unpruned INT8):** On both `EverWorld-Omni-1.0-Turbo` and `EverWorld-Omni-1.0` Base, the `adaln_t_table` `[1025, 12]` FP32 basis reproduces all 50 blocks' AdaLN modulation vectors across `t ∈ [0, 1]` to `rel_L2 = 2.27e-6` (Turbo) / `2.41e-6` (Base) (~750–1,500× tighter than BF16 rounding) while leaving all 200 attention/MLP weights identical to unpruned INT8/FP8.
 
 ## Ref2VA generation time · 300 matched clips
 

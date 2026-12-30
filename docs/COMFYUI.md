@@ -6,7 +6,7 @@
 
 In the original MiniMax-H3 ComfyUI setup, text/keyframe workflows load `minimax_h3_fl2va_*.safetensors` and multimodal-reference workflows load `minimax_h3_ref2va_*.safetensors`. **EverWorld-Omni-1.0 unifies all five modes (T2VA, I2VA, FL2VA, Ref2VA, and Compose2VA) into a single checkpoint.**
 
-In **v1.0.1**, we ship **AdaLN-curve pruned 6-step Turbo checkpoints (`19.68 GiB` INT8 ConvRot / `19.67 GiB` FP8 scaled)**—cutting **12.02 GiB (-37.9%)** off the unpruned 31.70 GiB file by replacing the 13.0B-parameter `adaln_proj` + `time_embedder` block with an exact FP32 `adaln_t_table` (`[1025, 12]`, measured off-grid `rel_L2 = 2.27e-6`, cleaner than BF16 rounding `~1.8e-3`). In real ComfyUI core (`MiniMaxH3Model`), the entire pruned model loads in **3.2 s** using **`19.64 GiB`** resident GPU VRAM—fitting completely in VRAM on a 32 GB RTX 5090 with headroom and cutting block-offload traffic by >12 GB on 24 GB RTX 4090 cards.
+In **v1.0.1**, we ship **AdaLN-curve pruned checkpoints for both 6-step Turbo and 50-step Base (`19.68 GiB` INT8 ConvRot / `19.67 GiB` FP8 scaled)**—cutting **12.02 GiB (-37.9%)** off the unpruned 31.70 GiB file by replacing the 13.0B-parameter `adaln_proj` + `time_embedder` block with an exact FP32 `adaln_t_table` (`[1025, 12]`, measured off-grid `rel_L2 = 2.27e-6` on Turbo / `2.41e-6` on Base, cleaner than BF16 rounding `~1.8e-3`). In real ComfyUI core (`MiniMaxH3Model`), the entire pruned model loads in **~2.8–3.2 s** using **`19.64–19.66 GiB`** resident GPU VRAM—fitting completely in VRAM on a 32 GB RTX 5090 with headroom and cutting block-offload traffic by >12 GB on 24 GB RTX 4090 cards.
 
 If you already run MiniMax-H3 in ComfyUI, **keep your existing H3 text encoder and both VAEs**. Add one pruned Omni file in `ComfyUI/models/diffusion_models/`. You do **not** need Diffusers, an extra H3 checkpoint, or any external Turbo LoRA.
 
@@ -36,8 +36,9 @@ hf download EverWorld/EverWorld-Omni-1.0-ComfyUI \
 | Version | INT8 ConvRot (Recommended · PyTorch cu130) | FP8 scaled (Fallback · non-cu130) | Quality Tier |
 |---|---|---|---|
 | **Turbo · 6 steps (AdaLN-pruned)** | **[19.68 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors)** | [19.67 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_turbo_pruned_fp8_scaled.safetensors) | Full 8-bit quality (`adaln_proj` stays unquantized FP32, `rel_L2 = 2.27e-6`) |
+| **Base · 50 steps (AdaLN-pruned)** | **[19.68 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_pruned_int8_convrot.safetensors)** | [19.67 GiB](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-ComfyUI/resolve/main/diffusion_models/everworld_omni_1.0_pruned_fp8_scaled.safetensors) | Full 8-bit quality (`adaln_proj` stays unquantized FP32, `rel_L2 = 2.41e-6`, no Turbo distillation) |
 
-Need a pruned 50-step Base file? Generate it locally in ~4 minutes with one command (see [Converting & Pruning Yourself](#converting-and-pruning-yourself)).
+When loading a **Base · 50 steps** pruned file in any starter workflow, set **Use Base schedule = on** (50 Euler steps, CFG 1) and do not stack external acceleration LoRAs. To reproduce or customize pruning locally, see [Converting and Pruning Yourself](#converting-and-pruning-yourself).
 
 <details>
 <summary>Original unpruned single-file checkpoints (Base &amp; Turbo · 31.67–61.73 GiB)</summary>
@@ -130,7 +131,7 @@ python scripts/convert_to_comfyui.py verify \
 ## Selecting the right schedule & troubleshooting
 
 - **Turbo**: select a `_turbo_` file (recommended: `everworld_omni_1.0_turbo_pruned_int8_convrot.safetensors`). **Use Base schedule = off** selects the six-interval shifted grid and core `lcm` sampler. Leave manual sigmas unchanged and do **not** add an external Turbo LoRA.
-- **Base**: select a Base file, then turn **Use Base schedule = on** for 50 Euler steps. Both branches use CFG 1.
+- **Base**: select a Base file (recommended: `everworld_omni_1.0_pruned_int8_convrot.safetensors`), then turn **Use Base schedule = on** for 50 Euler steps. Both branches use CFG 1.
 - **Missing model or invalid node**: update ComfyUI core and frontend together so `use_adaln_curves` and `MiniMaxH3AddGuide` are available, then reselect model files in the four loaders.
 - **Download throttled (HTTP 429)**: wait for `Retry-After` and resume `hf download` in the same directory (`hf auth login` is optional).
 
