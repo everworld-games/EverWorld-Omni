@@ -14,6 +14,10 @@
   <a href="README.zh-CN.md">中文</a>
 </p>
 
+> **Coming soon** · **EverWorld-Omni-PE-1.0**, our multimodal prompt model, and **EverWorld-Omni-1.1**.
+>
+> ⭐ **Star** this repo and [follow EverWorld on Hugging Face](https://huggingface.co/EverWorld). For release alerts, choose **Watch → Custom → Releases** above.
+
 https://github.com/user-attachments/assets/947b3912-a095-4384-8982-e758b5c081fc
 
 <p align="center">
@@ -75,6 +79,7 @@ We independently evaluated three models at **768P** on all **813 [OmniVBench](#o
 
 ## News
 
+- **2027-01-01** · [Creator preview and Compose2VA tips](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/discussions/3) · If a portrait’s background slips into your shot, keep the prompt, keyframes and references fixed and try another seed. Compare the middle of the shot and listen to the voice before choosing a take.
 - **2026-12-29** · **Official GGUF (`stable-diffusion.cpp` & `ComfyUI-GGUF`) + `vllm-omni` Serving**: Published **[EverWorld/EverWorld-Omni-1.0-GGUF](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF)** with 8 AdaLN-pruned GGUF checkpoints (Turbo & Base `Q4_K_M`–`Q8_0`, starting at **11.97 GiB** / **13.94–15.68 GiB** peak VRAM in `sd-cli` with synchronized 32 kHz stereo audio), plus end-to-end verified **[`vllm-omni` serving & minimal patch](docs/SERVING_AND_GGUF.md)** covering all 5 modes (including Compose2VA) on one 33B DiT (**43.1 s** warm 768p 5 s on 4×H20 BF16 USP4).
 - **2026-12-28** · **v1.0.1 Creator Patch**: Shipped the standalone [Compose2VA ComfyUI workflow JSON](comfyui/workflows/everworld_omni_compose2va.json), lossless AdaLN-curve pruned 6-step Turbo checkpoints (**~19.68 GiB** INT8 ConvRot & FP8 scaled, **-12.2 GiB** smaller than unpruned INT8 with `2.3e-6` AdaLN rel_L2), a [16–24 GB ComfyUI recipe + compatible H3 plugin list](docs/COMFYUI.md), and direct links to the [online Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0).
 - **2026-12-25** · [Compose2VA](#compose2va) combines `first_frame` / `last_frame` keyframes with image, video and audio references (including keyframe + standalone audio voice reference) in the SDK, CLI and Gradio Studio on the same 33B Base and Turbo weights. Try the two-portrait shot with the original images and prompt.

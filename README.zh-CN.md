@@ -14,6 +14,10 @@
   <a href="README.md">English</a>
 </p>
 
+> **即将发布** · 多模态提示词模型 **EverWorld-Omni-PE-1.0** 和新版音视频生成模型 **EverWorld-Omni-1.1**。
+>
+> 欢迎给仓库点一颗 ⭐ **Star**，并在 [Hugging Face 关注 EverWorld](https://huggingface.co/EverWorld)。想第一时间收到发布通知，请在本页上方选择 **Watch → Custom → Releases**。
+
 https://github.com/user-attachments/assets/eceae135-c31a-4599-b087-9af9f0f4672b
 
 <p align="center">
@@ -75,6 +79,7 @@ everworld-omni --variant turbo --cpu-offload \
 
 ## 最新动态
 
+- **2027-01-01** · [新模型预告与 Compose2VA 创作技巧](https://huggingface.co/EverWorld/EverWorld-Omni-1.0/discussions/3) · 如果人物参考图的背景出现在镜头中，保持提示词、关键帧和参考素材不变，只换一个种子再生成一次。对比中段画面和音色，再挑选喜欢的版本。
 - **2026-12-29** · **官方 GGUF 仓（`stable-diffusion.cpp` 与 `ComfyUI-GGUF`）+ `vllm-omni` 高吞吐服务端实测上线**：正式发布 **[EverWorld/EverWorld-Omni-1.0-GGUF](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-GGUF)**（8 档 AdaLN-Pruned GGUF，覆盖 Turbo 与 Base `Q4_K_M`–`Q8_0`，最小仅 **11.97 GiB**、端侧 `sd-cli` 实测峰值显存 **13.94–15.68 GiB** 即可 16 GB 消费卡出片）；同步发布 **[`vllm-omni` 服务端指南与单文件最小补丁](docs/SERVING_AND_GGUF.md)**，单份 33B DiT 零权重转换跑通全部 5 模态（含 Compose2VA），4×H20 BF16 USP4 热态 768p 5 秒仅 **43.1 秒**。
 - **2026-12-28** · **v1.0.1 创作者热更新**：正式发布独立 [Compose2VA ComfyUI 工作流 JSON](comfyui/workflows/everworld_omni_compose2va.json)、零重训 AdaLN-Curve 无损剪枝版 6 步 Turbo 权重（**约 19.68 GiB** `INT8 ConvRot` / `FP8 scaled`，较未剪枝 INT8 直降 **~12.2 GiB**、全区间 AdaLN 误差仅 `2.3e-6`），同步补齐 [16–24 GB 消费卡组合配方与 H3 插件兼容清单](docs/COMFYUI.md) 及[在线 Demo Space](https://huggingface.co/spaces/hugging-apps/everworld-omni-1-0) 入口。
 - **2026-12-25** · [Compose2VA](#compose2va) 在 SDK、CLI 与本地 Gradio Studio 中全面上线：同一请求可直接组合 `first_frame` / `last_frame` 首尾帧与图像、视频、音频参考（含首帧 + 纯音频音色参考），直接运行在统一的 33B Base 与 Turbo 权重上。欢迎用两张人像的原图和提示词试拍双人镜头。
